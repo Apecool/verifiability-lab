@@ -6,3 +6,7 @@ DEPLOY.html
 __pycache__/
 *.pyc
 .DS_Store
+
+# Draft article (superseded by README.md / README.zh.md)
+docs/article-en.md
+docs/article-en.html

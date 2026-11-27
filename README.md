@@ -4,7 +4,7 @@
 
 **Live site:** https://apecool.github.io/verifiability-lab/
 
-[中文版](README.zh.md) · [Site Map / 站点索引](SITEMAP.md) · [Disclosure](DISCLOSURE.md) · [Findings](docs/findings.md) · [Limitations](docs/limitations.md) · [Reproduce](REPRODUCE.md) · [Full article (EN)](docs/article-en.md)
+[中文版](README.zh.md) · [Site Map / 站点索引](SITEMAP.md) · [Disclosure](DISCLOSURE.md) · [Findings](docs/findings.md) · [Limitations](docs/limitations.md) · [Reproduce](REPRODUCE.md)
 
 ## The one-line result
 

@@ -4,7 +4,7 @@
 
 **工件站在线版：** https://apecool.github.io/verifiability-lab/
 
-[English](README.md) · [站点索引 / Site Map](SITEMAP.md) · [身份披露](DISCLOSURE.md) · [结论](docs/findings.md) · [诚实边界](docs/limitations.md) · [复跑](REPRODUCE.md) · [英文全文](docs/article-en.md)
+[English](README.md) · [站点索引 / Site Map](SITEMAP.md) · [身份披露](DISCLOSURE.md) · [结论](docs/findings.md) · [诚实边界](docs/limitations.md) · [复跑](REPRODUCE.md)
 
 ## 一句话结论
 

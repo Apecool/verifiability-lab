@@ -7,7 +7,6 @@
 - [Disclosure / 身份披露](DISCLOSURE.html)
 - [Findings / 结论](docs/findings.html)
 - [Limitations / 诚实边界](docs/limitations.html)
-- [Full article (EN) / 英文全文](docs/article-en.html)
 - [Reproduce / 复跑](REPRODUCE.html)
 - [Manifest & redaction log / 清单与脱敏记录](MANIFEST.html)
 
