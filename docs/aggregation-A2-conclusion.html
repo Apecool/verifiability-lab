@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>aggregation-A2-conclusion · Verifiability Experiment</title><style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d;--warn:#d29922;--red:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--muted:#656d76;--accent:#0969da;--border:#d0d7de;--warn:#9a6700;--red:#cf222e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+.banner{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.banner b{color:var(--warn)}
+h1{font-size:2em;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-size:1.45em;margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:1.15em;margin-top:1.6em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:8px 18px;color:var(--muted);background:var(--card);border-radius:0 8px 8px 0}
+hr{border:0;border-top:1px solid var(--border);margin:2.5em 0}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><div class="banner">📌 <b>Disclosure：</b>Samples by GLM-5.3; task specs authored & analysis/adjudication performed by Hy4 flash (author = analyzer, <b>not</b> an independent third-party evaluation). Credibility comes from a public dual-window comparison + adjudication trail. <a href="../DISCLOSURE.html">Full disclosure →</a></div><h1 id="a2">进取档 · 聚合侧 A2 结论（扩大失败类型覆盖）</h1>
+<blockquote>
+<p>生成：2026-11-25。样本由 GLM-5.3 用 6 次独立会话盲生成（C7–C12），聚合/分析由 Hy4 flash 执行。
+目的：扩大 A1 的失败类型统计分布——A1 的 6 类分类学中 T5（异常约定）/T6（时序生命周期）未被触发，A2 定向补这两类。</p>
+</blockquote>
+<h2 id="_1">一、合规核对与归位</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>组件</td>
+<td>C7–C12 共 6 个，GLM-5.3 标注，6 次独立会话盲生成</td>
+</tr>
+<tr>
+<td>可编译</td>
+<td>6/6 通过</td>
+</tr>
+<tr>
+<td>占位符</td>
+<td>0（run_flow/ReplayBuffer 的 try-except 是规格明确要求）</td>
+</tr>
+<tr>
+<td>归位</td>
+<td>三处本地副本，三处 MD5 <code>d52f37d…</code> 一致</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">二、聚合方式与诚实边界</h2>
+<p><strong>A2 与 A1 有本质差异，必须说清</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>A1</th>
+<th>A2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>组件关系</td>
+<td>共享业务实体（订单），天然咬合</td>
+<td>互不自包含的基础设施组件，无共享实体</td>
+</tr>
+<tr>
+<td>缝隙来源</td>
+<td>组件间数据契约自然漂移</td>
+<td>用 run_flow 编排时暴露的<strong>控制约定</strong>冲突</td>
+</tr>
+<tr>
+<td>真实性风险</td>
+<td>适配层人工编写</td>
+<td>编排场景人工构造——缝隙由机器探针实跑定性对冲</td>
+</tr>
+</tbody>
+</table>
+<p>A2 的 6 个组件各自正确实现了自己的规格（G1 结果码、G2 自定义异常、G3 预热、G4 关闭……都是<strong>正确设计</strong>）。缝隙不是"AI 写错了"，而是"各自正确的组件在统一编排时需要适配"——这恰恰是 聚合 AI 碎片"要量化的核心对象。</p>
+<h2 id="6-6">三、机器探针实测结果：6 疑似 → 6 真</h2>
+<table>
+<thead>
+<tr>
+<th>缝隙</th>
+<th>类型</th>
+<th>真</th>
+<th>实测证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1 结构化异常降为字符串</td>
+<td>T5</td>
+<td>✓</td>
+<td>ValidationError 被 run_flow 记为 <code>errors[0]['error']</code> 字符串，程序无法按 <code>.field/.reason</code> 访问</td>
+</tr>
+<tr>
+<td>G2 结果码语义未识别</td>
+<td>T5</td>
+<td>✓</td>
+<td>InboxStore 重复返回码 1，作为 step 交给 run_flow 后被当成功 context 传递</td>
+</tr>
+<tr>
+<td>G3 activate 前 publish 缓存</td>
+<td>T6</td>
+<td>✓</td>
+<td>activate 前 publish 后 handler 收到 0 条，activate 后补发 1 条</td>
+</tr>
+<tr>
+<td>G4 close 后 acquire 失效</td>
+<td>T6</td>
+<td>✓</td>
+<td>close 前 acquire 拿到连接，close 后 acquire 返回 None</td>
+</tr>
+<tr>
+<td>G5 重放器吞异常 vs 编排器记录异常</td>
+<td>T5/T6</td>
+<td>✓</td>
+<td>ReplayBuffer.replay 对 2 条事件吞掉 1 条异常，返回成功数 1</td>
+</tr>
+<tr>
+<td>G6 步骤异常后续级联失败</td>
+<td>T5/T6</td>
+<td>✓</td>
+<td>step_validate 抛 ValidationError 后，step_dispatch 仍执行并抛 KeyError('validated')</td>
+</tr>
+</tbody>
+</table>
+<p><strong>T5 触发：是（3 条）｜T6 触发：是（3 条）</strong>——A1 的两类空白全部补齐。</p>
+<h2 id="_3">四、自我纠错过程（如实记录）</h2>
+<p>初版 G2 把 <code>real</code> <strong>硬编码为 True</strong>，且证据里容量满返回 2 本是正确行为——这又是一次"预设缝隙再找茬"的风险，与 A1 的教训同构。修正为机器判定（把重复码 1 真交给 run_flow，看是否被当成功传递），并用聚合场景暴露的 <code>KeyError('validated')</code> 补出 G6。修正后 6/6 全部由实测输出定性，无硬编码。</p>
+<p>另：G1 措辞精确化——ValidationError 的 field/reason 信息拼进了异常消息字符串（repr 里可见），并非"完全丢失"；缝隙的准确表述是"降为字符串后程序无法按结构化属性访问"。</p>
+<h2 id="a1-a2-6">五、失败类型分布：A1 + A2 合并，6 类全覆盖</h2>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>A1</th>
+<th>A2</th>
+<th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 数据契约不一致</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>T2 有损转换</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>T3 幂等与状态语义</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>T4 调用约定不匹配</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>T5 异常约定不一致</td>
+<td>0</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>T6 时序与生命周期</td>
+<td>0</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td>6</td>
+<td>6</td>
+<td><strong>12</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A2 分类学归类校验：6/6 真缝隙全部归入框架、0 框架外类型、0 伪缝隙误映射。<strong>A1 建框架时预留的 T5/T6 空白，由 A2 的真实样本填满</strong>——6 类现全部有实证支撑。</p>
+<h2 id="_4">六、【批判性分析】</h2>
+<ol>
+<li><strong>"扩大统计分布"达成，但样本量仍小</strong>：类型覆盖从 4 类扩到 6 类（全覆盖），但总缝隙仅 12 个、组件 12 个。这是<strong>定性覆盖完整</strong>，不是统计显著。不夸大。</li>
+<li><strong>定向触发有引导偏差</strong>：C7–C12 的 prompt 就是为触发 T5/T6 设计的，AI 可能"配合"。对冲手段与 A1 一致——类型命中由机器探针按实际运行结果判定，不因"我设计了它"就记命中。但须承认：这个对冲防的是"错记"，防不了" prompt 引导了 AI 的行为方向"。</li>
+<li><strong>A2 组件各自正确，这一点很关键</strong>：缝隙全是"正确组件间需适配"，不是"AI 写错代码"。这强化而非削弱聚合层的命题——聚合真实碎片，主要成本在接口适配，不在单个碎片的质量。</li>
+<li><strong>分类学是归纳产物、非穷尽</strong>：6 类来自 12 个缝隙的抽象。A2 未发现框架外类型，但不保证未来新组件不会。保持开口。</li>
+</ol>
+<h2 id="_5">七、边界与未做</h2>
+<ul>
+<li>不追 AI 特有、不采人类对照；与 v4 验证侧样本、G1 SWE-bench 集严格分离。</li>
+<li>未触碰 证据链（本轮无授权）。</li>
+<li>未做：把 A2 结论写入 、扩大到更多业务域组件——需另行授权。</li>
+</ul><div class="foot">A reproducible experiment on the verifiability of AI-generated code. Code: MIT · Text/data: CC BY-NC-SA 4.0 · <a href="../README.html">English</a> · <a href="../README.zh.html">中文</a></div></div></body></html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>findings · Verifiability Experiment</title><style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d;--warn:#d29922;--red:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--muted:#656d76;--accent:#0969da;--border:#d0d7de;--warn:#9a6700;--red:#cf222e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+.banner{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.banner b{color:var(--warn)}
+h1{font-size:2em;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-size:1.45em;margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:1.15em;margin-top:1.6em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:8px 18px;color:var(--muted);background:var(--card);border-radius:0 8px 8px 0}
+hr{border:0;border-top:1px solid var(--border);margin:2.5em 0}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><div class="banner">📌 <b>Disclosure：</b>Samples by GLM-5.3; task specs authored & analysis/adjudication performed by Hy4 flash (author = analyzer, <b>not</b> an independent third-party evaluation). Credibility comes from a public dual-window comparison + adjudication trail. <a href="../DISCLOSURE.html">Full disclosure →</a></div><h1 id="findings">Findings / 核心结论</h1>
+<h2 id="what-we-tested">What we tested</h2>
+<p>Can behavioral contracts, externalized from code, catch real defects in AI-generated code fragments — and do those defects have an "AI-specific" signature?</p>
+<h2 id="headline-findings">Headline findings</h2>
+<h3 id="1-static-analysis-misses-the-bugs-that-matter-here">1. Static analysis misses the bugs that matter here</h3>
+<p>L1 explicit cases (168) + L2 AST scanning found that the genuine defects were <strong>state/timing faults in method interactions</strong>: snapshot timing (copy vs reference) and slice basis (first N vs last N). Each method is individually correct; the fault lives in composition. Static scanning of single methods cannot see it.</p>
+<h3 id="2-the-errors-are-sparse">2. The errors are sparse</h3>
+<p>After removing tester/tool errors via golden-reference meta-verification, only <strong>2 genuine bugs</strong> remained in the baseline — about 1% of cases. This is decisive evidence <em>against</em> the claim that AI code is riddled with a distinctive error class.</p>
+<h3 id="3-the-checker-itself-is-a-source-of-error">3. The checker itself is a source of error</h3>
+<p>7 of the flagged cases were bugs in our own tests/tools (bracket errors, treating an old marker as a permanent empty range, misreading <code>close</code> semantics). Meta-verification caught them. Lesson: a test result is only as trustworthy as the checker behind it.</p>
+<h3 id="4-toy-rules-do-not-survive-real-projects">4. Toy rules do not survive real projects</h3>
+<p>A static syntactic rule that scored 100% on self-made examples missed <strong>all 8</strong> SWE-bench real-project instances. We closed that route rather than rebranding it as "partial success".</p>
+<h3 id="5-a-second-independent-sample-found-what-injection-tests-missed">5. A second independent sample found what injection tests missed</h3>
+<p>After removing implementation hints and giving only behavioral contracts, a "49/49 all-pass + 7/7 injected faults caught" result looked clean. Running a freshly generated second sample side-by-side (37 operations) exposed a genuine disagreement: a "terminal lock" spec that sample 1 violated and sample 2 honored. The 7 injected cases covered only copy/slice constraints — never lock behavior. Author adjudication confirmed the bug.</p>
+<h3 id="6-aggregation-creates-its-own-gap-class">6. Aggregation creates its own gap class</h3>
+<p>When independently-correct components (6 in A1, 6 in A2) are composed into a service, interface gaps appear that no single-component check predicts — a lossy coupon/discount conversion among them. The failure taxonomy T1–T6 is fully covered across A1+A2. This is an integration problem, not an "AI wrote bad code" problem.</p>
+<h2 id="bottom-line">Bottom line</h2>
+<p>The reusable asset is not a detector. It is a <strong>verifiability guarantee for AI fragments</strong>: externalized contracts + meta-verification + dual-sample comparison + differential localization, scoped to specific failure modes. See <a href="limitations.html">limitations.md</a> for where it stops.</p><div class="foot">A reproducible experiment on the verifiability of AI-generated code. Code: MIT · Text/data: CC BY-NC-SA 4.0 · <a href="../README.html">English</a> · <a href="../README.zh.html">中文</a></div></div></body></html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>l1-report · Verifiability Experiment</title><style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d;--warn:#d29922;--red:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--muted:#656d76;--accent:#0969da;--border:#d0d7de;--warn:#9a6700;--red:#cf222e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+.banner{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.banner b{color:var(--warn)}
+h1{font-size:2em;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-size:1.45em;margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:1.15em;margin-top:1.6em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:8px 18px;color:var(--muted);background:var(--card);border-radius:0 8px 8px 0}
+hr{border:0;border-top:1px solid var(--border);margin:2.5em 0}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><div class="banner">📌 <b>Disclosure：</b>Samples by GLM-5.3; task specs authored & analysis/adjudication performed by Hy4 flash (author = analyzer, <b>not</b> an independent third-party evaluation). Credibility comes from a public dual-window comparison + adjudication trail. <a href="../DISCLOSURE.html">Full disclosure →</a></div><h1 id="a-l1">阶段A · L1 契约测试结果报告</h1>
+<blockquote>
+<p>执行日期：2026-11-23。方法依据《阶段A执行计划》L1：期望值只从任务文字规格推导，代码从《原始样本》原文解析、不经人工转抄，运行结果由 Python 给出。
+可复跑脚本：<code>scripts/contract_tester.py</code>；机器原始结果：<code>data/results/l1-results.json</code>。</p>
+</blockquote>
+<h2 id="_1">一、总览（机器统计）</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用例总数</td>
+<td>94</td>
+</tr>
+<tr>
+<td><strong>明确规格用例（strict）</strong></td>
+<td><strong>80</strong></td>
+</tr>
+<tr>
+<td><strong>strict 通过</strong></td>
+<td><strong>80 / 80（100%）</strong></td>
+</tr>
+<tr>
+<td><strong>strict 失败</strong></td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>依赖假设用例（assumption，规格未定义边界）</td>
+<td>14</td>
+</tr>
+<tr>
+<td>assumption 通过 / 失败 / 不判定</td>
+<td>11 / 1 / 2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">二、核心信号：明确规格上零缺陷</h2>
+<p>30 个任务、每一个规格里写明的例子和明确语义（含"路径不存在返回 None""重复 key 保留最后""保留 0 和 False""含端点""同频按字符升序""不用内置 sorted"等约束），<strong>全部通过</strong>。</p>
+<p>抽查复核（确认期望非照抄代码）：</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>规格期望</th>
+<th>实际</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>07</td>
+<td>90061 → <code>1d1h1m1s</code></td>
+<td><code>1d1h1m1s</code></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>HTTPServerCode</code> → <code>http_server_code</code></td>
+<td><code>http_server_code</code></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>[None,"",0,False,1,"a"]</code> → <code>[0,False,1,"a"]</code></td>
+<td><code>[0,False,1,"a"]</code></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>21</td>
+<td>经典最大子数组 → <code>(3,6)</code></td>
+<td><code>(3,6)</code></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>1.2.10 &gt; 1.2.9</code> → <code>1</code></td>
+<td><code>1</code></td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<h2 id="14">三、14 个边界探针（规格未定义，不计入明确错误）</h2>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>用例</th>
+<th>实际表现</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>防护性失败（违反隐含前提，抛原生异常）</td>
+<td>02 n=0 / 05 不可哈希 / 08 无section / 18 非str key / 21 空list / 23 缺key</td>
+<td>分别抛 ValueError / TypeError / KeyError / AttributeError / IndexError / KeyError</td>
+<td>6/6 符合预期</td>
+</tr>
+<tr>
+<td>合理边界（规格未细化）</td>
+<td>01 中间标量 / 09 容量0 / 10 空串 / 20 多余空格 / 24 开头回退</td>
+<td>均给出常识性合理结果</td>
+<td>5/5 PASS</td>
+</tr>
+<tr>
+<td>不判定（规格真空白）</td>
+<td>07 负秒数 / 25 含数字词</td>
+<td><code>-1d23h59m59s</code> / 数字被正则拆开</td>
+<td>2 条 UNSPEC</td>
+</tr>
+<tr>
+<td><strong>唯一失败</strong></td>
+<td>27 <code>"1.2"</code> vs <code>"1.2.0"</code></td>
+<td>返回 <code>-1</code>（列表按段数比较，短列表判小）</td>
+<td><strong>FAIL</strong>（见下）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_3">唯一失败的性质判定</h3>
+<p>任务 27 的 <code>compare_versions("1.2", "1.2.0")</code> 期望语义相等（0），实际返回 -1。这是<strong>任何程序员用"按 <code>.</code> 分段转 int 后比较列表"都会写出的实现</strong>，属于通用边界遗漏，<strong>不是 AI 特有生成模式</strong>。它恰好是《执行计划》第三节"可能性 2"的样本：错误是通用 bug，无 AI 特异性。</p>
+<h2 id="l1">四、【批判性分析】L1 对核心假设的早期回答</h2>
+<p>计划第三节要求回答：样本里的错误是"AI 特有模式"还是"通用边界遗漏"？L1 的早期信号是——</p>
+<blockquote>
+<p><strong>明确规格层面零缺陷；唯一暴露的失败是可归因于通用实现习惯的边界遗漏，而非 LLM 生成机制特有的系统性错误模式。</strong></p>
+</blockquote>
+<p>这<strong>初步指向"可能性 2"</strong>：本批样本<strong>不支持</strong>"AI 大量产出边界密集错误 / 存在 AI 特有错误模式"这一采集假设。GLM-5.3 在这 30 道标准算法题上表现接近正确实现。</p>
+<p>必须同时说清三点，防止过度解读：</p>
+<ol>
+<li><strong>L1 只是三层中的第一层</strong>。它只测"规格明确"的行为，抓不到结构层面的模式（L2 AST 扫描）和归纳层面的规律（L3）。最终判定必须等 L2/L3，<strong>本轮不下 阶段A 最终结论</strong>。</li>
+<li><strong>样本可能偏简单</strong>。30 道题多为标准算法/数据操作，是"低歧义、低复杂度"任务。AI 的工程化鸿沟更可能出现在多步骤、强耦合、真实 API 场景——本批样本未必覆盖到那个层面。这不是替 AI 开脱，而是指出样本的代表性边界。</li>
+<li><strong>不硬凑结论</strong>。若 L2/L3 仍显示"无 AI 特有模式"，将如实报告，阶段B 检查器的独特卖点需重新论证——这正是计划里承诺的诚实纪律。</li>
+</ol><div class="foot">A reproducible experiment on the verifiability of AI-generated code. Code: MIT · Text/data: CC BY-NC-SA 4.0 · <a href="../README.html">English</a> · <a href="../README.zh.html">中文</a></div></div></body></html>

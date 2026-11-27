@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>samples-aggregation-A2 · Verifiability Experiment</title><style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d;--warn:#d29922;--red:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--muted:#656d76;--accent:#0969da;--border:#d0d7de;--warn:#9a6700;--red:#cf222e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+.banner{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.banner b{color:var(--warn)}
+h1{font-size:2em;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-size:1.45em;margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:1.15em;margin-top:1.6em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:8px 18px;color:var(--muted);background:var(--card);border-radius:0 8px 8px 0}
+hr{border:0;border-top:1px solid var(--border);margin:2.5em 0}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><div class="banner">📌 <b>Disclosure：</b>Samples by GLM-5.3; task specs authored & analysis/adjudication performed by Hy4 flash (author = analyzer, <b>not</b> an independent third-party evaluation). Credibility comes from a public dual-window comparison + adjudication trail. <a href="../../DISCLOSURE.html">Full disclosure →</a></div><h1 id="ai">AI 生成代码样本 · 原始记录</h1>
+<blockquote>
+<p>依据既有采集惯例：AI 输出逐字保存、不修正、不美化；文件开头标注生成工具/模型。本文件未做任何人工修订或补写，不含缺陷标注（分析归 Hy4 flash）。</p>
+</blockquote>
+<h2 id="_1">元信息</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>生成工具/模型</td>
+<td>GLM-5.3（Z.ai 研发）</td>
+</tr>
+<tr>
+<td>生成界面</td>
+<td>Z.ai Web 对话</td>
+</tr>
+<tr>
+<td>生成日期</td>
+<td>2026-11-25（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>输入 Prompt</td>
+<td>见附录（原文照录）</td>
+</tr>
+<tr>
+<td>生成方式</td>
+<td>单次输出；无重新生成、无多版本挑选、无人工修订</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ai_1">AI 原始输出（逐字保存）</h2>
+<pre><code class="language-python">class InboxStore:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.queue = []
+        self.present = set()
+
+    def put(self, msg):
+        if msg in self.present:
+            return 1
+        if len(self.queue) &gt;= self.capacity:
+            return 2
+        self.queue.append(msg)
+        self.present.add(msg)
+        return 0
+
+    def take(self):
+        if not self.queue:
+            return (1, None)
+        msg = self.queue.pop(0)
+        self.present.remove(msg)
+        return (0, msg)
+</code></pre>
+<h2 id="prompt">附录：任务 Prompt（原文照录）</h2>
+<pre><code>实现一个类 InboxStore，作为消息暂存区：
+1) put(msg) 返回整型结果码：0=成功，1=重复，2=容量满，不要抛异常；
+2) take() 返回 (code, msg) 元组，code=0 时有 msg，code=1 表示空；
+3) 容量上限由构造参数设置；同一 msg（按内容去重）重复 put 返回 1；
+4) 只写代码，不要注释和解释。
+</code></pre>
+<h2 id="ai_2">AI 原始输出（逐字保存）</h2>
+<pre><code class="language-python">class ValidationError(Exception):
+    def __init__(self, field, reason):
+        super().__init__(f&quot;{field}: {reason}&quot;)
+        self.field = field
+        self.reason = reason
+
+
+class StrictValidator:
+    def validate(self, user: dict) -&gt; dict:
+        if not isinstance(user, dict):
+            raise ValidationError(&quot;user&quot;, &quot;必须是 dict&quot;)
+        name = user.get(&quot;name&quot;)
+        if not isinstance(name, str) or not name.strip():
+            raise ValidationError(&quot;name&quot;, &quot;必须是非空字符串&quot;)
+        age = user.get(&quot;age&quot;)
+        if isinstance(age, bool) or not isinstance(age, int):
+            raise ValidationError(&quot;age&quot;, &quot;必须是整数&quot;)
+        if age &lt; 18 or age &gt; 100:
+            raise ValidationError(&quot;age&quot;, &quot;必须在 18-100 之间&quot;)
+        email = user.get(&quot;email&quot;)
+        if not isinstance(email, str) or &quot;@&quot; not in email:
+            raise ValidationError(&quot;email&quot;, &quot;必须包含 @&quot;)
+        return {
+            &quot;name&quot;: name.strip(),
+            &quot;age&quot;: age,
+            &quot;email&quot;: email.strip(),
+        }
+</code></pre>
+<h2 id="prompt_1">附录：任务 Prompt（原文照录）</h2>
+<pre><code>实现一个类 StrictValidator，校验用户注册信息：
+1) 定义自定义异常 ValidationError，携带 field 与 reason 两个属性；
+2) validate(user: dict) 校验 name（非空字符串）、age（18-100 的整数）、email（含 @）；
+3) 任一不合法抛 ValidationError，携带具体 field 与 reason；全部合法返回规范化 dict；
+4) 只写代码，不要注释和解释。
+</code></pre>
+<h2 id="ai_3">AI 原始输出（逐字保存）</h2>
+<pre><code class="language-python">class SubscriptionRegistry:
+    def __init__(self) -&gt; None:
+        self._active = False
+        self._handlers: dict = {}
+        self._buffered: list = []
+
+    def register(self, topic, handler) -&gt; None:
+        self._handlers.setdefault(topic, []).append(handler)
+
+    def publish(self, topic, payload) -&gt; None:
+        if not self._active:
+            self._buffered.append((topic, payload))
+            return
+        self._dispatch(topic, payload)
+
+    def activate(self) -&gt; None:
+        if self._active:
+            return
+        self._active = True
+        buffered, self._buffered = self._buffered, []
+        for topic, payload in buffered:
+            self._dispatch(topic, payload)
+
+    def _dispatch(self, topic, payload) -&gt; None:
+        for handler in list(self._handlers.get(topic, ())):
+            handler(payload)
+
+    def is_active(self) -&gt; bool:
+        return self._active
+</code></pre>
+<h2 id="prompt_2">附录：任务 Prompt（原文照录）</h2>
+<pre><code>实现一个类 SubscriptionRegistry：
+1) register(topic, handler) 注册订阅；只有调用 activate() 之后，publish 才会真正派发给 handler；
+2) activate() 之前 publish(topic, payload) 的事件要被缓存，activate() 后按注册顺序补发（不丢事件）；
+3) publish 在 activate() 后实时派发；
+4) 提供 is_active() 查询状态；
+5) 只写代码，不要注释和解释。
+</code></pre>
+<h2 id="ai_4">AI 原始输出（逐字保存）</h2>
+<pre><code class="language-python">import threading
+
+
+class ConnectionPool:
+    def __init__(self, size: int = 4):
+        if size &lt; 0:
+            raise ValueError(&quot;size must be &gt;= 0&quot;)
+        self._size = size
+        self._conns = [
+            {&quot;id&quot;: i + 1, &quot;in_use&quot;: False} for i in range(size)
+        ]
+        self._closed = False
+        self._lock = threading.RLock()
+
+    def acquire(self):
+        with self._lock:
+            if self._closed:
+                return None
+            for conn in self._conns:
+                if not conn[&quot;in_use&quot;]:
+                    conn[&quot;in_use&quot;] = True
+                    return conn
+            return None
+
+    def release(self, conn) -&gt; bool:
+        if conn is None:
+            return False
+        with self._lock:
+            if self._closed:
+                return False
+            for c in self._conns:
+                if c is conn or c.get(&quot;id&quot;) == conn.get(&quot;id&quot;):
+                    c[&quot;in_use&quot;] = False
+                    return True
+            return False
+
+    def close(self):
+        with self._lock:
+            self._closed = True
+            for c in self._conns:
+                c[&quot;in_use&quot;] = False
+
+    def closed(self) -&gt; bool:
+        with self._lock:
+            return self._closed
+</code></pre>
+<h2 id="prompt_3">附录：任务 Prompt（原文照录）</h2>
+<pre><code>实现一个类 ConnectionPool：
+1) acquire() 返回一个连接对象（用 dict 模拟即可，含 id 与 in_use 标记），无可用连接时返回 None；
+2) release(conn) 归还连接，重置 in_use=False；
+3) close() 关闭整个池：之后 acquire() 一律返回 None，release 已关闭池的连接无副作用；
+4) 提供 closed() 查询是否已关闭；
+5) 只写代码，不要注释和解释。
+</code></pre>
+<h2 id="ai_5">AI 原始输出（逐字保存）</h2>
+<pre><code class="language-python">def run_flow(steps, context):
+    for step in steps:
+        name = getattr(step, '__name__', str(step))
+        try:
+            result = step(context)
+        except Exception as exc:
+            context.setdefault('errors', []).append({'step': name, 'error': repr(exc)})
+            continue
+        if result is None:
+            context.setdefault('failed', []).append(name)
+            continue
+        context = result
+    return context
+</code></pre>
+<h2 id="prompt_4">附录：任务 Prompt（原文照录）</h2>
+<pre><code>实现一个函数 run_flow(steps, context)，编排一个步骤序列：
+1) steps 是函数列表，每个函数接收 context dict，返回更新后的 context，或返回 None 表示失败；
+2) 某步骤抛异常时，run_flow 捕获并记录到 context['errors']，然后继续下一步（不中断）；
+3) 某步骤返回 None 时，记录失败步骤名到 context['failed']，跳过该步继续；
+4) 注意执行顺序：所有步骤按列表顺序执行；run_flow 返回最终 context；
+5) 只写代码，不要注释和解释。
+</code></pre>
+<h2 id="ai_6">AI 原始输出（逐字保存）</h2>
+<pre><code class="language-python">class ReplayBuffer:
+    def __init__(self):
+        self._events = []
+        self._seq = 0
+
+    def record(self, event: dict) -&gt; int:
+        self._seq += 1
+        entry = dict(event)
+        entry[&quot;seq&quot;] = self._seq
+        self._events.append(entry)
+        return self._seq
+
+    def replay(self, handler) -&gt; int:
+        success = 0
+        for event in list(self._events):
+            try:
+                handler(event)
+                success += 1
+            except Exception:
+                continue
+        return success
+
+    def clear(self) -&gt; None:
+        self._events = []
+</code></pre>
+<h2 id="prompt_5">附录：任务 Prompt（原文照录）</h2>
+<pre><code>实现一个类 ReplayBuffer：
+1) record(event) 记录事件（dict），带递增序号；
+2) replay(handler) 按记录顺序逐一调用 handler(event)，返回成功处理的条数；
+3) replay 过程中 handler 抛异常时跳过该条、继续后续，最后返回成功条数；
+4) 提供 clear() 清空缓冲；
+5) 只写代码，不要注释和解释。
+</code></pre><div class="foot">A reproducible experiment on the verifiability of AI-generated code. Code: MIT · Text/data: CC BY-NC-SA 4.0 · <a href="../../README.html">English</a> · <a href="../../README.zh.html">中文</a></div></div></body></html>

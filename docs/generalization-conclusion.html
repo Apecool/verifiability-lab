@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>generalization-conclusion · Verifiability Experiment</title><style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d;--warn:#d29922;--red:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--muted:#656d76;--accent:#0969da;--border:#d0d7de;--warn:#9a6700;--red:#cf222e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+.banner{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.banner b{color:var(--warn)}
+h1{font-size:2em;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-size:1.45em;margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:1.15em;margin-top:1.6em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:8px 18px;color:var(--muted);background:var(--card);border-radius:0 8px 8px 0}
+hr{border:0;border-top:1px solid var(--border);margin:2.5em 0}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><div class="banner">📌 <b>Disclosure：</b>Samples by GLM-5.3; task specs authored & analysis/adjudication performed by Hy4 flash (author = analyzer, <b>not</b> an independent third-party evaluation). Credibility comes from a public dual-window comparison + adjudication trail. <a href="../DISCLOSURE.html">Full disclosure →</a></div><h1 id="c-s1s2">起步阶段c · 通用化主路线 S1+S2 结论</h1>
+<blockquote>
+<p>生成：2026-11-24。依据 <code>通用化轨迹数据</code> + <code>docs/generalization-conclusion.md</code>。
+边界：执行床 = v2/v3 可运行样本；SWE-bench 仅作 bug 语义标注；本轮只做 S1+S2，不碰 S3/。</p>
+</blockquote>
+<h2 id="_1">一、做了什么</h2>
+<p>差分不变量挖掘的前两阶段，信号来自 <strong>base/gold 的真实运行轨迹</strong>，不是人想象的句法规则：</p>
+<ul>
+<li><strong>S1 插桩轨迹采集</strong>：<code>sys.settrace</code> 跟踪目标函数，记录 call/line/return 事件与变量快照。</li>
+<li><strong>S2 差分对齐定位</strong>：由已知结果差异反向锚定，比对状态演化中的语义值集合差异，定位 bug 本质。</li>
+</ul>
+<h2 id="_2">二、验收（全部通过）</h2>
+<table>
+<thead>
+<tr>
+<th>验收项</th>
+<th>结果</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1 采到非空轨迹</td>
+<td>✅</td>
+<td>任务12 base 60 步/gold 47 步；任务17 base 13 步/gold 16 步</td>
+</tr>
+<tr>
+<td>S2 定位到 bug 本质</td>
+<td>✅</td>
+<td>任务12 仅 gold 含 <code>[[1,50,"at foo","done"]]</code>；任务17 仅 gold 含 <code>{"a":1}</code> 与事件列表</td>
+</tr>
+<tr>
+<td>结果差异被正确识别</td>
+<td>✅</td>
+<td>两任务 <code>result_differs=True</code>，return 事件值精确对应 bug 表现</td>
+</tr>
+<tr>
+<td>未越界到 S3</td>
+<td>✅</td>
+<td>只产出分歧证据，未提炼断言</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">三、关键发现：方法修正过程（诚实记录）</h2>
+<p>这是一次<strong>先失败后换档</strong>的过程，比结果本身更重要：</p>
+<ol>
+<li><strong>初版逐事件位置比对 → 抓到噪声</strong>：任务12 首分歧是"变量初始化写法不同"（gold 多声明了 3 个变量），任务17 首分歧是"参数名 <code>event</code> vs <code>e</code>"。这些是实现差异，<strong>不是 bug</strong>。若就此交付，等于把上一轮"抓症状写法"的错误用运行期外壳重演——从句法写法换成变量命名。</li>
+<li><strong>二版语义里程碑 → 仍抓到噪声</strong>：<code>lines</code> 输入参数被误判为"结果容器"，step=0 因物理行号不同就判分歧。</li>
+<li><strong>换推理档（结果反向锚定）→ 聚焦本质</strong>：不再逐事件比对，改由已知结果差异驱动，比对语义值集合差异。这才稳定暴露 <code>done</code> 丢失、<code>{"a":1}</code> 缺失。</li>
+</ol>
+<p><strong>结论</strong>：base/gold 允许任意不同写法，"对齐轨迹形态"这条路天然错误。正确的锚点是<strong>输出语义</strong>，不是实现步骤。</p>
+<h2 id="_4">四、边界与已知局限</h2>
+<ul>
+<li>当前 S2 的"首值分歧 step"仍含少量输入参数噪声（任务12 step=2 是 <code>lines</code>），真正干净的信号在 <code>only_in_base/only_in_gold</code> 值集合差异里。继续优化首分歧点会过拟合这两个任务，按规则 7 停下——S3 可直接消费值集合差异，不受此噪声影响。</li>
+<li>样本仍是 2 个 toy bug；本轮验证的是<strong>管线可行性</strong>（能否从轨迹定位 bug 本质），不是检测器通用准确率。</li>
+<li>v2/v3 是 GLM 生成样本、golden 为人工参考实现；生成者≠分析者的隔离口径不变。</li>
+</ul>
+<h2 id="_5">五、下一步（需单独批准）</h2>
+<ul>
+<li><strong>S3 不变量提炼</strong>：从语义值差异提炼参数化断言（如"结果 detail 字段应包含终止事件后的续行"），每条过 golden 对照。</li>
+<li>之后才是 S4（运行期检测 + golden 零误报）与 S5（留一泛化测试）。</li>
+</ul>
+<h2 id="_6">【批判性分析】</h2>
+<ul>
+<li>我连续两次在启发式过滤上打补丁都没抓到本质，触发规则 7 的升级阈值后换档才解决。这印证了项目规则：重试不是在同一档反复试。</li>
+<li>若初版结果（首分歧=参数命名不同）被当成"检测器抓到 bug"交付，就是严重自欺。坚持审查定位质量、发现噪声、换档重做，是这个结果可信的前提。</li>
+<li>承认局限：首分歧 step 仍有噪声、样本仅 2 个、验证的是管线而非准确率。不吹嘘为"通用检测器已成型"。</li>
+</ul><div class="foot">A reproducible experiment on the verifiability of AI-generated code. Code: MIT · Text/data: CC BY-NC-SA 4.0 · <a href="../README.html">English</a> · <a href="../README.zh.html">中文</a></div></div></body></html>

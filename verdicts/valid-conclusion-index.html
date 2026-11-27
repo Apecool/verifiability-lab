@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>valid-conclusion-index · Verifiability Experiment</title><style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d;--warn:#d29922;--red:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--muted:#656d76;--accent:#0969da;--border:#d0d7de;--warn:#9a6700;--red:#cf222e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+.banner{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.banner b{color:var(--warn)}
+h1{font-size:2em;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-size:1.45em;margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:1.15em;margin-top:1.6em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:8px 18px;color:var(--muted);background:var(--card);border-radius:0 8px 8px 0}
+hr{border:0;border-top:1px solid var(--border);margin:2.5em 0}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><div class="banner">📌 <b>Disclosure：</b>Samples by GLM-5.3; task specs authored & analysis/adjudication performed by Hy4 flash (author = analyzer, <b>not</b> an independent third-party evaluation). Credibility comes from a public dual-window comparison + adjudication trail. <a href="../DISCLOSURE.html">Full disclosure →</a></div><h1 id="v4b-">v4b-验证 · 当前有效结论索引</h1>
+<blockquote>
+<p>生成：2026-11-25。用途：v4b 验证侧扩样经"49/49 全对 → 双样本差分翻案 → 角色纠错 → 出题方裁决"多轮反复，多份结论文件并存，且部分历史正文仍保留当时表述。本索引唯一指向当前有效结论，防止把过程记录当成最终结论引用。</p>
+</blockquote>
+<h2 id="_1">一、当前有效结论（唯一权威）</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>唯一有效结论文件</strong></td>
+<td><code>verdicts/author-adjudication.md</code></td>
+</tr>
+<tr>
+<td>生效时间</td>
+<td>2026-11-25</td>
+</tr>
+<tr>
+<td>权威来源</td>
+<td>出题方 Hy4 flash 对规格歧义作正式定义并裁定样本；项目作者持最终裁决权</td>
+</tr>
+<tr>
+<td>bug 最终口径</td>
+<td><strong>累计 3 真 bug</strong>：v2 任务12（快照/时机）、v3 任务17（切片/基准）、v4b 任务45（终态锁定，第一份样本）</td>
+</tr>
+<tr>
+<td>第二份 GLM 重跑样本</td>
+<td>规格明确点 3/3 PASS、修正契约后 49/49 PASS、0 真 bug——证明任务45 为偶发实现偏差，非该类机制系统性错误</td>
+</tr>
+<tr>
+<td>IR 检查器</td>
+<td><strong>封存</strong>：三类机制各 1，未达每类 ≥3 前置，按采集包预设承诺不再重出采集包</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">二、历史过程记录（保留，不作结论引用）</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>性质</th>
+<th>已失效／被覆盖的表述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>verdicts/v4b-historical-conclusion.md</code></td>
+<td>初版重判</td>
+<td>"10 题 49/49、0 真实 bug"——仅在 7 注入覆盖的约束类型内成立；正文末尾已加纠错横幅指向裁决文件</td>
+</tr>
+<tr>
+<td><code>verdicts/v4b-rerun-historical.md</code></td>
+<td>第一版差分重跑</td>
+<td>把第二份 GLM 样本误当"参考答案／标准答案"；任务45 置信度标"中高非铁证"——已由出题方定义升级为确定 bug；正文顶部已加纠错横幅</td>
+</tr>
+<tr>
+<td><code>data/results/dual-window-diff.json</code></td>
+<td>差分探针原始结果</td>
+<td>37 探针／10 处分歧是原始观测数据，其中"参考答案"字段应理解为"第二份 GLM 样本"</td>
+</tr>
+<tr>
+<td><code>scripts/meta_verifier_v3.py</code></td>
+<td>差分脚本</td>
+<td>过程工具，无结论效力</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">三、判定优先级（引用时按此顺序）</h2>
+<ol>
+<li>涉及"任务45 是否 bug／置信度" → 只看 <code>verdicts/author-adjudication.md</code>。</li>
+<li>涉及"49/49、0 bug" → 必须<strong>成对陈述</strong>：初版成立范围 + 增量翻案新增 1 bug + 第二份样本 0 bug；不得单报全对。</li>
+<li>涉及"IR 检查器是否继续" → 封存决定在裁决文件中维持不变，任何重开需新授权。</li>
+<li>历史文件与裁决冲突时，一律以裁决文件为准；历史文件只作过程留痕，不删除、不改写。</li>
+</ol>
+<h2 id="_4">四、口径速查（对外陈述）</h2>
+<ul>
+<li>累计 3 真 bug，<strong>三类机制各 1</strong>，既不吹成"AI 特有检测器"，也不吹成通用检测器。</li>
+<li>元验证 7/7 只覆盖"引用代拷贝／切片方向反"两类，<strong>漏锁定类</strong>（S8 已新增 R4）。</li>
+<li>契约不得把规格留白写死为唯一期望（任务41 cont 分隔符教训，已改为接受两种合法输出）。</li>
+</ul><div class="foot">A reproducible experiment on the verifiability of AI-generated code. Code: MIT · Text/data: CC BY-NC-SA 4.0 · <a href="../README.html">English</a> · <a href="../README.zh.html">中文</a></div></div></body></html>

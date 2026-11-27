@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SITEMAP · Verifiability Experiment</title><style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d;--warn:#d29922;--red:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--muted:#656d76;--accent:#0969da;--border:#d0d7de;--warn:#9a6700;--red:#cf222e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+.banner{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.banner b{color:var(--warn)}
+h1{font-size:2em;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-size:1.45em;margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:1.15em;margin-top:1.6em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:8px 18px;color:var(--muted);background:var(--card);border-radius:0 8px 8px 0}
+hr{border:0;border-top:1px solid var(--border);margin:2.5em 0}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><div class="banner">📌 <b>Disclosure：</b>Samples by GLM-5.3; task specs authored & analysis/adjudication performed by Hy4 flash (author = analyzer, <b>not</b> an independent third-party evaluation). Credibility comes from a public dual-window comparison + adjudication trail. <a href="DISCLOSURE.html">Full disclosure →</a></div><h1 id="site-map">Site Map / 站点索引</h1>
+<h2 id="start-here">Start here / 入口</h2>
+<ul>
+<li><a href="index.html">Home / 首页（自动跳转入口）</a> · <a href="SITEMAP.html">Site Map / 站点索引</a></li>
+<li><a href="README.html">Home (EN)</a> · <a href="README.zh.html">首页（中文）</a></li>
+<li><a href="DISCLOSURE.html">Disclosure / 身份披露</a></li>
+<li><a href="docs/findings.html">Findings / 结论</a></li>
+<li><a href="docs/limitations.html">Limitations / 诚实边界</a></li>
+<li><a href="docs/article-en.html">Full article (EN) / 英文全文</a></li>
+<li><a href="REPRODUCE.html">Reproduce / 复跑</a></li>
+<li><a href="MANIFEST.html">Manifest &amp; redaction log / 清单与脱敏记录</a></li>
+</ul>
+<h2 id="findings-analysis">Findings &amp; analysis / 结论与分析</h2>
+<ul>
+<li><a href="docs/first-batch-summary.html">First batch summary / 第一批收口报告</a></li>
+<li><a href="docs/stage-a-conclusion.html">Stage A conclusion / 阶段 A 结论</a></li>
+<li><a href="docs/l1-report.html">L1 report / L1 报告</a></li>
+<li><a href="docs/error-distribution.html">Error distribution / 错误分布</a></li>
+<li><a href="docs/coverage-note.html">Coverage note / 覆盖说明</a></li>
+<li><a href="docs/generalization-conclusion.html">Generalization conclusion / 通用化结论</a></li>
+<li><a href="docs/swebench-negative.html">SWE-bench negative result / 负面结果</a></li>
+<li><a href="docs/aggregation-A1-conclusion.html">Aggregation A1 conclusion / 聚合 A1 结论</a></li>
+<li><a href="docs/aggregation-A2-conclusion.html">Aggregation A2 conclusion / 聚合 A2 结论</a></li>
+</ul>
+<h2 id="verdicts-adjudication">Verdicts &amp; adjudication / 裁决与结论索引</h2>
+<ul>
+<li><a href="verdicts/valid-conclusion-index.html">Valid conclusion index / 当前有效结论索引</a></li>
+<li><a href="verdicts/author-adjudication.html">Author adjudication / 出题方裁决</a></li>
+<li><a href="verdicts/v4b-historical-conclusion.html">v4b historical conclusion / v4b 历史结论</a></li>
+<li><a href="verdicts/v4b-rerun-historical.html">v4b rerun (historical) / v4b 重跑（历史）</a></li>
+</ul>
+<h2 id="raw-samples">Raw samples / 原始样本</h2>
+<ul>
+<li><a href="data/samples/samples-v1-baseline.html">v1 baseline</a> · <a href="data/samples/samples-v2-coupling.html">v2 coupling</a> · <a href="data/samples/samples-v3-state-timing.html">v3 state/timing</a></li>
+<li><a href="data/samples/samples-v4-snapshot-slicing.html">v4 snapshot/slicing</a> · <a href="data/samples/samples-v4b-dual-window.html">v4b dual-window</a></li>
+<li><a href="data/samples/samples-aggregation-A1.html">Aggregation A1</a> · <a href="data/samples/samples-aggregation-A2.html">Aggregation A2</a></li>
+</ul>
+<h2 id="protocols">Protocols / 采集协议</h2>
+<ul>
+<li><a href="data/protocols/collection-v1.html">Collection v1</a> · <a href="data/protocols/collection-v2.html">v2</a> · <a href="data/protocols/collection-v3.html">v3</a></li>
+</ul><div class="foot">A reproducible experiment on the verifiability of AI-generated code. Code: MIT · Text/data: CC BY-NC-SA 4.0 · <a href="README.html">English</a> · <a href="README.zh.html">中文</a></div></div></body></html>

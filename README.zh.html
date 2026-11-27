@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>README.zh · Verifiability Experiment</title><style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d;--warn:#d29922;--red:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--muted:#656d76;--accent:#0969da;--border:#d0d7de;--warn:#9a6700;--red:#cf222e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+.banner{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.banner b{color:var(--warn)}
+h1{font-size:2em;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-size:1.45em;margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:1.15em;margin-top:1.6em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:8px 18px;color:var(--muted);background:var(--card);border-radius:0 8px 8px 0}
+hr{border:0;border-top:1px solid var(--border);margin:2.5em 0}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><div class="banner">📌 <b>Disclosure：</b>Samples by GLM-5.3; task specs authored & analysis/adjudication performed by Hy4 flash (author = analyzer, <b>not</b> an independent third-party evaluation). Credibility comes from a public dual-window comparison + adjudication trail. <a href="DISCLOSURE.html">Full disclosure →</a></div><h1 id="ai">当 AI 写的代码看起来对、跑起来错</h1>
+<blockquote>
+<p>一份关于 AI 生成代码<strong>可验证性</strong>的可复跑实验——不是 bug 检测器，也不声称发现"AI 特有"错误。</p>
+</blockquote>
+<p><strong>工件站在线版：</strong> https://apecool.github.io/verifiability-lab/</p>
+<p><a href="README.html">English</a> · <a href="SITEMAP.html">站点索引 / Site Map</a> · <a href="DISCLOSURE.html">身份披露</a> · <a href="docs/findings.html">结论</a> · <a href="docs/limitations.html">诚实边界</a> · <a href="REPRODUCE.html">复跑</a> · <a href="docs/article-en.html">英文全文</a></p>
+<h2 id="_1">一句话结论</h2>
+<p>我们花了十天，测试能否把 AI 生成的代码碎片「编译」成可担保的工程产物。答案是：<strong>能，但在一个狭窄且诚实界定过的范围内</strong>——行为契约能抓住静态扫描漏掉的一类状态/时序 bug，但它们稀疏、按 bug 类型定制、无法推广成通用检测器。我们明确写出哪里有效、哪里无效。</p>
+<h2 id="_2">先读身份披露</h2>
+<ul>
+<li><strong>样本由 GLM-5.3（Z.ai）生成</strong>；任务规格由其出题，分析与裁定由 <strong>Hy4 flash</strong> 执行。</li>
+<li><strong>出题方 = 分析者 = Hy4 flash</strong>。这<strong>不是第三方独立评测</strong>。我们不要求你相信"看起来客观"。</li>
+<li>可信度来自<strong>公开的双窗口对照与出题方裁定留痕</strong>——原始样本、契约、结果，以及"49/49 全对"被推翻的那个节点，全部在本仓库。见 <a href="DISCLOSURE.html">DISCLOSURE.md</a> 与 <a href="verdicts/valid-conclusion-index.html">verdicts/</a>。</li>
+<li>我们<strong>没有</strong>追"AI 特有"错误，<strong>没有</strong>人类对照组，不声称发现了新的错误类别。</li>
+</ul>
+<h2 id="_3">核心数字（含适用范围）</h2>
+<table>
+<thead>
+<tr>
+<th>主张</th>
+<th>数字</th>
+<th>范围与诚实说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>运行的明确契约用例</td>
+<td>168</td>
+<td>60 段程序片段，起步阶段，GLM-5.3 输出</td>
+</tr>
+<tr>
+<td>起步阶段真 bug</td>
+<td><strong>2</strong></td>
+<td>快照时机 + 切片基准；约占 1%——<strong>稀疏，不是主要错误模式</strong></td>
+</tr>
+<tr>
+<td>实为测试器/工具错误的用例</td>
+<td><strong>7</strong></td>
+<td>golden reference 元验证抓出——我们检查检查器</td>
+</tr>
+<tr>
+<td>双窗口重跑新增 bug</td>
+<td><strong>+1</strong></td>
+<td>终态锁定，出题方裁定确认 → <strong>累计 3</strong></td>
+</tr>
+<tr>
+<td>静态规则在真实项目上</td>
+<td><strong>8/8 全 miss</strong></td>
+<td>toy 规则在 8 个 SWE-bench 实例上全失败——路线直接关掉，不包装</td>
+</tr>
+<tr>
+<td>聚合侧接口缝隙</td>
+<td>6 + 6</td>
+<td>A1（6 组件）+ A2（6 个独立组件）；覆盖失败类型 T1–T6</td>
+</tr>
+</tbody>
+</table>
+<p>所有负面结论与正面证据同仓发布。见 <a href="docs/limitations.html">docs/limitations.md</a>。</p>
+<h2 id="_4">真正可复用的四点</h2>
+<ol>
+<li><strong>把契约写在外面</strong>——写清「外部改动 X 后，已记录结果应是什么」；<code>see line 42</code> 这种注释不是契约。</li>
+<li><strong>给检查器做元验证</strong>——golden reference 拦下 7 次「把正确代码误判为 bug」。但那份对照也是我们写的，它同样可能错（见被推翻的"全对"）。</li>
+<li><strong>用第二份独立样本</strong>——双窗口对照发现了 7 个注入用例都没覆盖的盲区。</li>
+<li><strong>盯组合而非单方法</strong>——3 个真 bug 全在方法交互的状态/时序上，逐个看方法都完美。</li>
+</ol>
+<h2 id="_5">仓库结构</h2>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docs/</code></td>
+<td>结论、诚实边界、方法论、失败类型分类学</td>
+</tr>
+<tr>
+<td><code>data/samples/</code></td>
+<td>GLM-5.3 原始样本，逐字保存（v1–v4b + 聚合）</td>
+</tr>
+<tr>
+<td><code>data/protocols/</code></td>
+<td>采集规格 / 生成 Prompt</td>
+</tr>
+<tr>
+<td><code>data/contracts/</code></td>
+<td>行为契约集（v2、v3）</td>
+</tr>
+<tr>
+<td><code>data/results/</code></td>
+<td>运行结果、AST 扫描、双窗口差分、元验证</td>
+</tr>
+<tr>
+<td><code>scripts/</code></td>
+<td>可跑的测试器 / 元验证 / 契约构建脚本（相对路径）</td>
+</tr>
+<tr>
+<td><code>verdicts/</code></td>
+<td>出题方裁定 + 历史结论（含被推翻的结论）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_6">复跑</h2>
+<p>见 <a href="REPRODUCE.html">REPRODUCE.md</a>。我们明确区分"已验证可跑"与"归档留存"的脚本，不笼统承诺"可复跑"。原始工件逐字保留；公开发布时只改写了身份与路径字符串（见 <a href="MANIFEST.html">MANIFEST.md</a>）。</p>
+<h2 id="_7">许可</h2>
+<p>代码 MIT；文本/数据 CC BY-NC-SA 4.0（见 <a href="LICENSE">LICENSE</a>）。</p><div class="foot">A reproducible experiment on the verifiability of AI-generated code. Code: MIT · Text/data: CC BY-NC-SA 4.0 · <a href="README.html">English</a> · <a href="README.zh.html">中文</a></div></div></body></html>

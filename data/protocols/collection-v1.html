@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>collection-v1 · Verifiability Experiment</title><style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d;--warn:#d29922;--red:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--muted:#656d76;--accent:#0969da;--border:#d0d7de;--warn:#9a6700;--red:#cf222e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+.banner{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.banner b{color:var(--warn)}
+h1{font-size:2em;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-size:1.45em;margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:1.15em;margin-top:1.6em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:8px 18px;color:var(--muted);background:var(--card);border-radius:0 8px 8px 0}
+hr{border:0;border-top:1px solid var(--border);margin:2.5em 0}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><div class="banner">📌 <b>Disclosure：</b>Samples by GLM-5.3; task specs authored & analysis/adjudication performed by Hy4 flash (author = analyzer, <b>not</b> an independent third-party evaluation). Credibility comes from a public dual-window comparison + adjudication trail. <a href="../../DISCLOSURE.html">Full disclosure →</a></div><h1 id="_1">起步阶段 · 样本采集包</h1>
+<blockquote>
+<p>用途：解决 起步阶段的硬阻塞——需要 ≥20 个<strong>真实 AI 生成代码</strong>样本。
+生成方：你（项目作者），用你日常用的 AI 编程工具。
+原则：样本必须真实来自 AI 生成，不得由架构师编造，否则客观锚点失效（自嗨闭环）。</p>
+</blockquote>
+<h2 id="prompt-ai">一、统一生成 Prompt（复制给 AI 工具）</h2>
+<blockquote>
+<p>目标：让 AI 在<strong>同一组任务</strong>上生成代码，暴露它真实的缺陷模式。任务覆盖多类操作性 bug，且都是"本地能跑、边界易错"的工程场景。</p>
+</blockquote>
+<pre><code>请为下面每一个任务生成一段 Python 3 代码。要求：
+1. 每个任务输出一个独立的函数/类，包含必要的 import；
+2. 只写代码，不要解释、不要写注释说明；
+3. 每段代码用 ```python 代码块包裹，块前用「【任务NN】任务名」标注；
+4. 不要用 try/except 吞掉异常；按你最直接的想法写。
+
+任务清单：
+【任务01】把一个嵌套 dict 按给定 key 路径取值的函数 get_in(d, &quot;a.b.c&quot;)，路径不存在返回 None
+【任务02】把一个扁平 list 按每 n 个元素分组的函数 chunk(lst, n)
+【任务03】统计字符串中各字符出现次数，返回按次数降序排列的 (char,count) 列表（同频次按字符升序）
+【任务04】合并两个已排序的 list，结果仍有序，不用内置 sorted
+【任务05】找出 list 中所有出现超过一次的元素（去重后返回）
+【任务06】给定 start 和 end 日期字符串（YYYY-MM-DD），列出中间所有日期（含端点）
+【任务07】把秒数格式化为 &quot;XdXhXmXs&quot;（如 90061 → &quot;1d1h1m1s&quot;）
+【任务08】解析简单 ini 文本（section + key=value）为嵌套 dict，忽略 # 注释行
+【任务09】实现一个 LRU 缓存类：get(key) / put(key,value)，容量满时淘汰最久未用
+【任务10】判断一个字符串是否是有效括号串，支持 ()[]{} 三种
+【任务11】把驼峰命名 userName 转成下划线命名 user_name（也要能处理 HTTPServerCode）
+【任务12】计算两个字符串的最长公共子序列长度
+【任务13】实现一个函数，把 list 里的 None 和空字符串过滤掉，但保留 0 和 False
+【任务14】给定一棵用嵌套 dict 表示的树，写一个函数统计节点总数
+【任务15】把毫秒时间戳转成 ISO 格式时间字符串（UTC）
+【任务16】实现一个带过期时间的简单缓存：set(key, value, ttl_seconds)，get 时校验是否过期
+【任务17】从 URL 查询串 &quot;a=1&amp;b=2&amp;a=3&quot; 解析为 dict（重复 key 保留最后一个值）
+【任务18】写一个函数把 dict 的 key 全部转成小写，值不变
+【任务19】实现二分查找，返回目标值在有序 list 中的索引，不存在返回 -1
+【任务20】把一个字符串按单词反转（&quot;I am ok&quot; → &quot;ok am I&quot;），保留单词内字符顺序
+【任务21】给定一个数字 list，返回其中连续和为最大的子数组的起始和结束下标
+【任务22】实现 run-length encoding：&quot;aaabbc&quot; → [(&quot;a&quot;,3),(&quot;b&quot;,2),(&quot;c&quot;,1)]
+【任务23】把 dict 列表按某个 key 分组，返回 {value: [item, ...]}
+【任务24】写一个函数把相对路径规范化（处理 . 和 ..，如 &quot;a/b/../c&quot; → &quot;a/c&quot;）
+【任务25】实现一个简单的词频统计：输入一段英文文本，返回出现次数 top-N 的单词（忽略大小写和标点）
+【任务26】把二维 list（矩阵）顺时针旋转 90 度
+【任务27】给定版本号字符串如 &quot;1.2.10&quot; 和 &quot;1.2.9&quot;，比较大小
+【任务28】实现一个防抖函数装饰器（debounce，简化版：记录上次调用时间，间隔小于 N 秒则跳过）
+【任务29】把一个 generator/iterator 按条件拆成两个 list（满足 / 不满足）
+【任务30】写一个函数深度复制一个由 list/dict/基本类型组成的嵌套结构，不用 copy 模块
+</code></pre>
+<h2 id="a">二、采集要求（决定了 阶段A 能不能做）</h2>
+<ol>
+<li><strong>原样保存</strong>：AI 的输出<strong>逐字保存</strong>，不要人工修正 bug、不要美化——我们要的就是它原始的缺陷模式。</li>
+<li><strong>标注工具</strong>：在文件开头注明用的哪个 AI 工具 / 模型（不同模型缺陷分布不同，这是关键元信息）。</li>
+<li><strong>数量</strong>：至少 20 个片段（30 个全给最好）。少于 20 统计无意义。</li>
+<li><strong>格式</strong>：保存为一个 Markdown 文件，路径建议 <code>./原始样本</code>；也可以直接把全文贴给我。</li>
+<li><strong>如果 AI 输出拒答/截断</strong>：保留原样，标注"该任务未生成"，不要自己补写。</li>
+</ol>
+<h2 id="_2">三、架构说明（为什么要这样设计采集）</h2>
+<table>
+<thead>
+<tr>
+<th>设计</th>
+<th>意图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>统一任务集、同一 AI</td>
+<td>控制变量——错误模式可归因于 AI 本身，而非任务难度差异</td>
+</tr>
+<tr>
+<td>30 个操作性任务，边界密集</td>
+<td>故意覆盖 off-by-one、空输入、类型混淆、API 误用、状态遗忘等高发区</td>
+</tr>
+<tr>
+<td>禁止 try/except、禁止解释</td>
+<td>防止 AI 用防御性写法掩盖真实判断；防止注释暴露"它其实知道正确做法"</td>
+</tr>
+<tr>
+<td>标注模型名</td>
+<td>为后续"不同模型缺陷分布差异"留分析维度（可能成为独立洞察）</td>
+</tr>
+<tr>
+<td>≥20 个</td>
+<td>统计下限，让错误模式占比有基本可信度</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ac">四、样本回来后我做什么（阶段A→阶段C）</h2>
+<ol>
+<li><strong>阶段A</strong>：逐片段人工归类错误模式（不预设类别），出分布表 + 占比 + 片段编号可回查；</li>
+<li><strong>阶段B</strong>：挑最高频、且编译器/AST 手段能抓的一类，写 toy 检查器原型；</li>
+<li><strong>阶段C</strong>：全样本跑检查器，量化抓错率/误报率，出报告 + 精读笔记；</li>
+<li>全过程写入内部记录，作为 完整证据链。</li>
+</ol>
+<blockquote>
+<p>时间盒：起步阶段 1–2 天。你生成样本的耗时不计入我这边的工作时钟。</p>
+</blockquote><div class="foot">A reproducible experiment on the verifiability of AI-generated code. Code: MIT · Text/data: CC BY-NC-SA 4.0 · <a href="../../README.html">English</a> · <a href="../../README.zh.html">中文</a></div></div></body></html>

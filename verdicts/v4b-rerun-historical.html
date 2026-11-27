@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>v4b-rerun-historical · Verifiability Experiment</title><style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d;--warn:#d29922;--red:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--muted:#656d76;--accent:#0969da;--border:#d0d7de;--warn:#9a6700;--red:#cf222e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+.banner{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.banner b{color:var(--warn)}
+h1{font-size:2em;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-size:1.45em;margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:1.15em;margin-top:1.6em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:8px 18px;color:var(--muted);background:var(--card);border-radius:0 8px 8px 0}
+hr{border:0;border-top:1px solid var(--border);margin:2.5em 0}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><div class="banner">📌 <b>Disclosure：</b>Samples by GLM-5.3; task specs authored & analysis/adjudication performed by Hy4 flash (author = analyzer, <b>not</b> an independent third-party evaluation). Credibility comes from a public dual-window comparison + adjudication trail. <a href="../DISCLOSURE.html">Full disclosure →</a></div><h1 id="a-v4b">阶段A v4b · 全新窗口重跑结论（双实现差分对照）</h1>
+<blockquote>
+<p>⚠️ <strong>纠错横幅（2026-11-25，项目作者后续澄清）</strong>：本文件正文写于角色澄清之前，其中"参考答案/标准答案"的表述<strong>已被推翻</strong>——《data/samples/samples-v4b-dual-window.md》实为<strong>项目作者用 GLM-5.3 全新窗口重跑生成的第二份样本</strong>，不是答案；且架构师身份应为<strong>出题方</strong>。正文作为历史过程记录保留，但<strong>一切结论以 <code>verdicts/author-adjudication.md</code> 为准</strong>：任务45 bug 已由出题方裁定为<strong>确定 bug</strong>（非"中高置信非铁证"），任务41 cont 已判为契约过拟合（非样本 bug），新样本 0 bug。</p>
+<p>生成：2026-11-25。触发：项目作者上传《data/samples/samples-v4b-dual-window.md》并要求「开全新窗口重跑 v4b」。
+方法（历史表述）：不复用上一轮 49 用例（避免继承其盲点），把 <strong>第一份 AI 样本</strong> 与 <strong>该文件（当时误当参考答案）</strong> 并排跑 37 个独立差分探针，凡行为不一致处逐条回规格文字仲裁。
+角色（历史表述）：样本 GLM-5.3 生成、参考答案出题方提供、分析 Hy4 flash——现已更正为：两份样本均 GLM-5.3 生成、Hy4 flash 为出题方。</p>
+</blockquote>
+<h2 id="_1">一、这不是严格盲判（诚实声明）</h2>
+<p>「全新窗口」指<strong>方法独立</strong>：本轮探针重新设计，不复用上一轮的契约用例。但分析者已先读过参考答案，因此不是严格意义上的「零上下文盲判」。此点如实标注，不冒充盲判。</p>
+<h2 id="_2">二、参考答案的性质与边界（关键前提）</h2>
+<p>答案文件是 10 个任务的<strong>参考实现</strong>，不是"标答 bug 清单"，也不是绝对权威：</p>
+<ul>
+<li>三处 MD5 一致 <code>616c40e5…</code>，10 块全可编译。</li>
+<li><strong>它自己也会错</strong>：任务44 <code>seal(tag=None)</code> 后 <code>backfill</code>，参考答案抛 <code>TypeError: NoneType + str</code> 崩溃，AI 样本反而正常返回。→ 参考答案只能作差分对照，不能当判定标准。</li>
+</ul>
+<h2 id="37-10">三、差分结果：37 探针 / 10 处分歧</h2>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>数量</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规格可仲裁的分歧</td>
+<td><strong>1</strong></td>
+<td>判为真实 bug（任务45）</td>
+</tr>
+<tr>
+<td>规格未定义区的分歧</td>
+<td>9</td>
+<td>记录，不判 bug</td>
+</tr>
+</tbody>
+</table>
+<h3 id="31-bug45-finalize">3.1 唯一真 bug：任务45 finalize 锁定失效</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规格</td>
+<td>要求3「finalize <strong>锁定</strong>该 key 并记入 note」；要求4 把 <code>late</code> 定义为"finalize 之后"的变更</td>
+</tr>
+<tr>
+<td>复现</td>
+<td><code>register('k') → feed(2) → finalize('k','N') → feed(3) → snapshot()</code></td>
+</tr>
+<tr>
+<td>期望 sum</td>
+<td><strong>2</strong>（锁定后 feed 无效）</td>
+</tr>
+<tr>
+<td>AI 样本</td>
+<td><strong>5</strong>（finalize 后仍累加）→ FAIL</td>
+</tr>
+<tr>
+<td>参考答案</td>
+<td><strong>2</strong>（拒绝锁定后 feed）→ PASS</td>
+</tr>
+<tr>
+<td>对照用例</td>
+<td>finalize 前 feed 累加：样本/答案均 5 → PASS（说明不是整体 feed 逻辑错，是锁定语义缺失）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>裁决：判为真实 bug，置信度中高（非铁证）。</strong> 反方观点必须并列保留：规格未像任务43 那样明写「finalize 后 feed 无效果」，「锁定」二字是否等价于"拒绝后续 feed"存在解释空间。若项目作者认定规格允许 finalize 后继续 feed，本判定即撤销。</p>
+<h3 id="32-bug">3.2 九处规格未定义区（不判 bug，如实记录）</h3>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>分歧点</th>
+<th>样本 vs 答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>41</td>
+<td>cont 空格处理（strip+加空格 vs 原样拼接）</td>
+<td><code>hi there</code> vs <code>hi  there</code></td>
+</tr>
+<tr>
+<td>41</td>
+<td>cont 非空格开头分支</td>
+<td>均拼接 vs 覆盖</td>
+</tr>
+<tr>
+<td>42</td>
+<td>history() 返回值外部改动是否污染内部</td>
+<td>污染 vs 副本隔离</td>
+</tr>
+<tr>
+<td>43</td>
+<td>同 txid 多次 open 时 post 定位</td>
+<td>首个 vs 末个</td>
+</tr>
+<tr>
+<td>43</td>
+<td>同 txid 混合 closed/open 时 supplement 定位</td>
+<td>落到旧 closed vs 无效果</td>
+</tr>
+<tr>
+<td>44</td>
+<td>seal(tag=None) 后 backfill</td>
+<td>正常 vs <strong>答案崩溃</strong></td>
+</tr>
+<tr>
+<td>44</td>
+<td>view() 返回值 items 外部改动是否污染</td>
+<td>污染 vs 副本隔离</td>
+</tr>
+<tr>
+<td>45</td>
+<td>重复 finalize</td>
+<td>note 被覆盖 N2 vs 拒绝第二次</td>
+</tr>
+<tr>
+<td>48</td>
+<td>at(s) 越界</td>
+<td>IndexError vs None</td>
+</tr>
+</tbody>
+</table>
+<p>这些不是 bug，是规格留白导致的实现自由度。列出它们本身有价值：它们标出了契约的完备性边界。</p>
+<h2 id="_3">四、为什么上一轮漏判（方法论教训，最值钱）</h2>
+<p>上一轮结论「49/49 全对、0 真 bug」并非全错，但有一个<strong>虚假的安全感来源</strong>：</p>
+<ul>
+<li>上一轮的「注入元验证 7/7 被抓」只注入了 <strong>引用代拷贝（4 个）+ 切片方向反（3 个）</strong>，<strong>没有注入任何"锁定失效"类错误</strong>。</li>
+<li>因此 7/7 只能证明契约对这两类注入有鉴别力，<strong>不能外推为契约完备</strong>。任务45 的 finalize→feed 组合点不在 7 个注入的任一族里，自然漏网。</li>
+</ul>
+<p><strong>提炼</strong>：元验证的覆盖面 = 注入 bug 的覆盖面。要声称"契约完备"，注入集必须覆盖规格的全部约束类型（拷贝/方向/锁定/边界/隔离），否则"元验证通过"只是局部通过。这条应回写 S8 规则集（新增 R4）。</p>
+<h2 id="_4">五、对既有结论的影响（未擅自改动，待决策）</h2>
+<table>
+<thead>
+<tr>
+<th>既有产物</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>证据链第 11 条（0 真 bug、IR 封存）</td>
+<td>需修订：新增 1 真 bug（置信度中高）；但"两类机制可稳定实现"的结论需降级为"在增量探针下仍发现 1 个终态锁定 bug"</td>
+</tr>
+<tr>
+<td><code>verdicts/v4b-historical-conclusion.md</code>（49/49、0 bug）</td>
+<td>需追加本轮重跑段落，不删除原记录（保留过程真实性）</td>
+</tr>
+<tr>
+<td>S6 样稿 #1 / S8 复盘</td>
+<td>样稿中"49/49 全对"表述需按裁决调整；S8 新增 R4</td>
+</tr>
+<tr>
+<td>IR 检查器封存决策</td>
+<td><strong>不变</strong>——三类机制各 1（快照时机 v2-12 / 切片基准 v3-17 / 终态锁定 v4b-45），仍未达每类 ≥3</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">六、边界</h2>
+<ul>
+<li>单题单 bug，且置信度中高非铁证；不构成统计结论。</li>
+<li>差分探针 37 个，覆盖规格主要约束但未穷尽所有组合。</li>
+<li>参考答案非权威（自身有崩溃点），仅作对照。</li>
+<li>未改 、原 v4b 结论、样稿——修订待项目作者授权。</li>
+</ul><div class="foot">A reproducible experiment on the verifiability of AI-generated code. Code: MIT · Text/data: CC BY-NC-SA 4.0 · <a href="../README.html">English</a> · <a href="../README.zh.html">中文</a></div></div></body></html>

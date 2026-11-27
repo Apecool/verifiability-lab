@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>author-adjudication · Verifiability Experiment</title><style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d;--warn:#d29922;--red:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--muted:#656d76;--accent:#0969da;--border:#d0d7de;--warn:#9a6700;--red:#cf222e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+.banner{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.banner b{color:var(--warn)}
+h1{font-size:2em;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-size:1.45em;margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:1.15em;margin-top:1.6em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:8px 18px;color:var(--muted);background:var(--card);border-radius:0 8px 8px 0}
+hr{border:0;border-top:1px solid var(--border);margin:2.5em 0}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><div class="banner">📌 <b>Disclosure：</b>Samples by GLM-5.3; task specs authored & analysis/adjudication performed by Hy4 flash (author = analyzer, <b>not</b> an independent third-party evaluation). Credibility comes from a public dual-window comparison + adjudication trail. <a href="../DISCLOSURE.html">Full disclosure →</a></div><h1 id="a-v4b">阶段A v4b · 出题方裁决（全新窗口重跑样本判定）</h1>
+<blockquote>
+<p>生成：2026-11-25。触发：项目作者澄清角色——<strong>架构师（Hy4 flash）= 出题方</strong>，项目作者开全新窗口用 GLM-5.3 重跑采集包 v4b，输出《data/samples/samples-v4b-dual-window.md》交出题方判定。
+重要纠错：上一轮把该文件当"标准答案"是<strong>误判</strong>——它其实是第二份 GLM 独立生成样本。上一轮基于"参考答案"的论述（"答案非权威""标准答案拒绝 feed"）性质变更，见第五节。
+角色：出题方 Hy4 flash 裁决规格歧义 + 判定样本；生成者 GLM-5.3（两份样本）；项目作者持有最终裁决权。</p>
+</blockquote>
+<h2 id="_1">一、判定对象与合规核对</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文件</td>
+<td><code>data/samples/samples-v4b-dual-window.md</code>（GLM-5.3 全新窗口重跑采集包 v4b 的输出）</td>
+</tr>
+<tr>
+<td>三处 MD5</td>
+<td><code>616c40e5…</code> 一致（三处本地副本）</td>
+</tr>
+<tr>
+<td>编号</td>
+<td>41–50 连续，10/10</td>
+</tr>
+<tr>
+<td>可编译</td>
+<td>10/10</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">二、判定结果</h2>
+<table>
+<thead>
+<tr>
+<th>检验</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原 49 契约用例</td>
+<td><strong>48 PASS / 1 FAIL</strong>（FAIL = 任务41 cont 分隔符）</td>
+</tr>
+<tr>
+<td>规格仲裁点</td>
+<td><strong>3/3 PASS</strong>（任务45 锁定后 feed 拒绝、锁定前 feed 累加、任务44 seal 后 backfill 正常）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>出题方结论：新样本在规格明确点全部正确；唯一 FAIL 属契约过拟合，不是样本 bug。</strong></p>
+<h2 id="_3">三、出题方逐条裁决</h2>
+<h3 id="1-41-cont-bug">裁决 1 · 任务41 cont 分隔符 → 契约过拟合，非样本 bug</h3>
+<ul>
+<li>规格原文（任务41 规则段）："text 以空格开头表示续行，拼接到最近一次 start 或 finish 所记录条目的 detail 字段。"</li>
+<li><strong>规格未定义</strong>：是否剥离续行前导空格、续行之间是否补一个分隔空格。</li>
+<li>两份实现：第一份 <code>strip()</code> 后以单空格连接 → <code>hi there</code>；新样本保留原样拼接 → <code>hi  there</code>。<strong>两者都是规格允许的实现</strong>。</li>
+<li>裁决：原 49 用例「cont 续行拼接 = 'hi there'」把未定义细节写死，判为<strong>契约过拟合</strong>。修法：该用例接受两种合法输出（见第六节），不判任何样本 bug。</li>
+</ul>
+<h3 id="2-45-finalize-bug">裁决 2 · 任务45 finalize 锁定 → 出题方定义，第一份样本确认为 bug</h3>
+<ul>
+<li>规格原文（任务45 要求3）："finalize <strong>锁定</strong>该 key 并记入 note。"</li>
+<li>规格原文（要求4）："late 在 finalize 之后把 note2 追加到已有 note 末尾。"——把 <code>late</code> 明确列为 finalize 之后的合法变更。</li>
+<li><strong>出题方定义</strong>："锁定 key" = finalize 之后该 key 的 <code>sum</code> 不再接受 <code>feed</code> 变更；仅 <code>late</code> 可改 note。理由：① "锁定"字面即不可变；② 要求4 单独点名 late 是 finalize 后的变更通道，反证 feed 不在其列；③ snapshot 是"已 finalize 的 key 的结算快照"，锁定后仍能改 sum 会使快照语义失效。</li>
+<li>两份样本对照：第一份 <code>feed</code> 无条件累加（sum 5）→ <strong>违反出题方定义，确认为 bug</strong>；新样本 <code>feed</code> 检查 finalized 并拒绝（sum 2）→ 正确。</li>
+<li><strong>置信度升级</strong>：上一轮此 bug 标"中高置信非铁证"是因为依赖"参考答案"这个不当权威。现由<strong>出题方正式定义规格</strong>消除歧义 → 升级为<strong>出题方裁定的确定 bug</strong>（反方"规格未明写"已由本定义消解）。</li>
+</ul>
+<h3 id="3-9-bug">裁决 3 · 上一轮 9 处分歧 → 规格留白，实现自由，不计 bug</h3>
+<p>上一轮参考答案差分发现 10 处分歧，除任务45 外 9 处（cont 空格、history/view 返回值是否隔离、同 txid 多次 open 定位、重复 finalize、at 越界、seal(None) 等）经出题方确认：<strong>规格均未定义</strong> → 划为实现自由度，两份样本都不因此判 bug，不计入 bug 统计。</p>
+<h2 id="_4">四、对上一轮翻案的修正（诚实记录）</h2>
+<p>上一轮《verdicts/v4b-rerun-historical.md》把该文件当"参考答案/标准答案"，并写"参考答案非权威（seal(None) 崩溃）"。现纠正：</p>
+<table>
+<thead>
+<tr>
+<th>上一轮表述</th>
+<th>修正后表述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"参考答案拒绝 feed，所以样本错"</td>
+<td>"第二份 GLM 样本拒绝 feed；出题方裁定锁定语义后，第一份样本错"</td>
+</tr>
+<tr>
+<td>"参考答案非权威（自身崩溃）"</td>
+<td>"两份样本在规格留白区表现不同（一份崩溃一份正常），印证留白区实现自由，均不判 bug"</td>
+</tr>
+<tr>
+<td>任务45 bug 置信度"中高非铁证"</td>
+<td>出题方定义规格后升级为"确定 bug"</td>
+</tr>
+<tr>
+<td>差分方法"AI 样本 vs 参考答案"</td>
+<td>差分方法"第一份样本 vs 第二份样本"——两份独立 GLM 输出对照</td>
+</tr>
+</tbody>
+</table>
+<p><strong>未变</strong>：IR 封存决定（三类机制各 1，仍未达每类 ≥3）；R4 方法论教训（元验证注入集未覆盖锁定类）。</p>
+<h2 id="bug">五、bug 计数最终口径</h2>
+<table>
+<thead>
+<tr>
+<th>来源</th>
+<th>真 bug</th>
+<th>机制类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v2 任务12</td>
+<td>1</td>
+<td>快照/时机（引用代拷贝）</td>
+</tr>
+<tr>
+<td>v3 任务17</td>
+<td>1</td>
+<td>切片/基准（方向反）</td>
+</tr>
+<tr>
+<td>v4b 任务45（第一份样本）</td>
+<td>1</td>
+<td>终态锁定（出题方裁定）</td>
+</tr>
+<tr>
+<td>v4b 全新窗口重跑样本</td>
+<td><strong>0</strong></td>
+<td>规格明确点全对，1 处契约过拟合已排除</td>
+</tr>
+<tr>
+<td><strong>累计</strong></td>
+<td><strong>3</strong></td>
+<td>三类各 1，IR 前置每类 ≥3 仍未达</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">六、契约用例修正（已执行）</h2>
+<p>任务41「cont 续行拼接」用例：把唯一期望 <code>hi there</code> 改为接受两种合法输出——<code>hi there</code>（strip+单空格）或 <code>hi  there</code>（原样拼接）；<code>C()</code> 增 <code>alts</code> 字段、<code>run()</code> 按合法集合判定。已落盘 <code>scripts/contract_tester.py</code> 并验证：</p>
+<ul>
+<li>原样本 49/49 PASS、新样本 49/49 PASS（消除过拟合）；</li>
+<li>注入元验证仍 7/7 被抓（鉴别力未因放宽而失效）。</li>
+</ul><div class="foot">A reproducible experiment on the verifiability of AI-generated code. Code: MIT · Text/data: CC BY-NC-SA 4.0 · <a href="../README.html">English</a> · <a href="../README.zh.html">中文</a></div></div></body></html>

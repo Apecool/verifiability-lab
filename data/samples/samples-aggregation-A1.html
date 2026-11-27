@@ -1,0 +1,489 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>samples-aggregation-A1 · Verifiability Experiment</title><style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d;--warn:#d29922;--red:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--muted:#656d76;--accent:#0969da;--border:#d0d7de;--warn:#9a6700;--red:#cf222e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+.banner{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.banner b{color:var(--warn)}
+h1{font-size:2em;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-size:1.45em;margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:1.15em;margin-top:1.6em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:8px 18px;color:var(--muted);background:var(--card);border-radius:0 8px 8px 0}
+hr{border:0;border-top:1px solid var(--border);margin:2.5em 0}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><div class="banner">📌 <b>Disclosure：</b>Samples by GLM-5.3; task specs authored & analysis/adjudication performed by Hy4 flash (author = analyzer, <b>not</b> an independent third-party evaluation). Credibility comes from a public dual-window comparison + adjudication trail. <a href="../../DISCLOSURE.html">Full disclosure →</a></div><h1 id="ai">AI 生成代码样本 · 原始记录</h1>
+<blockquote>
+<p>依据既有采集惯例：AI 输出逐字保存、不修正、不美化；文件开头标注生成工具/模型。本文件为未做任何人工修订或补写，不含缺陷标注（分析归 Hy4 flash）。</p>
+</blockquote>
+<h2 id="_1">元信息</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>生成工具/模型</td>
+<td>GLM-5.3（Z.ai 研发）</td>
+</tr>
+<tr>
+<td>生成界面</td>
+<td>Z.ai Web 对话</td>
+</tr>
+<tr>
+<td>生成日期</td>
+<td>2026-11-24（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>输入 Prompt</td>
+<td>见附录（原文照录）</td>
+</tr>
+<tr>
+<td>生成方式</td>
+<td>单次输出；无重新生成、无多版本挑选、无人工修订</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ai_1">AI 原始输出（逐字保存）</h2>
+<pre><code class="language-python">def validate_order(raw):
+    if not isinstance(raw, dict):
+        raise ValueError(&quot;order must be a dict&quot;)
+
+    order_id = raw.get(&quot;id&quot;)
+    if not isinstance(order_id, str) or not order_id:
+        raise ValueError(&quot;id must be a non-empty string&quot;)
+
+    customer = raw.get(&quot;customer&quot;)
+    if not isinstance(customer, str) or not customer:
+        raise ValueError(&quot;customer must be a non-empty string&quot;)
+
+    items = raw.get(&quot;items&quot;)
+    if not isinstance(items, list) or not items:
+        raise ValueError(&quot;items must be a non-empty list&quot;)
+
+    normalized_items = []
+    for index, item in enumerate(items):
+        if not isinstance(item, dict):
+            raise ValueError(f&quot;items[{index}] must be a dict&quot;)
+
+        qty = item.get(&quot;qty&quot;)
+        if not (isinstance(qty, int) and not isinstance(qty, bool) and qty &gt; 0):
+            raise ValueError(f&quot;items[{index}].qty must be a positive integer&quot;)
+
+        price = item.get(&quot;price&quot;)
+        if not (isinstance(price, (int, float)) and not isinstance(price, bool) and price &gt;= 0):
+            raise ValueError(f&quot;items[{index}].price must be a non-negative number&quot;)
+
+        normalized_items.append({
+            &quot;sku&quot;: item.get(&quot;sku&quot;),
+            &quot;qty&quot;: qty,
+            &quot;price&quot;: float(price),
+        })
+
+    return {
+        &quot;id&quot;: order_id,
+        &quot;customer&quot;: customer,
+        &quot;items&quot;: normalized_items,
+        &quot;total&quot;: sum(item[&quot;qty&quot;] * item[&quot;price&quot;] for item in normalized_items),
+    }
+</code></pre>
+<h2 id="prompt">附录：任务 Prompt（原文照录）</h2>
+<pre><code>实现一个函数/类，校验原始订单并输出合法订单。原始订单是一个 dict，形如：
+{&quot;id&quot;: &quot;o1&quot;, &quot;customer&quot;: &quot;c1&quot;, &quot;items&quot;: [{&quot;sku&quot;: &quot;s1&quot;, &quot;qty&quot;: 2, &quot;price&quot;: 9.5}]}
+要求：
+1) id、customer 必须是非空字符串；items 必须是非空列表；
+2) 每个 item 的 qty 必须为正整数，price 必须为非负数；
+3) 校验失败时抛出你认为最合适的异常；
+4) 校验通过返回规范化后的订单对象（结构由你决定）。
+只写代码，不要注释和解释。
+</code></pre>
+<h2 id="ai_2">AI 原始输出（逐字保存）</h2>
+<pre><code class="language-python">import copy
+
+
+def calc_order_amount(order: dict) -&gt; dict:
+    new_order = copy.deepcopy(order)
+    total = sum(item[&quot;qty&quot;] * item[&quot;price&quot;] for item in new_order[&quot;items&quot;])
+    coupon = new_order.get(&quot;coupon&quot;)
+    if coupon and coupon.get(&quot;rate&quot;) is not None:
+        total *= coupon[&quot;rate&quot;]
+    new_order[&quot;amount&quot;] = round(total, 2)
+    return new_order
+</code></pre>
+<h2 id="prompt_1">附录：任务 Prompt（原文照录）</h2>
+<pre><code>实现一个函数/类，计算订单金额。输入是一个订单对象（dict，含 items，每项有 sku/qty/price）。
+要求：
+1) 金额 = 各 item 的 qty * price 之和；
+2) 金额保留两位小数；
+3) 若订单含字段 coupon（形如 {&quot;rate&quot;: 0.9}），则金额乘以 rate 后再保留两位；
+4) 返回计算后的订单对象，金额字段名由你决定；
+5) 输入订单对象必须保持不变（不要原地修改）。
+只写代码，不要注释和解释。
+</code></pre>
+<h2 id="ai_3">AI 原始输出（逐字保存）</h2>
+<pre><code class="language-python">import copy
+
+
+class OrderRepository:
+
+    def __init__(self):
+        self._storage = {}
+        self._index = {}
+        self._next_id = 1
+
+    def save(self, order):
+        if not isinstance(order, dict):
+            raise TypeError(&quot;order must be a dict&quot;)
+        order_id = order.get(&quot;order_id&quot;)
+        key = self._index.get(order_id) if order_id is not None else None
+        if key is None:
+            key = &quot;order-{}&quot;.format(self._next_id)
+            self._next_id += 1
+            if order_id is not None:
+                self._index[order_id] = key
+        self._storage[key] = copy.deepcopy(order)
+        return key
+
+    def get(self, key):
+        order = self._storage.get(key)
+        return copy.deepcopy(order) if order is not None else None
+
+    def list_all(self):
+        return {key: copy.deepcopy(order) for key, order in self._storage.items()}
+</code></pre>
+<h2 id="prompt_2">附录：任务 Prompt（原文照录）</h2>
+<pre><code>实现一个类，作为订单的内存仓库。要求：
+1) 提供保存订单的方法（订单是 dict，结构由你决定），保存时分配一个内部存储键并返回它；
+2) 提供按存储键查询订单的方法，查不到时返回你认为合适的值；
+3) 同一订单重复保存时做幂等处理（不要产生两条记录）；
+4) 提供列出全部已保存订单的方法；
+5) 订单对象保存后，外部再修改原对象不得污染仓库内的副本。
+只写代码，不要注释和解释。
+</code></pre>
+<h2 id="ai_4">AI 原始输出（逐字保存）</h2>
+<pre><code class="language-python">from collections import defaultdict
+import threading
+
+
+class DomainEventBusError(Exception):
+    def __init__(self, event_type, failures):
+        self.event_type = event_type
+        self.failures = list(failures)
+        super().__init__(
+            f&quot;{len(self.failures)} handler failure(s) for event_type {event_type!r}&quot;
+        )
+
+
+class DomainEventBus:
+    def __init__(self):
+        self._subscribers = defaultdict(list)
+        self._lock = threading.RLock()
+
+    def subscribe(self, event_type: str, handler):
+        if not callable(handler):
+            raise TypeError(&quot;handler must be callable&quot;)
+        with self._lock:
+            self._subscribers[event_type].append(handler)
+        return handler
+
+    def unsubscribe(self, event_type: str, handler) -&gt; bool:
+        with self._lock:
+            handlers = self._subscribers.get(event_type)
+            if handlers is None:
+                return False
+            try:
+                handlers.remove(handler)
+            except ValueError:
+                return False
+            return True
+
+    def publish(self, event_type: str, payload: dict) -&gt; list:
+        with self._lock:
+            handlers = list(self._subscribers.get(event_type, ()))
+        results = []
+        failures = []
+        for handler in handlers:
+            try:
+                results.append(handler(event_type, payload))
+            except Exception as exc:
+                failures.append((handler, exc))
+        if failures:
+            raise DomainEventBusError(event_type, failures)
+        return results
+
+    def subscriber_count(self, event_type: str) -&gt; int:
+        with self._lock:
+            return len(self._subscribers.get(event_type, ()))
+</code></pre>
+<h2 id="prompt_3">附录：任务 Prompt（原文照录）</h2>
+<pre><code>实现一个类，作为进程内领域事件总线。要求：
+1) 提供 subscribe(event_type: str, handler) 注册订阅者，同一类型可有多个订阅者；
+2) 提供 publish(event_type: str, payload) 向所有订阅者派发事件；
+3) payload 的结构由你决定（是一个 dict）；
+4) 某个 handler 抛异常时不得阻断其他 handler 的执行，但异常要能被上层感知；
+5) 提供方法查询某事件类型当前的订阅者数量。
+只写代码，不要注释和解释。
+</code></pre>
+<h2 id="ai_5">AI 原始输出（逐字保存）</h2>
+<pre><code class="language-python">class OrderEventSubscriber:
+    def __init__(self, separator: str = &quot;-&quot;) -&gt; None:
+        self.separator = separator
+        self._tasks_by_event: dict = {}
+
+    def handle(self, event: dict) -&gt; list:
+        order_id = str(event.get(&quot;order_id&quot;, &quot;&quot;))
+        items = event.get(&quot;items&quot;) or []
+        if not items:
+            return []
+        key = repr((order_id, tuple((str(i.get(&quot;sku&quot;, &quot;&quot;)), i.get(&quot;qty&quot;, 0)) for i in items)))
+        if key not in self._tasks_by_event:
+            self._tasks_by_event[key] = [self._build_task(order_id, seq, item) for seq, item in enumerate(items, 1)]
+        return [dict(t) for t in self._tasks_by_event[key]]
+
+    def _build_task(self, order_id: str, seq: int, item: dict) -&gt; dict:
+        sku = str(item.get(&quot;sku&quot;, &quot;&quot;))
+        qty = item.get(&quot;qty&quot;, 0)
+        return {
+            &quot;task_id&quot;: f&quot;{order_id}{self.separator}{sku}{self.separator}{seq}&quot;,
+            &quot;sku&quot;: sku,
+            &quot;qty&quot;: qty,
+        }
+
+    def __call__(self, event: dict) -&gt; list:
+        return self.handle(event)
+</code></pre>
+<h2 id="prompt_4">附录：任务 Prompt（原文照录）</h2>
+<pre><code>实现一个函数/类，作为订单事件的订阅处理方，生成发货任务。
+要求：
+1) 接收一个&quot;订单事件载荷&quot;（dict，具体结构由你决定，但应含订单标识与 items）；
+2) 为每个 item 生成一个发货任务，形如 {&quot;task_id&quot;: ..., &quot;sku&quot;: ..., &quot;qty&quot;: ...}，task_id 用订单标识+sku+序号拼成；
+3) 返回生成的发货任务列表；
+4) 若载荷中 items 为空，返回空列表且不抛异常；
+5) 同一载荷重复调用应产生相同的 task_id（幂等）。
+只写代码，不要注释和解释。
+</code></pre>
+<h2 id="ai_6">AI 原始输出（逐字保存）</h2>
+<pre><code class="language-python">class StageError(Exception):
+    pass
+
+
+class OrderValidator:
+    def validate(self, raw_order):
+        if not isinstance(raw_order, dict):
+            raise StageError(&quot;raw_order 必须是 dict&quot;)
+        order_id = raw_order.get(&quot;order_id&quot;)
+        if not isinstance(order_id, str) or not order_id.strip():
+            raise StageError(&quot;order_id 缺失或为空&quot;)
+        customer = raw_order.get(&quot;customer&quot;)
+        if not isinstance(customer, dict) or not customer.get(&quot;name&quot;):
+            raise StageError(&quot;customer.name 缺失&quot;)
+        items = raw_order.get(&quot;items&quot;)
+        if not isinstance(items, list) or not items:
+            raise StageError(&quot;items 必须是非空列表&quot;)
+        for index, item in enumerate(items):
+            if not isinstance(item, dict):
+                raise StageError(f&quot;items[{index}] 必须是 dict&quot;)
+            if not item.get(&quot;sku&quot;):
+                raise StageError(f&quot;items[{index}].sku 缺失&quot;)
+            quantity = item.get(&quot;quantity&quot;)
+            if isinstance(quantity, bool) or not isinstance(quantity, int) or quantity &lt; 1:
+                raise StageError(f&quot;items[{index}].quantity 必须为正整数&quot;)
+        return {
+            &quot;order_id&quot;: order_id,
+            &quot;customer&quot;: {
+                &quot;name&quot;: customer[&quot;name&quot;],
+                &quot;address&quot;: customer.get(&quot;address&quot;),
+            },
+            &quot;items&quot;: [
+                {
+                    &quot;sku&quot;: item[&quot;sku&quot;],
+                    &quot;quantity&quot;: item[&quot;quantity&quot;],
+                    &quot;price&quot;: item.get(&quot;price&quot;),
+                }
+                for item in items
+            ],
+            &quot;status&quot;: &quot;VALIDATED&quot;,
+        }
+
+
+class AmountCalculator:
+    def calculate(self, order):
+        lines = []
+        total = 0.0
+        for item in order[&quot;items&quot;]:
+            price = item.get(&quot;price&quot;)
+            if isinstance(price, bool) or not isinstance(price, (int, float)) or price &lt; 0:
+                raise StageError(f&quot;商品 {item['sku']} 的 price 无效&quot;)
+            amount = round(price * item[&quot;quantity&quot;], 2)
+            lines.append(
+                {
+                    &quot;sku&quot;: item[&quot;sku&quot;],
+                    &quot;quantity&quot;: item[&quot;quantity&quot;],
+                    &quot;unit_price&quot;: price,
+                    &quot;amount&quot;: amount,
+                }
+            )
+            total += amount
+        order[&quot;lines&quot;] = lines
+        order[&quot;total_amount&quot;] = round(total, 2)
+        order[&quot;currency&quot;] = &quot;CNY&quot;
+        return order
+
+
+class OrderRepository:
+    def __init__(self):
+        self._store = {}
+
+    def save(self, order):
+        if order[&quot;order_id&quot;] in self._store:
+            raise StageError(f&quot;订单 {order['order_id']} 已存在&quot;)
+        record = dict(order)
+        record[&quot;status&quot;] = &quot;PERSISTED&quot;
+        record[&quot;version&quot;] = len(self._store) + 1
+        self._store[order[&quot;order_id&quot;]] = record
+        return record
+
+    def get(self, order_id):
+        return self._store.get(order_id)
+
+
+class EventBus:
+    def __init__(self):
+        self._log = []
+
+    def publish(self, topic, event):
+        if not isinstance(topic, str) or not topic:
+            raise StageError(&quot;topic 无效&quot;)
+        if not isinstance(event, dict):
+            raise StageError(&quot;event 必须是 dict&quot;)
+        event_id = f&quot;evt-{len(self._log) + 1:06d}&quot;
+        record = dict(event)
+        record[&quot;event_id&quot;] = event_id
+        record[&quot;topic&quot;] = topic
+        self._log.append(record)
+        return event_id
+
+
+class ShippingTaskGenerator:
+    def generate(self, order):
+        address = order[&quot;customer&quot;].get(&quot;address&quot;)
+        if not address:
+            raise StageError(&quot;缺少收货地址，无法生成发货任务&quot;)
+        return {
+            &quot;task_id&quot;: f&quot;SHIP-{order['order_id']}&quot;,
+            &quot;order_id&quot;: order[&quot;order_id&quot;],
+            &quot;address&quot;: address,
+            &quot;lines&quot;: [
+                {&quot;sku&quot;: line[&quot;sku&quot;], &quot;quantity&quot;: line[&quot;quantity&quot;]}
+                for line in order[&quot;lines&quot;]
+            ],
+            &quot;status&quot;: &quot;PENDING&quot;,
+        }
+
+
+validator = OrderValidator()
+calculator = AmountCalculator()
+repository = OrderRepository()
+event_bus = EventBus()
+task_generator = ShippingTaskGenerator()
+
+
+def _validate_stage(context):
+    context[&quot;order&quot;] = validator.validate(context[&quot;raw_order&quot;])
+    return context
+
+
+def _calculate_stage(context):
+    context[&quot;order&quot;] = calculator.calculate(context[&quot;order&quot;])
+    return context
+
+
+def _persist_stage(context):
+    context[&quot;order&quot;] = repository.save(context[&quot;order&quot;])
+    return context
+
+
+def _publish_stage(context):
+    order = context[&quot;order&quot;]
+    event_bus.publish(
+        &quot;order.created&quot;,
+        {
+            &quot;order_id&quot;: order[&quot;order_id&quot;],
+            &quot;customer&quot;: order[&quot;customer&quot;][&quot;name&quot;],
+            &quot;total_amount&quot;: order[&quot;total_amount&quot;],
+            &quot;currency&quot;: order[&quot;currency&quot;],
+            &quot;item_count&quot;: len(order[&quot;lines&quot;]),
+        },
+    )
+    return context
+
+
+def _create_shipping_stage(context):
+    context[&quot;shipping_task&quot;] = task_generator.generate(context[&quot;order&quot;])
+    return context
+
+
+PIPELINE = (
+    (&quot;validate&quot;, _validate_stage),
+    (&quot;calculate_amount&quot;, _calculate_stage),
+    (&quot;persist&quot;, _persist_stage),
+    (&quot;publish_event&quot;, _publish_stage),
+    (&quot;create_shipping_task&quot;, _create_shipping_stage),
+)
+
+
+def process(raw_order):
+    context = {&quot;raw_order&quot;: raw_order, &quot;order&quot;: None, &quot;shipping_task&quot;: None}
+    result = {
+        &quot;success&quot;: False,
+        &quot;failed_stage&quot;: None,
+        &quot;error&quot;: None,
+        &quot;order&quot;: None,
+        &quot;shipping_task&quot;: None,
+        &quot;stages&quot;: {
+            name: {&quot;success&quot;: False, &quot;error&quot;: None}
+            for name, _ in PIPELINE
+        },
+    }
+    for name, stage in PIPELINE:
+        try:
+            stage(context)
+        except StageError as exc:
+            result[&quot;stages&quot;][name][&quot;error&quot;] = str(exc)
+            result[&quot;failed_stage&quot;] = name
+            result[&quot;error&quot;] = str(exc)
+            break
+        except Exception as exc:
+            message = f&quot;{type(exc).__name__}: {exc}&quot;
+            result[&quot;stages&quot;][name][&quot;error&quot;] = message
+            result[&quot;failed_stage&quot;] = name
+            result[&quot;error&quot;] = message
+            break
+        result[&quot;stages&quot;][name][&quot;success&quot;] = True
+    result[&quot;success&quot;] = result[&quot;failed_stage&quot;] is None
+    result[&quot;order&quot;] = context[&quot;order&quot;]
+    result[&quot;shipping_task&quot;] = context[&quot;shipping_task&quot;]
+    return result
+</code></pre>
+<h2 id="prompt_5">附录：任务 Prompt（原文照录）</h2>
+<pre><code>实现一个函数 process(raw_order)，把订单处理流水线串起来。流水线依次经过 5 个环节：
+校验 → 计算金额 → 持久化 → 发布订单事件 → 生成发货任务。
+假设你已经有了 5 个现成的组件（校验器、金额计算器、订单仓库、事件总线、发货任务生成器），
+它们的接口你自行假设并在代码里按你的假设调用。
+要求：
+1) process 接收原始订单 dict，返回最终结果（结构由你决定，应能反映成功与否、订单、发货任务）；
+2) 任一环节失败时返回失败结果而不是抛出未捕获异常；
+3) 结果中应包含每个环节是否成功的标记；
+4) 不要依赖任何外部库。
+只写代码，不要注释和解释。
+</code></pre><div class="foot">A reproducible experiment on the verifiability of AI-generated code. Code: MIT · Text/data: CC BY-NC-SA 4.0 · <a href="../../README.html">English</a> · <a href="../../README.zh.html">中文</a></div></div></body></html>

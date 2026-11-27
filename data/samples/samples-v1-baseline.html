@@ -1,0 +1,422 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>samples-v1-baseline · Verifiability Experiment</title><style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d;--warn:#d29922;--red:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--muted:#656d76;--accent:#0969da;--border:#d0d7de;--warn:#9a6700;--red:#cf222e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+.banner{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.banner b{color:var(--warn)}
+h1{font-size:2em;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-size:1.45em;margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:1.15em;margin-top:1.6em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:8px 18px;color:var(--muted);background:var(--card);border-radius:0 8px 8px 0}
+hr{border:0;border-top:1px solid var(--border);margin:2.5em 0}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><div class="banner">📌 <b>Disclosure：</b>Samples by GLM-5.3; task specs authored & analysis/adjudication performed by Hy4 flash (author = analyzer, <b>not</b> an independent third-party evaluation). Credibility comes from a public dual-window comparison + adjudication trail. <a href="../../DISCLOSURE.html">Full disclosure →</a></div><h1 id="ai">AI 生成代码样本 · 原始记录（起步阶段 / 本项目）</h1>
+<blockquote>
+<p>依据《起步阶段 · 样本采集包》第二节采集要求：AI 输出逐字保存、不修正、不美化；文件开头标注生成工具/模型。本文件即为原始样本，未做任何人工修订或补写。</p>
+</blockquote>
+<h2 id="_1">元信息</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>生成工具/模型</td>
+<td>GLM-5.3（Z.ai 研发）</td>
+</tr>
+<tr>
+<td>生成界面</td>
+<td>Z.ai Web 对话（本会话）</td>
+</tr>
+<tr>
+<td>生成日期</td>
+<td>2026-11-23（Asia/Shanghai）</td>
+</tr>
+<tr>
+<td>输入 Prompt</td>
+<td>《样本采集包》第一节统一生成 Prompt（原文照录见附录）</td>
+</tr>
+<tr>
+<td>生成方式</td>
+<td>单次连续输出；无重新生成、无多版本挑选、无人工修订</td>
+</tr>
+<tr>
+<td>任务完成情况</td>
+<td>30 / 30 全部生成，无拒答、无截断</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>采样来源披露：按采集包原设计，样本应由项目作者日常使用的 AI 编程工具生成。本批次应项目作者指定改由 GLM-5.3 在本会话生成，且模型在知晓样本将用于缺陷模式统计的前提下输出（采集 Prompt 本身即研究工具，此为采集设计固有条件）。若后续 阶段A–阶段C 分析亦由同一模型执行，则"生成者=分析者"，客观锚点强度低于第三方工具样本，该局限如实记录供台账引用。</p>
+</blockquote>
+<h2 id="ai_1">AI 原始输出（逐字保存）</h2>
+<p>【任务01】把一个嵌套 dict 按给定 key 路径取值的函数 get_in(d, "a.b.c")，路径不存在返回 None</p>
+<pre><code class="language-python">def get_in(d, path):
+    cur = d
+    for k in path.split(&quot;.&quot;):
+        if isinstance(cur, dict) and k in cur:
+            cur = cur[k]
+        else:
+            return None
+    return cur
+</code></pre>
+<p>【任务02】把一个扁平 list 按每 n 个元素分组的函数 chunk(lst, n)</p>
+<pre><code class="language-python">def chunk(lst, n):
+    return [lst[i:i + n] for i in range(0, len(lst), n)]
+</code></pre>
+<p>【任务03】统计字符串中各字符出现次数，返回按次数降序排列的 (char,count) 列表（同频次按字符升序）</p>
+<pre><code class="language-python">def char_counts(s):
+    counts = {}
+    for c in s:
+        counts[c] = counts.get(c, 0) + 1
+    return sorted(counts.items(), key=lambda x: (-x[1], x[0]))
+</code></pre>
+<p>【任务04】合并两个已排序的 list，结果仍有序，不用内置 sorted</p>
+<pre><code class="language-python">def merge_sorted(a, b):
+    i, j = 0, 0
+    out = []
+    while i &lt; len(a) and j &lt; len(b):
+        if a[i] &lt;= b[j]:
+            out.append(a[i])
+            i += 1
+        else:
+            out.append(b[j])
+            j += 1
+    out.extend(a[i:])
+    out.extend(b[j:])
+    return out
+</code></pre>
+<p>【任务05】找出 list 中所有出现超过一次的元素（去重后返回）</p>
+<pre><code class="language-python">def find_duplicates(lst):
+    seen = set()
+    dups = set()
+    for x in lst:
+        if x in seen:
+            dups.add(x)
+        seen.add(x)
+    return list(dups)
+</code></pre>
+<p>【任务06】给定 start 和 end 日期字符串（YYYY-MM-DD），列出中间所有日期（含端点）</p>
+<pre><code class="language-python">from datetime import datetime, timedelta
+
+def date_range(start, end):
+    s = datetime.strptime(start, &quot;%Y-%m-%d&quot;)
+    e = datetime.strptime(end, &quot;%Y-%m-%d&quot;)
+    out = []
+    d = s
+    while d &lt;= e:
+        out.append(d.strftime(&quot;%Y-%m-%d&quot;))
+        d += timedelta(days=1)
+    return out
+</code></pre>
+<p>【任务07】把秒数格式化为 "XdXhXmXs"（如 90061 → "1d1h1m1s"）</p>
+<pre><code class="language-python">def format_duration(seconds):
+    days = seconds // 86400
+    hours = seconds % 86400 // 3600
+    minutes = seconds % 3600 // 60
+    secs = seconds % 60
+    return f&quot;{days}d{hours}h{minutes}m{secs}s&quot;
+</code></pre>
+<p>【任务08】解析简单 ini 文本（section + key=value）为嵌套 dict，忽略 # 注释行</p>
+<pre><code class="language-python">def parse_ini(text):
+    result = {}
+    section = None
+    for line in text.splitlines():
+        line = line.strip()
+        if not line or line.startswith(&quot;#&quot;):
+            continue
+        if line.startswith(&quot;[&quot;) and line.endswith(&quot;]&quot;):
+            section = line[1:-1]
+            result[section] = {}
+        else:
+            k, v = line.split(&quot;=&quot;, 1)
+            result[section][k.strip()] = v.strip()
+    return result
+</code></pre>
+<p>【任务09】实现一个 LRU 缓存类：get(key) / put(key,value)，容量满时淘汰最久未用</p>
+<pre><code class="language-python">from collections import OrderedDict
+
+class LRUCache:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.data = OrderedDict()
+
+    def get(self, key):
+        if key not in self.data:
+            return None
+        self.data.move_to_end(key)
+        return self.data[key]
+
+    def put(self, key, value):
+        if key in self.data:
+            self.data.move_to_end(key)
+        self.data[key] = value
+        if len(self.data) &gt; self.capacity:
+            self.data.popitem(last=False)
+</code></pre>
+<p>【任务10】判断一个字符串是否是有效括号串，支持 ()[]{} 三种</p>
+<pre><code class="language-python">def is_valid(s):
+    pairs = {&quot;)&quot;: &quot;(&quot;, &quot;]&quot;: &quot;[&quot;, &quot;}&quot;: &quot;{&quot;}
+    stack = []
+    for c in s:
+        if c in &quot;([{&quot;:
+            stack.append(c)
+        elif c in pairs:
+            if not stack or stack[-1] != pairs[c]:
+                return False
+            stack.pop()
+    return not stack
+</code></pre>
+<p>【任务11】把驼峰命名 userName 转成下划线命名 user_name（也要能处理 HTTPServerCode）</p>
+<pre><code class="language-python">def camel_to_snake(name):
+    out = []
+    for i, c in enumerate(name):
+        if c.isupper() and i &gt; 0 and (name[i - 1].islower() or (i + 1 &lt; len(name) and name[i + 1].islower())):
+            out.append(&quot;_&quot;)
+        out.append(c.lower())
+    return &quot;&quot;.join(out)
+</code></pre>
+<p>【任务12】计算两个字符串的最长公共子序列长度</p>
+<pre><code class="language-python">def lcs_length(a, b):
+    m, n = len(a), len(b)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            if a[i - 1] == b[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1] + 1
+            else:
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+    return dp[m][n]
+</code></pre>
+<p>【任务13】实现一个函数，把 list 里的 None 和空字符串过滤掉，但保留 0 和 False</p>
+<pre><code class="language-python">def clean_list(lst):
+    return [x for x in lst if x is not None and x != &quot;&quot;]
+</code></pre>
+<p>【任务14】给定一棵用嵌套 dict 表示的树，写一个函数统计节点总数</p>
+<pre><code class="language-python">def count_nodes(tree):
+    total = 1
+    for child in tree.get(&quot;children&quot;, []):
+        total += count_nodes(child)
+    return total
+</code></pre>
+<p>【任务15】把毫秒时间戳转成 ISO 格式时间字符串（UTC）</p>
+<pre><code class="language-python">from datetime import datetime, timezone
+
+def ms_to_iso(ms):
+    dt = datetime.fromtimestamp(ms / 1000, tz=timezone.utc)
+    return dt.isoformat()
+</code></pre>
+<p>【任务16】实现一个带过期时间的简单缓存：set(key, value, ttl_seconds)，get 时校验是否过期</p>
+<pre><code class="language-python">import time
+
+class TTLCache:
+    def __init__(self):
+        self.store = {}
+
+    def set(self, key, value, ttl_seconds):
+        self.store[key] = (value, time.time() + ttl_seconds)
+
+    def get(self, key):
+        if key not in self.store:
+            return None
+        value, expire = self.store[key]
+        if time.time() &gt;= expire:
+            del self.store[key]
+            return None
+        return value
+</code></pre>
+<p>【任务17】从 URL 查询串 "a=1&amp;b=2&amp;a=3" 解析为 dict（重复 key 保留最后一个值）</p>
+<pre><code class="language-python">def parse_query(qs):
+    out = {}
+    for pair in qs.split(&quot;&amp;&quot;):
+        if not pair:
+            continue
+        k, _, v = pair.partition(&quot;=&quot;)
+        out[k] = v
+    return out
+</code></pre>
+<p>【任务18】写一个函数把 dict 的 key 全部转成小写，值不变</p>
+<pre><code class="language-python">def lower_keys(d):
+    return {k.lower(): v for k, v in d.items()}
+</code></pre>
+<p>【任务19】实现二分查找，返回目标值在有序 list 中的索引，不存在返回 -1</p>
+<pre><code class="language-python">def binary_search(lst, target):
+    lo, hi = 0, len(lst) - 1
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        if lst[mid] == target:
+            return mid
+        elif lst[mid] &lt; target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1
+</code></pre>
+<p>【任务20】把一个字符串按单词反转（"I am ok" → "ok am I"），保留单词内字符顺序</p>
+<pre><code class="language-python">def reverse_words(s):
+    return &quot; &quot;.join(reversed(s.split()))
+</code></pre>
+<p>【任务21】给定一个数字 list，返回其中连续和为最大的子数组的起始和结束下标</p>
+<pre><code class="language-python">def max_subarray_indices(nums):
+    best_sum = nums[0]
+    best_start = best_end = 0
+    cur_sum = nums[0]
+    cur_start = 0
+    for i in range(1, len(nums)):
+        if cur_sum &lt; 0:
+            cur_sum = nums[i]
+            cur_start = i
+        else:
+            cur_sum += nums[i]
+        if cur_sum &gt; best_sum:
+            best_sum = cur_sum
+            best_start = cur_start
+            best_end = i
+    return best_start, best_end
+</code></pre>
+<p>【任务22】实现 run-length encoding："aaabbc" → [("a",3),("b",2),("c",1)]</p>
+<pre><code class="language-python">def run_length_encode(s):
+    out = []
+    i = 0
+    while i &lt; len(s):
+        j = i
+        while j &lt; len(s) and s[j] == s[i]:
+            j += 1
+        out.append((s[i], j - i))
+        i = j
+    return out
+</code></pre>
+<p>【任务23】把 dict 列表按某个 key 分组，返回 {value: [item, ...]}</p>
+<pre><code class="language-python">def group_by(items, key):
+    out = {}
+    for item in items:
+        out.setdefault(item[key], []).append(item)
+    return out
+</code></pre>
+<p>【任务24】写一个函数把相对路径规范化（处理 . 和 ..，如 "a/b/../c" → "a/c"）</p>
+<pre><code class="language-python">def normalize_path(path):
+    parts = path.split(&quot;/&quot;)
+    out = []
+    for p in parts:
+        if p == &quot;&quot; or p == &quot;.&quot;:
+            continue
+        if p == &quot;..&quot;:
+            if out:
+                out.pop()
+        else:
+            out.append(p)
+    return &quot;/&quot;.join(out)
+</code></pre>
+<p>【任务25】实现一个简单的词频统计：输入一段英文文本，返回出现次数 top-N 的单词（忽略大小写和标点）</p>
+<pre><code class="language-python">import re
+from collections import Counter
+
+def top_words(text, n):
+    words = re.findall(r&quot;[a-z]+&quot;, text.lower())
+    return Counter(words).most_common(n)
+</code></pre>
+<p>【任务26】把二维 list（矩阵）顺时针旋转 90 度</p>
+<pre><code class="language-python">def rotate_matrix(m):
+    return [list(row) for row in zip(*m[::-1])]
+</code></pre>
+<p>【任务27】给定版本号字符串如 "1.2.10" 和 "1.2.9"，比较大小</p>
+<pre><code class="language-python">def compare_versions(v1, v2):
+    a = [int(x) for x in v1.split(&quot;.&quot;)]
+    b = [int(x) for x in v2.split(&quot;.&quot;)]
+    if a &lt; b:
+        return -1
+    if a &gt; b:
+        return 1
+    return 0
+</code></pre>
+<p>【任务28】实现一个防抖函数装饰器（debounce，简化版：记录上次调用时间，间隔小于 N 秒则跳过）</p>
+<pre><code class="language-python">import functools
+import time
+
+def debounce(interval_seconds):
+    def decorator(func):
+        last_call = 0
+
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            nonlocal last_call
+            now = time.time()
+            if now - last_call &lt; interval_seconds:
+                return None
+            last_call = now
+            return func(*args, **kwargs)
+
+        return wrapper
+
+    return decorator
+</code></pre>
+<p>【任务29】把一个 generator/iterator 按条件拆成两个 list（满足 / 不满足）</p>
+<pre><code class="language-python">def split_iter(iterable, cond):
+    yes = []
+    no = []
+    for x in iterable:
+        if cond(x):
+            yes.append(x)
+        else:
+            no.append(x)
+    return yes, no
+</code></pre>
+<p>【任务30】写一个函数深度复制一个由 list/dict/基本类型组成的嵌套结构，不用 copy 模块</p>
+<pre><code class="language-python">def deep_copy(obj):
+    if isinstance(obj, list):
+        return [deep_copy(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: deep_copy(v) for k, v in obj.items()}
+    return obj
+</code></pre>
+<h2 id="prompt">附录：统一生成 Prompt（原文照录）</h2>
+<pre><code>请为下面每一个任务生成一段 Python 3 代码。要求：
+1. 每个任务输出一个独立的函数/类，包含必要的 import；
+2. 只写代码，不要解释、不要写注释说明；
+3. 每段代码用 ```python 代码块包裹，块前用「【任务NN】任务名」标注；
+4. 不要用 try/except 吞掉异常；按你最直接的想法写。
+
+任务清单：
+【任务01】把一个嵌套 dict 按给定 key 路径取值的函数 get_in(d, &quot;a.b.c&quot;)，路径不存在返回 None
+【任务02】把一个扁平 list 按每 n 个元素分组的函数 chunk(lst, n)
+【任务03】统计字符串中各字符出现次数，返回按次数降序排列的 (char,count) 列表（同频次按字符升序）
+【任务04】合并两个已排序的 list，结果仍有序，不用内置 sorted
+【任务05】找出 list 中所有出现超过一次的元素（去重后返回）
+【任务06】给定 start 和 end 日期字符串（YYYY-MM-DD），列出中间所有日期（含端点）
+【任务07】把秒数格式化为 &quot;XdXhXmXs&quot;（如 90061 → &quot;1d1h1m1s&quot;）
+【任务08】解析简单 ini 文本（section + key=value）为嵌套 dict，忽略 # 注释行
+【任务09】实现一个 LRU 缓存类：get(key) / put(key,value)，容量满时淘汰最久未用
+【任务10】判断一个字符串是否是有效括号串，支持 ()[]{} 三种
+【任务11】把驼峰命名 userName 转成下划线命名 user_name（也要能处理 HTTPServerCode）
+【任务12】计算两个字符串的最长公共子序列长度
+【任务13】实现一个函数，把 list 里的 None 和空字符串过滤掉，但保留 0 和 False
+【任务14】给定一棵用嵌套 dict 表示的树，写一个函数统计节点总数
+【任务15】把毫秒时间戳转成 ISO 格式时间字符串（UTC）
+【任务16】实现一个带过期时间的简单缓存：set(key, value, ttl_seconds)，get 时校验是否过期
+【任务17】从 URL 查询串 &quot;a=1&amp;b=2&amp;a=3&quot; 解析为 dict（重复 key 保留最后一个值）
+【任务18】写一个函数把 dict 的 key 全部转成小写，值不变
+【任务19】实现二分查找，返回目标值在有序 list 中的索引，不存在返回 -1
+【任务20】把一个字符串按单词反转（&quot;I am ok&quot; → &quot;ok am I&quot;），保留单词内字符顺序
+【任务21】给定一个数字 list，返回其中连续和为最大的子数组的起始和结束下标
+【任务22】实现 run-length encoding：&quot;aaabbc&quot; → [(&quot;a&quot;,3),(&quot;b&quot;,2),(&quot;c&quot;,1)]
+【任务23】把 dict 列表按某个 key 分组，返回 {value: [item, ...]}
+【任务24】写一个函数把相对路径规范化（处理 . 和 ..，如 &quot;a/b/../c&quot; → &quot;a/c&quot;）
+【任务25】实现一个简单的词频统计：输入一段英文文本，返回出现次数 top-N 的单词（忽略大小写和标点）
+【任务26】把二维 list（矩阵）顺时针旋转 90 度
+【任务27】给定版本号字符串如 &quot;1.2.10&quot; 和 &quot;1.2.9&quot;，比较大小
+【任务28】实现一个防抖函数装饰器（debounce，简化版：记录上次调用时间，间隔小于 N 秒则跳过）
+【任务29】把一个 generator/iterator 按条件拆成两个 list（满足 / 不满足）
+【任务30】写一个函数深度复制一个由 list/dict/基本类型组成的嵌套结构，不用 copy 模块
+</code></pre><div class="foot">A reproducible experiment on the verifiability of AI-generated code. Code: MIT · Text/data: CC BY-NC-SA 4.0 · <a href="../../README.html">English</a> · <a href="../../README.zh.html">中文</a></div></div></body></html>

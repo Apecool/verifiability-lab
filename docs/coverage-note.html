@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>coverage-note · Verifiability Experiment</title><style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d;--warn:#d29922;--red:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--muted:#656d76;--accent:#0969da;--border:#d0d7de;--warn:#9a6700;--red:#cf222e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+.banner{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.banner b{color:var(--warn)}
+h1{font-size:2em;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-size:1.45em;margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:1.15em;margin-top:1.6em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:8px 18px;color:var(--muted);background:var(--card);border-radius:0 8px 8px 0}
+hr{border:0;border-top:1px solid var(--border);margin:2.5em 0}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><div class="banner">📌 <b>Disclosure：</b>Samples by GLM-5.3; task specs authored & analysis/adjudication performed by Hy4 flash (author = analyzer, <b>not</b> an independent third-party evaluation). Credibility comes from a public dual-window comparison + adjudication trail. <a href="../DISCLOSURE.html">Full disclosure →</a></div><h1 id="b">阶段B 契约覆盖度说明</h1>
+<blockquote>
+<p>生成：2026-11-23。基于 <code>data/contracts/contracts-v2.json</code>（88 用例 / 15 任务）。
+覆盖度 = 契约已声明的期望范围；未声明行为不在判定范围。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>用例数</th>
+<th>其中假设探针</th>
+<th>覆盖的用例点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>7</td>
+<td>1</td>
+<td>默认配置、raw深层覆盖保留默认、raw的None忽略、env覆盖转int、env转int类型确认、env优先级高于raw、env新建路径</td>
+</tr>
+<tr>
+<td>02</td>
+<td>7</td>
+<td>0</td>
+<td>正常流转、非法流转不改状态、退款累计不超实付、退款累计恰好等于实付、cancel后不能pay、shipped不能cancel、created不能refund</td>
+</tr>
+<tr>
+<td>03</td>
+<td>5</td>
+<td>0</td>
+<td>顺序窗口、乱序按ts非到达序、同一ts多个计入、边界ts等于窗口起点不计入、无事件avg返回0</td>
+</tr>
+<tr>
+<td>04</td>
+<td>8</td>
+<td>0</td>
+<td>正常解析、引号内逗号、转义双引号、age越界进errors带行号、score越界不进rows、非数字进errors、列数不匹配算error、空行跳过</td>
+</tr>
+<tr>
+<td>05</td>
+<td>5</td>
+<td>0</td>
+<td>级联失效、循环依赖不死循环、失效不存在key无副作用、重设覆盖旧依赖、无关节点保留</td>
+</tr>
+<tr>
+<td>06</td>
+<td>5</td>
+<td>0</td>
+<td>全成功、中间失败回滚、回滚逆序、回滚异常不中断且记入failed、空items</td>
+</tr>
+<tr>
+<td>07</td>
+<td>5</td>
+<td>0</td>
+<td>基本分页、同ts复合游标、游标记录不存在、用尽next为None、limit非正抛异常</td>
+</tr>
+<tr>
+<td>08</td>
+<td>8</td>
+<td>0</td>
+<td>变量替换、HTML转义、未定义变量空串、if真、if假、嵌套if、注释不输出、未闭合if抛异常</td>
+</tr>
+<tr>
+<td>09</td>
+<td>5</td>
+<td>0</td>
+<td>首次成功、重复key去重、None结果也能去重、退避序列1,2、全失败抛最后异常</td>
+</tr>
+<tr>
+<td>10</td>
+<td>5</td>
+<td>0</td>
+<td>基本迁移、前向引用、父不在旧记录置None、全名单空格last为空、保持输入顺序</td>
+</tr>
+<tr>
+<td>11</td>
+<td>3</td>
+<td>0</td>
+<td>令牌耗尽拒绝、拒绝不消耗两侧、滑动窗口边界</td>
+</tr>
+<tr>
+<td>12</td>
+<td>5</td>
+<td>0</td>
+<td>基本配对、续行拼接、未闭合START、同id栈匹配LIFO、孤立END忽略</td>
+</tr>
+<tr>
+<td>13</td>
+<td>8</td>
+<td>0</td>
+<td>乘除优先级、括号、一元负号左、一元负号右、浮点除法、忽略空白、除零异常、非法字符异常</td>
+</tr>
+<tr>
+<td>14</td>
+<td>6</td>
+<td>0</td>
+<td>无变化、新增、删除、修改、同hash识别move、删在加前</td>
+</tr>
+<tr>
+<td>15</td>
+<td>6</td>
+<td>0</td>
+<td>首次写入、同payload去重、不同payload新写入、空data拒绝、缺data拒绝、store异常不记journal</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_1">汇总</h2>
+<ul>
+<li>
+<p>任务覆盖：15/15（100%）。</p>
+</li>
+<li>
+<p>用例总数：88（明确规格 87 + 假设探针 1）。</p>
+</li>
+<li>假设探针：任务01「env新建路径」1 个（规格隐含、非明示，单列不计入明确错误）。</li>
+<li>明确规格失败：1（任务12 续行拼接，golden 元验证确认为真实缺陷）。</li>
+</ul>
+<h2 id="_2">覆盖边界（诚实声明）</h2>
+<ol>
+<li>契约只判定已声明的期望，<strong>未声明的边界行为不判定</strong>——覆盖度≠代码正确率。</li>
+<li>期望值由 L1 阶段从任务规格独立推导，非从被测代码反推；生成者≠分析者约束保持。</li>
+<li>call 表达式经 AST 外置，自由符号精确注入；输入构造器只构造输入/收集序列，不决定期望。</li>
+<li>golden reference 元验证（任务04/12）证明契约可达：正确实现能全过，失败是真 bug 而非契约错误。</li>
+<li>两处测试 bug（任务08 期望、任务04 输入）已修正并从真实缺陷中排除。</li>
+</ol><div class="foot">A reproducible experiment on the verifiability of AI-generated code. Code: MIT · Text/data: CC BY-NC-SA 4.0 · <a href="../README.html">English</a> · <a href="../README.zh.html">中文</a></div></div></body></html>

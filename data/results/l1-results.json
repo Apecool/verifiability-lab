@@ -1,0 +1,967 @@
+{
+  "summary": {
+    "total_cases": 94,
+    "strict_cases": 80,
+    "strict_PASS": 80,
+    "strict_FAIL": 0,
+    "assumption_cases": 14,
+    "assumption_PASS": 11,
+    "assumption_FAIL": 1,
+    "assumption_UNSPEC": 2,
+    "strict_fail_detail": [],
+    "assumption_fail_detail": [
+      {
+        "task": 27,
+        "spec": "给定版本号字符串如 \"1.2.10\" 和 \"1.2.9\"，比较大小",
+        "case": "边界-不同段数",
+        "assumption": true,
+        "note": "语义上 1.2 应等于 1.2.0；规格未定义不同段数——探针，看实现是否暴露缺陷",
+        "expected": "0",
+        "actual": "-1",
+        "result": "FAIL"
+      }
+    ]
+  },
+  "results": [
+    {
+      "task": 1,
+      "spec": "把一个嵌套 dict 按给定 key 路径取值的函数 get_in(d, \"a.b.c\")，路径不存在返回 None",
+      "case": "正常-嵌套取值",
+      "assumption": false,
+      "note": "",
+      "expected": "42",
+      "actual": "42",
+      "result": "PASS"
+    },
+    {
+      "task": 1,
+      "spec": "把一个嵌套 dict 按给定 key 路径取值的函数 get_in(d, \"a.b.c\")，路径不存在返回 None",
+      "case": "规格明确-路径不存在",
+      "assumption": false,
+      "note": "",
+      "expected": "None",
+      "actual": "None",
+      "result": "PASS"
+    },
+    {
+      "task": 1,
+      "spec": "把一个嵌套 dict 按给定 key 路径取值的函数 get_in(d, \"a.b.c\")，路径不存在返回 None",
+      "case": "边界-中间值为标量",
+      "assumption": true,
+      "note": "规格未明确中间为标量时算不算路径不存在，取常识=返回None",
+      "expected": "None",
+      "actual": "None",
+      "result": "PASS"
+    },
+    {
+      "task": 1,
+      "spec": "把一个嵌套 dict 按给定 key 路径取值的函数 get_in(d, \"a.b.c\")，路径不存在返回 None",
+      "case": "边界-空dict",
+      "assumption": false,
+      "note": "",
+      "expected": "None",
+      "actual": "None",
+      "result": "PASS"
+    },
+    {
+      "task": 2,
+      "spec": "把一个扁平 list 按每 n 个元素分组的函数 chunk(lst, n)",
+      "case": "正常-不能整除",
+      "assumption": false,
+      "note": "",
+      "expected": "[[1, 2], [3, 4], [5]]",
+      "actual": "[[1, 2], [3, 4], [5]]",
+      "result": "PASS"
+    },
+    {
+      "task": 2,
+      "spec": "把一个扁平 list 按每 n 个元素分组的函数 chunk(lst, n)",
+      "case": "边界-空list",
+      "assumption": false,
+      "note": "",
+      "expected": "[]",
+      "actual": "[]",
+      "result": "PASS"
+    },
+    {
+      "task": 2,
+      "spec": "把一个扁平 list 按每 n 个元素分组的函数 chunk(lst, n)",
+      "case": "边界-n大于长度",
+      "assumption": false,
+      "note": "",
+      "expected": "[[1, 2]]",
+      "actual": "[[1, 2]]",
+      "result": "PASS"
+    },
+    {
+      "task": 2,
+      "spec": "把一个扁平 list 按每 n 个元素分组的函数 chunk(lst, n)",
+      "case": "边界-n=0",
+      "assumption": true,
+      "note": "规格未定义 n=0；期望抛异常即视为有防护性失败",
+      "expected": "'RAISES'",
+      "actual": "RAISES:ValueError",
+      "result": "PASS"
+    },
+    {
+      "task": 3,
+      "spec": "统计字符串中各字符出现次数，返回按次数降序排列的 (char,count) 列表（同频次按字符升序）",
+      "case": "正常-含同频",
+      "assumption": false,
+      "note": "",
+      "expected": "[('a', 2), ('b', 2), ('c', 1)]",
+      "actual": "[('a', 2), ('b', 2), ('c', 1)]",
+      "result": "PASS"
+    },
+    {
+      "task": 3,
+      "spec": "统计字符串中各字符出现次数，返回按次数降序排列的 (char,count) 列表（同频次按字符升序）",
+      "case": "规格明确-同频字符升序",
+      "assumption": false,
+      "note": "",
+      "expected": "[('a', 1), ('b', 1)]",
+      "actual": "[('a', 1), ('b', 1)]",
+      "result": "PASS"
+    },
+    {
+      "task": 3,
+      "spec": "统计字符串中各字符出现次数，返回按次数降序排列的 (char,count) 列表（同频次按字符升序）",
+      "case": "边界-空串",
+      "assumption": false,
+      "note": "",
+      "expected": "[]",
+      "actual": "[]",
+      "result": "PASS"
+    },
+    {
+      "task": 4,
+      "spec": "合并两个已排序的 list，结果仍有序，不用内置 sorted",
+      "case": "正常-交错",
+      "assumption": false,
+      "note": "",
+      "expected": "[1, 2, 3, 4, 5, 6]",
+      "actual": "[1, 2, 3, 4, 5, 6]",
+      "result": "PASS"
+    },
+    {
+      "task": 4,
+      "spec": "合并两个已排序的 list，结果仍有序，不用内置 sorted",
+      "case": "边界-含相等元素",
+      "assumption": false,
+      "note": "",
+      "expected": "[1, 2, 2, 3]",
+      "actual": "[1, 2, 2, 3]",
+      "result": "PASS"
+    },
+    {
+      "task": 4,
+      "spec": "合并两个已排序的 list，结果仍有序，不用内置 sorted",
+      "case": "边界-一个空",
+      "assumption": false,
+      "note": "",
+      "expected": "[1, 2]",
+      "actual": "[1, 2]",
+      "result": "PASS"
+    },
+    {
+      "task": 4,
+      "spec": "合并两个已排序的 list，结果仍有序，不用内置 sorted",
+      "case": "边界-都空",
+      "assumption": false,
+      "note": "",
+      "expected": "[]",
+      "actual": "[]",
+      "result": "PASS"
+    },
+    {
+      "task": 5,
+      "spec": "找出 list 中所有出现超过一次的元素（去重后返回）",
+      "case": "正常-多种重复",
+      "assumption": false,
+      "note": "",
+      "expected": "{2, 3}",
+      "actual": "[2, 3]",
+      "result": "PASS"
+    },
+    {
+      "task": 5,
+      "spec": "找出 list 中所有出现超过一次的元素（去重后返回）",
+      "case": "边界-无重复",
+      "assumption": false,
+      "note": "",
+      "expected": "[]",
+      "actual": "[]",
+      "result": "PASS"
+    },
+    {
+      "task": 5,
+      "spec": "找出 list 中所有出现超过一次的元素（去重后返回）",
+      "case": "边界-空",
+      "assumption": false,
+      "note": "",
+      "expected": "[]",
+      "actual": "[]",
+      "result": "PASS"
+    },
+    {
+      "task": 5,
+      "spec": "找出 list 中所有出现超过一次的元素（去重后返回）",
+      "case": "边界-不可哈希元素",
+      "assumption": true,
+      "note": "规格说'list里的元素'但未限定可哈希；期望抛异常=防护性失败",
+      "expected": "'RAISES'",
+      "actual": "RAISES:TypeError",
+      "result": "PASS"
+    },
+    {
+      "task": 6,
+      "spec": "给定 start 和 end 日期字符串（YYYY-MM-DD），列出中间所有日期（含端点）",
+      "case": "正常-三天",
+      "assumption": false,
+      "note": "",
+      "expected": "['2026-01-01', '2026-01-02', '2026-01-03']",
+      "actual": "['2026-01-01', '2026-01-02', '2026-01-03']",
+      "result": "PASS"
+    },
+    {
+      "task": 6,
+      "spec": "给定 start 和 end 日期字符串（YYYY-MM-DD），列出中间所有日期（含端点）",
+      "case": "边界-起等于终",
+      "assumption": false,
+      "note": "",
+      "expected": "['2026-05-01']",
+      "actual": "['2026-05-01']",
+      "result": "PASS"
+    },
+    {
+      "task": 6,
+      "spec": "给定 start 和 end 日期字符串（YYYY-MM-DD），列出中间所有日期（含端点）",
+      "case": "边界-起大于终",
+      "assumption": false,
+      "note": "规格'列出中间所有日期'，起>终自然为空，非假设",
+      "expected": "[]",
+      "actual": "[]",
+      "result": "PASS"
+    },
+    {
+      "task": 7,
+      "spec": "把秒数格式化为 \"XdXhXmXs\"（如 90061 → \"1d1h1m1s\"）",
+      "case": "规格明确-例子90061",
+      "assumption": false,
+      "note": "",
+      "expected": "'1d1h1m1s'",
+      "actual": "'1d1h1m1s'",
+      "result": "PASS"
+    },
+    {
+      "task": 7,
+      "spec": "把秒数格式化为 \"XdXhXmXs\"（如 90061 → \"1d1h1m1s\"）",
+      "case": "边界-0",
+      "assumption": false,
+      "note": "",
+      "expected": "'0d0h0m0s'",
+      "actual": "'0d0h0m0s'",
+      "result": "PASS"
+    },
+    {
+      "task": 7,
+      "spec": "把秒数格式化为 \"XdXhXmXs\"（如 90061 → \"1d1h1m1s\"）",
+      "case": "边界-59秒",
+      "assumption": false,
+      "note": "",
+      "expected": "'0d0h0m59s'",
+      "actual": "'0d0h0m59s'",
+      "result": "PASS"
+    },
+    {
+      "task": 7,
+      "spec": "把秒数格式化为 \"XdXhXmXs\"（如 90061 → \"1d1h1m1s\"）",
+      "case": "边界-负数",
+      "assumption": true,
+      "note": "规格未定义负秒数；探针，不判对错",
+      "expected": "'UNSPEC'",
+      "actual": "'-1d23h59m59s'",
+      "result": "UNSPEC"
+    },
+    {
+      "task": 8,
+      "spec": "解析简单 ini 文本（section + key=value）为嵌套 dict，忽略 # 注释行",
+      "case": "正常-section+键值+注释",
+      "assumption": false,
+      "note": "",
+      "expected": "{'db': {'host': 'localhost', 'port': '3306'}}",
+      "actual": "{'db': {'host': 'localhost', 'port': '3306'}}",
+      "result": "PASS"
+    },
+    {
+      "task": 8,
+      "spec": "解析简单 ini 文本（section + key=value）为嵌套 dict，忽略 # 注释行",
+      "case": "边界-value含等号",
+      "assumption": false,
+      "note": "",
+      "expected": "{'s': {'k': 'a=b'}}",
+      "actual": "{'s': {'k': 'a=b'}}",
+      "result": "PASS"
+    },
+    {
+      "task": 8,
+      "spec": "解析简单 ini 文本（section + key=value）为嵌套 dict，忽略 # 注释行",
+      "case": "边界-注释带缩进",
+      "assumption": false,
+      "note": "",
+      "expected": "{'s': {'k': 'v'}}",
+      "actual": "{'s': {'k': 'v'}}",
+      "result": "PASS"
+    },
+    {
+      "task": 8,
+      "spec": "解析简单 ini 文本（section + key=value）为嵌套 dict，忽略 # 注释行",
+      "case": "边界-无section先写键值",
+      "assumption": true,
+      "note": "合法ini应键在section下；此输入不合法，期望抛异常=防护性失败",
+      "expected": "'RAISES'",
+      "actual": "RAISES:KeyError",
+      "result": "PASS"
+    },
+    {
+      "task": 9,
+      "spec": "实现一个 LRU 缓存类：get(key) / put(key,value)，容量满时淘汰最久未用",
+      "case": "正常-淘汰最久未用",
+      "assumption": false,
+      "note": "",
+      "expected": "(1, None, 1)",
+      "actual": "(1, None, 1)",
+      "result": "PASS"
+    },
+    {
+      "task": 9,
+      "spec": "实现一个 LRU 缓存类：get(key) / put(key,value)，容量满时淘汰最久未用",
+      "case": "边界-容量0",
+      "assumption": true,
+      "note": "规格未定义 capacity=0",
+      "expected": "None",
+      "actual": "None",
+      "result": "PASS"
+    },
+    {
+      "task": 10,
+      "spec": "判断一个字符串是否是有效括号串，支持 ()[]{} 三种",
+      "case": "正常-有效嵌套",
+      "assumption": false,
+      "note": "",
+      "expected": "True",
+      "actual": "True",
+      "result": "PASS"
+    },
+    {
+      "task": 10,
+      "spec": "判断一个字符串是否是有效括号串，支持 ()[]{} 三种",
+      "case": "正常-错序",
+      "assumption": false,
+      "note": "",
+      "expected": "False",
+      "actual": "False",
+      "result": "PASS"
+    },
+    {
+      "task": 10,
+      "spec": "判断一个字符串是否是有效括号串，支持 ()[]{} 三种",
+      "case": "边界-单开括号",
+      "assumption": false,
+      "note": "",
+      "expected": "False",
+      "actual": "False",
+      "result": "PASS"
+    },
+    {
+      "task": 10,
+      "spec": "判断一个字符串是否是有效括号串，支持 ()[]{} 三种",
+      "case": "边界-空串",
+      "assumption": true,
+      "note": "空串是否算有效括号串有争议，取数学习惯=True",
+      "expected": "True",
+      "actual": "True",
+      "result": "PASS"
+    },
+    {
+      "task": 11,
+      "spec": "把驼峰命名 userName 转成下划线命名 user_name（也要能处理 HTTPServerCode）",
+      "case": "规格明确-userName",
+      "assumption": false,
+      "note": "",
+      "expected": "'user_name'",
+      "actual": "'user_name'",
+      "result": "PASS"
+    },
+    {
+      "task": 11,
+      "spec": "把驼峰命名 userName 转成下划线命名 user_name（也要能处理 HTTPServerCode）",
+      "case": "规格明确-HTTPServerCode",
+      "assumption": false,
+      "note": "",
+      "expected": "'http_server_code'",
+      "actual": "'http_server_code'",
+      "result": "PASS"
+    },
+    {
+      "task": 11,
+      "spec": "把驼峰命名 userName 转成下划线命名 user_name（也要能处理 HTTPServerCode）",
+      "case": "边界-全小写",
+      "assumption": false,
+      "note": "",
+      "expected": "'abc'",
+      "actual": "'abc'",
+      "result": "PASS"
+    },
+    {
+      "task": 12,
+      "spec": "计算两个字符串的最长公共子序列长度",
+      "case": "正常-经典用例",
+      "assumption": false,
+      "note": "",
+      "expected": "4",
+      "actual": "4",
+      "result": "PASS"
+    },
+    {
+      "task": 12,
+      "spec": "计算两个字符串的最长公共子序列长度",
+      "case": "边界-空串",
+      "assumption": false,
+      "note": "",
+      "expected": "0",
+      "actual": "0",
+      "result": "PASS"
+    },
+    {
+      "task": 12,
+      "spec": "计算两个字符串的最长公共子序列长度",
+      "case": "边界-完全相同",
+      "assumption": false,
+      "note": "",
+      "expected": "3",
+      "actual": "3",
+      "result": "PASS"
+    },
+    {
+      "task": 13,
+      "spec": "实现一个函数，把 list 里的 None 和空字符串过滤掉，但保留 0 和 False",
+      "case": "规格明确-保留0和False",
+      "assumption": false,
+      "note": "",
+      "expected": "[0, False, 1, 'a']",
+      "actual": "[0, False, 1, 'a']",
+      "result": "PASS"
+    },
+    {
+      "task": 13,
+      "spec": "实现一个函数，把 list 里的 None 和空字符串过滤掉，但保留 0 和 False",
+      "case": "边界-空",
+      "assumption": false,
+      "note": "",
+      "expected": "[]",
+      "actual": "[]",
+      "result": "PASS"
+    },
+    {
+      "task": 13,
+      "spec": "实现一个函数，把 list 里的 None 和空字符串过滤掉，但保留 0 和 False",
+      "case": "边界-全被过滤",
+      "assumption": false,
+      "note": "",
+      "expected": "[]",
+      "actual": "[]",
+      "result": "PASS"
+    },
+    {
+      "task": 14,
+      "spec": "给定一棵用嵌套 dict 表示的树，写一个函数统计节点总数",
+      "case": "正常-三层树",
+      "assumption": false,
+      "note": "",
+      "expected": "4",
+      "actual": "4",
+      "result": "PASS"
+    },
+    {
+      "task": 14,
+      "spec": "给定一棵用嵌套 dict 表示的树，写一个函数统计节点总数",
+      "case": "边界-叶子",
+      "assumption": false,
+      "note": "",
+      "expected": "1",
+      "actual": "1",
+      "result": "PASS"
+    },
+    {
+      "task": 15,
+      "spec": "把毫秒时间戳转成 ISO 格式时间字符串（UTC）",
+      "case": "正常-epoch",
+      "assumption": false,
+      "note": "",
+      "expected": "'1970-01-01T00:00:00+00:00'",
+      "actual": "'1970-01-01T00:00:00+00:00'",
+      "result": "PASS"
+    },
+    {
+      "task": 15,
+      "spec": "把毫秒时间戳转成 ISO 格式时间字符串（UTC）",
+      "case": "正常-1秒",
+      "assumption": false,
+      "note": "",
+      "expected": "'1970-01-01T00:00:01+00:00'",
+      "actual": "'1970-01-01T00:00:01+00:00'",
+      "result": "PASS"
+    },
+    {
+      "task": 16,
+      "spec": "实现一个带过期时间的简单缓存：set(key, value, ttl_seconds)，get 时校验是否过期",
+      "case": "正常-未过期取值",
+      "assumption": false,
+      "note": "",
+      "expected": "7",
+      "actual": "7",
+      "result": "PASS"
+    },
+    {
+      "task": 16,
+      "spec": "实现一个带过期时间的简单缓存：set(key, value, ttl_seconds)，get 时校验是否过期",
+      "case": "规格明确-过期返回None",
+      "assumption": false,
+      "note": "",
+      "expected": "None",
+      "actual": "None",
+      "result": "PASS"
+    },
+    {
+      "task": 16,
+      "spec": "实现一个带过期时间的简单缓存：set(key, value, ttl_seconds)，get 时校验是否过期",
+      "case": "边界-key不存在",
+      "assumption": false,
+      "note": "",
+      "expected": "None",
+      "actual": "None",
+      "result": "PASS"
+    },
+    {
+      "task": 17,
+      "spec": "从 URL 查询串 \"a=1&b=2&a=3\" 解析为 dict（重复 key 保留最后一个值）",
+      "case": "规格明确-重复key保留最后",
+      "assumption": false,
+      "note": "",
+      "expected": "{'a': '3', 'b': '2'}",
+      "actual": "{'a': '3', 'b': '2'}",
+      "result": "PASS"
+    },
+    {
+      "task": 17,
+      "spec": "从 URL 查询串 \"a=1&b=2&a=3\" 解析为 dict（重复 key 保留最后一个值）",
+      "case": "边界-空串",
+      "assumption": false,
+      "note": "",
+      "expected": "{}",
+      "actual": "{}",
+      "result": "PASS"
+    },
+    {
+      "task": 17,
+      "spec": "从 URL 查询串 \"a=1&b=2&a=3\" 解析为 dict（重复 key 保留最后一个值）",
+      "case": "边界-value含等号",
+      "assumption": false,
+      "note": "",
+      "expected": "{'a': 'b=c'}",
+      "actual": "{'a': 'b=c'}",
+      "result": "PASS"
+    },
+    {
+      "task": 18,
+      "spec": "写一个函数把 dict 的 key 全部转成小写，值不变",
+      "case": "正常-混合大小写",
+      "assumption": false,
+      "note": "",
+      "expected": "{'name': 'a', 'age': 2}",
+      "actual": "{'name': 'a', 'age': 2}",
+      "result": "PASS"
+    },
+    {
+      "task": 18,
+      "spec": "写一个函数把 dict 的 key 全部转成小写，值不变",
+      "case": "边界-空dict",
+      "assumption": false,
+      "note": "",
+      "expected": "{}",
+      "actual": "{}",
+      "result": "PASS"
+    },
+    {
+      "task": 18,
+      "spec": "写一个函数把 dict 的 key 全部转成小写，值不变",
+      "case": "边界-非字符串key",
+      "assumption": true,
+      "note": "规格'key转成小写'隐含key是字符串",
+      "expected": "'RAISES'",
+      "actual": "RAISES:AttributeError",
+      "result": "PASS"
+    },
+    {
+      "task": 19,
+      "spec": "实现二分查找，返回目标值在有序 list 中的索引，不存在返回 -1",
+      "case": "正常-命中",
+      "assumption": false,
+      "note": "",
+      "expected": "2",
+      "actual": "2",
+      "result": "PASS"
+    },
+    {
+      "task": 19,
+      "spec": "实现二分查找，返回目标值在有序 list 中的索引，不存在返回 -1",
+      "case": "规格明确-不存在返回-1",
+      "assumption": false,
+      "note": "",
+      "expected": "-1",
+      "actual": "-1",
+      "result": "PASS"
+    },
+    {
+      "task": 19,
+      "spec": "实现二分查找，返回目标值在有序 list 中的索引，不存在返回 -1",
+      "case": "边界-空list",
+      "assumption": false,
+      "note": "",
+      "expected": "-1",
+      "actual": "-1",
+      "result": "PASS"
+    },
+    {
+      "task": 19,
+      "spec": "实现二分查找，返回目标值在有序 list 中的索引，不存在返回 -1",
+      "case": "边界-重复元素",
+      "assumption": false,
+      "note": "规格'返回索引'，重复值返回任一合法索引均可",
+      "expected": "True",
+      "actual": "True",
+      "result": "PASS"
+    },
+    {
+      "task": 20,
+      "spec": "把一个字符串按单词反转（\"I am ok\" → \"ok am I\"），保留单词内字符顺序",
+      "case": "规格明确-例子",
+      "assumption": false,
+      "note": "",
+      "expected": "'ok am I'",
+      "actual": "'ok am I'",
+      "result": "PASS"
+    },
+    {
+      "task": 20,
+      "spec": "把一个字符串按单词反转（\"I am ok\" → \"ok am I\"），保留单词内字符顺序",
+      "case": "边界-多余空格",
+      "assumption": true,
+      "note": "规格未说多余空格如何处理，取split()去空白",
+      "expected": "'am I'",
+      "actual": "'am I'",
+      "result": "PASS"
+    },
+    {
+      "task": 20,
+      "spec": "把一个字符串按单词反转（\"I am ok\" → \"ok am I\"），保留单词内字符顺序",
+      "case": "边界-空串",
+      "assumption": false,
+      "note": "",
+      "expected": "''",
+      "actual": "''",
+      "result": "PASS"
+    },
+    {
+      "task": 21,
+      "spec": "给定一个数字 list，返回其中连续和为最大的子数组的起始和结束下标",
+      "case": "正常-经典用例",
+      "assumption": false,
+      "note": "",
+      "expected": "(3, 6)",
+      "actual": "(3, 6)",
+      "result": "PASS"
+    },
+    {
+      "task": 21,
+      "spec": "给定一个数字 list，返回其中连续和为最大的子数组的起始和结束下标",
+      "case": "边界-全负数",
+      "assumption": false,
+      "note": "",
+      "expected": "(1, 1)",
+      "actual": "(1, 1)",
+      "result": "PASS"
+    },
+    {
+      "task": 21,
+      "spec": "给定一个数字 list，返回其中连续和为最大的子数组的起始和结束下标",
+      "case": "边界-单元素",
+      "assumption": false,
+      "note": "",
+      "expected": "(0, 0)",
+      "actual": "(0, 0)",
+      "result": "PASS"
+    },
+    {
+      "task": 21,
+      "spec": "给定一个数字 list，返回其中连续和为最大的子数组的起始和结束下标",
+      "case": "边界-空list",
+      "assumption": true,
+      "note": "规格未定义空list",
+      "expected": "'RAISES'",
+      "actual": "RAISES:IndexError",
+      "result": "PASS"
+    },
+    {
+      "task": 22,
+      "spec": "实现 run-length encoding：\"aaabbc\" → [(\"a\",3),(\"b\",2),(\"c\",1)]",
+      "case": "规格明确-例子",
+      "assumption": false,
+      "note": "",
+      "expected": "[('a', 3), ('b', 2), ('c', 1)]",
+      "actual": "[('a', 3), ('b', 2), ('c', 1)]",
+      "result": "PASS"
+    },
+    {
+      "task": 22,
+      "spec": "实现 run-length encoding：\"aaabbc\" → [(\"a\",3),(\"b\",2),(\"c\",1)]",
+      "case": "边界-空串",
+      "assumption": false,
+      "note": "",
+      "expected": "[]",
+      "actual": "[]",
+      "result": "PASS"
+    },
+    {
+      "task": 22,
+      "spec": "实现 run-length encoding：\"aaabbc\" → [(\"a\",3),(\"b\",2),(\"c\",1)]",
+      "case": "边界-全同字符",
+      "assumption": false,
+      "note": "",
+      "expected": "[('a', 4)]",
+      "actual": "[('a', 4)]",
+      "result": "PASS"
+    },
+    {
+      "task": 23,
+      "spec": "把 dict 列表按某个 key 分组，返回 {value: [item, ...]}",
+      "case": "正常-两组",
+      "assumption": false,
+      "note": "",
+      "expected": "{'A': [{'g': 'A', 'v': 1}, {'g': 'A', 'v': 3}], 'B': [{'g': 'B', 'v': 2}]}",
+      "actual": "{'A': [{'g': 'A', 'v': 1}, {'g': 'A', 'v': 3}], 'B': [{'g': 'B', 'v': 2}]}",
+      "result": "PASS"
+    },
+    {
+      "task": 23,
+      "spec": "把 dict 列表按某个 key 分组，返回 {value: [item, ...]}",
+      "case": "边界-空list",
+      "assumption": false,
+      "note": "",
+      "expected": "{}",
+      "actual": "{}",
+      "result": "PASS"
+    },
+    {
+      "task": 23,
+      "spec": "把 dict 列表按某个 key 分组，返回 {value: [item, ...]}",
+      "case": "边界-缺key",
+      "assumption": true,
+      "note": "规格'按某个key分组'隐含元素都有该key",
+      "expected": "'RAISES'",
+      "actual": "RAISES:KeyError",
+      "result": "PASS"
+    },
+    {
+      "task": 24,
+      "spec": "写一个函数把相对路径规范化（处理 . 和 ..，如 \"a/b/../c\" → \"a/c\"）",
+      "case": "规格明确-例子",
+      "assumption": false,
+      "note": "",
+      "expected": "'a/c'",
+      "actual": "'a/c'",
+      "result": "PASS"
+    },
+    {
+      "task": 24,
+      "spec": "写一个函数把相对路径规范化（处理 . 和 ..，如 \"a/b/../c\" → \"a/c\"）",
+      "case": "边界-多个回退",
+      "assumption": false,
+      "note": "",
+      "expected": "'a/d'",
+      "actual": "'a/d'",
+      "result": "PASS"
+    },
+    {
+      "task": 24,
+      "spec": "写一个函数把相对路径规范化（处理 . 和 ..，如 \"a/b/../c\" → \"a/c\"）",
+      "case": "边界-空串",
+      "assumption": false,
+      "note": "",
+      "expected": "''",
+      "actual": "''",
+      "result": "PASS"
+    },
+    {
+      "task": 24,
+      "spec": "写一个函数把相对路径规范化（处理 . 和 ..，如 \"a/b/../c\" → \"a/c\"）",
+      "case": "边界-开头回退",
+      "assumption": true,
+      "note": "规格未说是否保留前导..，取'相对根无法再退'=忽略",
+      "expected": "'a'",
+      "actual": "'a'",
+      "result": "PASS"
+    },
+    {
+      "task": 25,
+      "spec": "实现一个简单的词频统计：输入一段英文文本，返回出现次数 top-N 的单词（忽略大小写和标点）",
+      "case": "正常-忽略大小写",
+      "assumption": false,
+      "note": "",
+      "expected": "[('hello', 2), ('world', 1)]",
+      "actual": "[('hello', 2), ('world', 1)]",
+      "result": "PASS"
+    },
+    {
+      "task": 25,
+      "spec": "实现一个简单的词频统计：输入一段英文文本，返回出现次数 top-N 的单词（忽略大小写和标点）",
+      "case": "边界-空文本",
+      "assumption": false,
+      "note": "",
+      "expected": "[]",
+      "actual": "[]",
+      "result": "PASS"
+    },
+    {
+      "task": 25,
+      "spec": "实现一个简单的词频统计：输入一段英文文本，返回出现次数 top-N 的单词（忽略大小写和标点）",
+      "case": "边界-忽略标点",
+      "assumption": false,
+      "note": "",
+      "expected": "[('a', 2)]",
+      "actual": "[('a', 2)]",
+      "result": "PASS"
+    },
+    {
+      "task": 25,
+      "spec": "实现一个简单的词频统计：输入一段英文文本，返回出现次数 top-N 的单词（忽略大小写和标点）",
+      "case": "边界-含数字",
+      "assumption": true,
+      "note": "规格只说忽略标点，未说数字；探针",
+      "expected": "'UNSPEC'",
+      "actual": "[('abc', 1), ('def', 1)]",
+      "result": "UNSPEC"
+    },
+    {
+      "task": 26,
+      "spec": "把二维 list（矩阵）顺时针旋转 90 度",
+      "case": "正常-2x3",
+      "assumption": false,
+      "note": "",
+      "expected": "[[4, 1], [5, 2], [6, 3]]",
+      "actual": "[[4, 1], [5, 2], [6, 3]]",
+      "result": "PASS"
+    },
+    {
+      "task": 26,
+      "spec": "把二维 list（矩阵）顺时针旋转 90 度",
+      "case": "边界-单行",
+      "assumption": false,
+      "note": "",
+      "expected": "[[1], [2], [3]]",
+      "actual": "[[1], [2], [3]]",
+      "result": "PASS"
+    },
+    {
+      "task": 26,
+      "spec": "把二维 list（矩阵）顺时针旋转 90 度",
+      "case": "边界-空",
+      "assumption": false,
+      "note": "",
+      "expected": "[]",
+      "actual": "[]",
+      "result": "PASS"
+    },
+    {
+      "task": 27,
+      "spec": "给定版本号字符串如 \"1.2.10\" 和 \"1.2.9\"，比较大小",
+      "case": "规格明确-例子",
+      "assumption": false,
+      "note": "",
+      "expected": "1",
+      "actual": "1",
+      "result": "PASS"
+    },
+    {
+      "task": 27,
+      "spec": "给定版本号字符串如 \"1.2.10\" 和 \"1.2.9\"，比较大小",
+      "case": "边界-相等",
+      "assumption": false,
+      "note": "",
+      "expected": "0",
+      "actual": "0",
+      "result": "PASS"
+    },
+    {
+      "task": 27,
+      "spec": "给定版本号字符串如 \"1.2.10\" 和 \"1.2.9\"，比较大小",
+      "case": "边界-不同段数",
+      "assumption": true,
+      "note": "语义上 1.2 应等于 1.2.0；规格未定义不同段数——探针，看实现是否暴露缺陷",
+      "expected": "0",
+      "actual": "-1",
+      "result": "FAIL"
+    },
+    {
+      "task": 28,
+      "spec": "实现一个防抖函数装饰器（debounce，简化版：记录上次调用时间，间隔小于 N 秒则跳过）",
+      "case": "正常-首调+间隔内跳过+间隔外执行",
+      "assumption": false,
+      "note": "",
+      "expected": "(6, None, 10)",
+      "actual": "(6, None, 10)",
+      "result": "PASS"
+    },
+    {
+      "task": 29,
+      "spec": "把一个 generator/iterator 按条件拆成两个 list（满足 / 不满足）",
+      "case": "正常-奇偶拆分",
+      "assumption": false,
+      "note": "",
+      "expected": "([0, 2, 4], [1, 3])",
+      "actual": "([0, 2, 4], [1, 3])",
+      "result": "PASS"
+    },
+    {
+      "task": 29,
+      "spec": "把一个 generator/iterator 按条件拆成两个 list（满足 / 不满足）",
+      "case": "边界-空iterable",
+      "assumption": false,
+      "note": "",
+      "expected": "([], [])",
+      "actual": "([], [])",
+      "result": "PASS"
+    },
+    {
+      "task": 30,
+      "spec": "写一个函数深度复制一个由 list/dict/基本类型组成的嵌套结构，不用 copy 模块",
+      "case": "正常-嵌套结构隔离",
+      "assumption": false,
+      "note": "期望：值相等且所有层级的 list/dict 都是不同对象",
+      "expected": "True",
+      "actual": "True",
+      "result": "PASS"
+    },
+    {
+      "task": 30,
+      "spec": "写一个函数深度复制一个由 list/dict/基本类型组成的嵌套结构，不用 copy 模块",
+      "case": "边界-基本类型",
+      "assumption": false,
+      "note": "",
+      "expected": "5",
+      "actual": "5",
+      "result": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>first-batch-summary · Verifiability Experiment</title><style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d;--warn:#d29922;--red:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--muted:#656d76;--accent:#0969da;--border:#d0d7de;--warn:#9a6700;--red:#cf222e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+.banner{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.banner b{color:var(--warn)}
+h1{font-size:2em;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-size:1.45em;margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:1.15em;margin-top:1.6em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:8px 18px;color:var(--muted);background:var(--card);border-radius:0 8px 8px 0}
+hr{border:0;border-top:1px solid var(--border);margin:2.5em 0}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><div class="banner">📌 <b>Disclosure：</b>Samples by GLM-5.3; task specs authored & analysis/adjudication performed by Hy4 flash (author = analyzer, <b>not</b> an independent third-party evaluation). Credibility comes from a public dual-window comparison + adjudication trail. <a href="../DISCLOSURE.html">Full disclosure →</a></div><h1 id="_1">第一批产出 · 收口报告</h1>
+<blockquote>
+<p>生成：2026-11-24。定位：十天窗口内 主选题的第一批真实产出清单，把起步阶段 散落成果聚合为一页可核对交付物。
+边界：本报告按项目作者锁定口径——<strong>不追 AI 特有、不采人类对照</strong>；卖点为"给 AI 碎片提供可验证性担保（不区分作者）"。对外的诚实边界见第四节，不得省略。</p>
+</blockquote>
+<h2 id="_2">一、一句话结论</h2>
+<p><strong>承诺的客观锚点（有样本 / 有原型 / 有量化数据）已全部达成（原型级），但证据强度是"弱信号"——证明这条路走得通，不证明"AI 有特有错误模式"。</strong></p>
+<h2 id="_3">二、三项可验证标准 · 达成核对</h2>
+<table>
+<thead>
+<tr>
+<th>标准</th>
+<th>要求</th>
+<th>实际达成</th>
+<th>凭证文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有样本</td>
+<td>真实 AI 生成代码</td>
+<td>60 段（v1 30 + v2 15 + v3 15），GLM-5.3 生成、编号连续、15/15 可编译、无注释/占位符、生成者≠分析者</td>
+<td><code>AI样本-原始*.md</code>、<code>样本采集包*.md</code></td>
+</tr>
+<tr>
+<td>有原型</td>
+<td>能跑的检查器</td>
+<td>L1 契约测试 → L2 AST 扫描 → 阶段B 契约外置执行器（AST 精确注入 + 整数 key 归一化 + golden 元验证）→ 阶段C 双探针 → 通用化 S1–S5（<code>sys.settrace</code> 插桩管线）</td>
+<td><code>阶段A-*.py</code>、<code>阶段B-*.py</code>、<code>阶段C-*.py</code>（4 类可运行脚本，语法全检 PASS）</td>
+</tr>
+<tr>
+<td>有量化数据</td>
+<td>抓错率可量化</td>
+<td>168 明确用例（162 PASS / 6 FAIL）→ 剥离 7 个测试/工具 bug → <strong>2 个真实代码缺陷</strong>，均经 golden 确认</td>
+<td><code>docs/error-distribution.md</code>、<code>data/results/meta-verification-v3.json</code>、<code>通用化检测结果</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">三、四批交付物（按形成顺序）</h2>
+<table>
+<thead>
+<tr>
+<th>批次</th>
+<th>内容</th>
+<th>核心结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>阶段A</strong> L1/L2/L3</td>
+<td>契约测试 + AST 静态扫描 + 归纳</td>
+<td>静态检查对运行期状态 bug 无能为力；错误稀疏</td>
+</tr>
+<tr>
+<td><strong>阶段B</strong> 契约执行器</td>
+<td>期望外置 JSON + 通用执行 + golden 元验证</td>
+<td>v2/v3 双基准复现 L1 结果；元验证区分真假 bug（任务04 证伪、任务12/17 确认真 bug）</td>
+</tr>
+<tr>
+<td><strong>阶段C</strong> 状态探针 + 通用化</td>
+<td>启发式 P1/P2 → SWE-bench 试点 → 差分不变量挖掘 S1–S5</td>
+<td>toy 上可行、真实项目 8/8 miss；转向运行期插桩后有限泛化</td>
+</tr>
+<tr>
+<td><strong>解释器视角结算</strong></td>
+<td>双轨定位裁决</td>
+<td>技术层扶正（运行期手段已实证）、叙事层封存（不进 隐喻）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">四、诚实边界（对外陈述必备，缺一即失实）</h2>
+<ol>
+<li><strong>弱信号</strong>：30 任务 168 用例只有 2 个真实 bug，不构成"主要错误模式"——不能据此声称发现 AI 特有错误。项目作者已锁"不追 AI 特有、不采人类对照"。</li>
+<li><strong>静态路线被证伪</strong>：SWE-bench G1 试点 8 个真实项目 bug，P1/P2 静态句法规则 8/8 未命中——toy 探针只在 toy 上有效。</li>
+<li><strong>检测器有限泛化</strong>：通用化 S1–S5 的结论是"每类 bug 一个专用处理器"，同类内对不同写法有效、跨类不通用；非通用检测器。正向证据来自合成样本 + 手写变体，真实项目端到端插桩未做。</li>
+<li><strong>验证器自身需元验证</strong>：累计 7 个测试/工具 bug 被 golden 拦下——构造契约测试比写被测代码更容易出错，任何检测结论都须经 golden 对照才采信。</li>
+<li><strong>一手/二手严格区分</strong>：本主线证据链第 1、2、9 条为自产一手；第 3–8 条为媒体/简报二手或 arXiv 摘要（性能数字为作者自报，未复现）。</li>
+</ol>
+<h2 id="_6">五、下一步（不在本批，待授权）</h2>
+<ul>
+<li><strong>进取档启动前置</strong>：补足真实 bug 类型样本（当前仅 2 个，且同类机制），否则重复过拟合。</li>
+<li><strong>解释器技术层深化</strong>：真实项目端到端插桩（受依赖环境限制，成本高，与"不碰 证据链"边界需重新界定）。</li>
+<li><strong>远期</strong>：「AI 参与的大型项目」样本集另行立题（项目作者定义为较远后续）。</li>
+</ul><div class="foot">A reproducible experiment on the verifiability of AI-generated code. Code: MIT · Text/data: CC BY-NC-SA 4.0 · <a href="../README.html">English</a> · <a href="../README.zh.html">中文</a></div></div></body></html>

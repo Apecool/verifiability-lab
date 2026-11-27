@@ -1,0 +1,8 @@
+# Local deployment notes — not part of the published site
+DEPLOY.md
+DEPLOY.html
+
+# Python / editor artifacts
+__pycache__/
+*.pyc
+.DS_Store

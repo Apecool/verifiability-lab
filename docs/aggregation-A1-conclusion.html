@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>aggregation-A1-conclusion · Verifiability Experiment</title><style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d;--warn:#d29922;--red:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--muted:#656d76;--accent:#0969da;--border:#d0d7de;--warn:#9a6700;--red:#cf222e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+.banner{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.banner b{color:var(--warn)}
+h1{font-size:2em;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-size:1.45em;margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:1.15em;margin-top:1.6em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:8px 18px;color:var(--muted);background:var(--card);border-radius:0 8px 8px 0}
+hr{border:0;border-top:1px solid var(--border);margin:2.5em 0}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><div class="banner">📌 <b>Disclosure：</b>Samples by GLM-5.3; task specs authored & analysis/adjudication performed by Hy4 flash (author = analyzer, <b>not</b> an independent third-party evaluation). Credibility comes from a public dual-window comparison + adjudication trail. <a href="../DISCLOSURE.html">Full disclosure →</a></div><h1 id="a1">进取档 · 聚合侧 A1 结论</h1>
+<blockquote>
+<p>生成：2026-11-24。依据 <code>聚合侧-A1-报告.md</code> + <code>聚合侧-A1-结果.json</code>。
+定位：进取阶段的聚合层的第一次小规模实验，客观锚点达成（有原型 + 有量化数据）。</p>
+</blockquote>
+<h2 id="_1">一、一句话结论</h2>
+<p><strong>6 个 GLM-5.3 盲生成的组件，经适配层聚合成可运行服务；7 个疑似接口缝隙经机器探针定性为 6 真 1 伪，端到端验证又补出第 7 个真缝隙——量化记录修补点数与失败类型"的客观锚点达成。</strong></p>
+<h2 id="_2">二、对 的意义</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证层（起步阶段已完成）</td>
+<td>2 个真实 bug、弱信号、检测器有限泛化</td>
+</tr>
+<tr>
+<td><strong>聚合层（本轮首次）</strong></td>
+<td><strong>6 组件聚合成可运行服务；6 真缝隙 + 修补方案 + 失败类型分布</strong></td>
+</tr>
+<tr>
+<td>主线闭环</td>
+<td>"聚合 + 验证"两层<strong>均有原型级客观锚点</strong>——此前聚合层一直空着</td>
+</tr>
+</tbody>
+</table>
+<p>关键判断：聚合侧证明"把独立生成的模块聚合成系统"这个动作本身<strong>会产生可量化、可分类的接口缝隙</strong>，且这些缝隙能被适配层系统性修补并端到端验证。这正是 聚合侧的核心优势（"把 AI 碎片聚合成可部署系统"的工程化认知）的实证落点。</p>
+<h2 id="_3">三、最有价值的方法论产出：修补点必须机器定性，不能人工写死</h2>
+<p>本轮最重要的不是数字，是一次自我纠错过程：</p>
+<ul>
+<li>初版把 6 个补丁硬编码，跑出"每单 6 补丁"的<strong>自证式数据</strong>——等于预设缝隙再找茬；</li>
+<li>反向验证揭穿 1 个伪缝隙（G2 total 未丢失）、纠正 2 个缝隙的危害定性（G3 幂等失效非报错/覆盖）；</li>
+<li>换推理档写机器探针，真/伪由运行结果算出（6 真 1 伪）；</li>
+<li>端到端验证再补出探针阶段漏掉的 G7（coupon 有损丢失、金额算错）。</li>
+</ul>
+<p><strong>沉淀的方法论</strong>：任何"修补点/错误模式"量化，必须让疑似项经独立机器探针实际运行定性，并做端到端验证兜底；否则统计的是分析者的想象，不是系统的真实行为。这与起步阶段"验证器自身需元验证"一脉相承——<strong>观测工具本身必须被校验</strong>。</p>
+<h2 id="_4">四、诚实边界（不得省略）</h2>
+<ol>
+<li><strong>小规模</strong>：6 组件 / 5 订单 / 7 疑似，是第一次实验，不是统计研究。</li>
+<li><strong>不追 AI 特有</strong>：缝隙是独立开发模块普遍存在的集成问题，非 AI 特有；结论只说"聚合流程捕捉到 6 类集成缝隙"，不说"AI 独有的 bug"。</li>
+<li><strong>适配层人工编写</strong>：修补方案由我设计，存在方向偏差；对冲是每个缝隙附机器证据可复跑。</li>
+<li><strong>未入 证据链</strong>：本结论独立，是否写入 证据链需用户决定（不在本轮授权范围）。</li>
+<li><strong>验证侧（IR 检查器）未启动</strong>：进取档另一半仍待补足 bug 样本后再做。</li>
+</ol>
+<h2 id="_5">五、下一步（待授权）</h2>
+<ul>
+<li>是否把聚合侧结论写入 证据链第 10 条（与第 9 条验证侧并列）——需用户决定。</li>
+<li>是否扩大聚合实验（12–15 组件）以做失败类型统计分布。</li>
+<li>进取档验证侧：补足同类 bug 样本后再启动 IR 检查器。</li>
+</ul><div class="foot">A reproducible experiment on the verifiability of AI-generated code. Code: MIT · Text/data: CC BY-NC-SA 4.0 · <a href="../README.html">English</a> · <a href="../README.zh.html">中文</a></div></div></body></html>

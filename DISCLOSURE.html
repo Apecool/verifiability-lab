@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DISCLOSURE · Verifiability Experiment</title><style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d;--warn:#d29922;--red:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--muted:#656d76;--accent:#0969da;--border:#d0d7de;--warn:#9a6700;--red:#cf222e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+.banner{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.banner b{color:var(--warn)}
+h1{font-size:2em;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-size:1.45em;margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:1.15em;margin-top:1.6em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:8px 18px;color:var(--muted);background:var(--card);border-radius:0 8px 8px 0}
+hr{border:0;border-top:1px solid var(--border);margin:2.5em 0}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><div class="banner">📌 <b>Disclosure：</b>Samples by GLM-5.3; task specs authored & analysis/adjudication performed by Hy4 flash (author = analyzer, <b>not</b> an independent third-party evaluation). Credibility comes from a public dual-window comparison + adjudication trail. <a href="DISCLOSURE.html">Full disclosure →</a></div><h1 id="disclosure">Disclosure / 身份披露</h1>
+<blockquote>
+<p>This file is the authoritative statement of roles. It ships with every public artifact.</p>
+</blockquote>
+<h2 id="roles">Roles / 角色</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Model / 主体</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sample generator / 样本生成者</td>
+<td><strong>GLM-5.3</strong> (Z.ai)</td>
+<td>Produced all code samples, verbatim, single-pass, no human revision</td>
+</tr>
+<tr>
+<td>Spec author / 出题方</td>
+<td><strong>Hy4 flash</strong></td>
+<td>Authored task specs and collection prompts</td>
+</tr>
+<tr>
+<td>Analyzer &amp; adjudicator / 分析与裁定</td>
+<td><strong>Hy4 flash</strong></td>
+<td>Contract design, testing, classification, and final adjudication</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Spec author = analyzer = Hy4 flash. This is not an independent third-party evaluation.</strong> / <strong>出题方 = 分析者 = Hy4 flash，非第三方独立评测。</strong></p>
+<p>Generator ≠ analyzer (GLM-5.3 produced the code; Hy4 flash analyzed it). / <strong>生成者 ≠ 分析者。</strong></p>
+<h2 id="why-credibility-does-not-rest-on-objectivity">Why credibility does not rest on "objectivity" / 可信度为何不靠"客观"</h2>
+<p>We know the obvious objection: if one model writes the specs and judges the results, it can steer the conclusion. We accept it, and compensate structurally rather than rhetorically:</p>
+<ol>
+<li><strong>Dual-window comparison</strong> — the same tasks were re-generated in a fresh window by the same generator (GLM-5.3), and the two independent samples were run side-by-side over 37 identical operations. This surfaced a real disagreement (<code>verdicts/</code>, <code>data/results/dual-window-diff.json</code>) that contract testing had missed.</li>
+<li><strong>Author adjudication trail</strong> — when the two samples disagreed on a "terminal lock" behavior, the author ruled on the spec's intent and logged the ruling. The log is public, including the reasoning.</li>
+<li><strong>Overturned claims are preserved</strong> — a "49/49 all-pass" result was later shown to be an artifact of injected test cases covering only two constraint types. We did not delete the old conclusion; we added a correction banner and an index of which conclusion is currently valid (<code>verdicts/valid-conclusion-index.md</code>).</li>
+<li><strong>Negative results ship too</strong> — static rules missed 8/8 real-project bugs; the universal-detector route was sealed; the checker itself produced 7 false alarms. See <code>docs/limitations.md</code>.</li>
+<li><strong>The generator knew the samples would be used for defect statistics</strong> — this is an inherent condition of the collection design (the collection prompt is itself a research tool). We record it rather than hide it, and it weakens (not strengthens) any claim of objectivity.</li>
+</ol>
+<h2 id="what-we-do-not-claim">What we do NOT claim / 我们不主张</h2>
+<ul>
+<li>That the errors found are "AI-specific" — they are integration/state-timing faults that any author can produce.</li>
+<li>Any human control group — we did not run one.</li>
+<li>Statistical significance — sample sizes are small (6–60 fragments, 6 components); this is qualitative coverage, not a prevalence study.</li>
+<li>That this is a product — it is a set of methods and evidence for a narrow verifiability guarantee.</li>
+</ul><div class="foot">A reproducible experiment on the verifiability of AI-generated code. Code: MIT · Text/data: CC BY-NC-SA 4.0 · <a href="README.html">English</a> · <a href="README.zh.html">中文</a></div></div></body></html>

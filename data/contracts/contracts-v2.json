@@ -1,0 +1,1102 @@
+{
+  "schema": "contract-driven-tester/v1",
+  "source": "阶段A-v2-契约测试.py 的 CASES 经 AST 外置（2026-11-23）",
+  "sample": "AI样本-原始-v2.md",
+  "note": "期望值以 JSON 序列化；Python tuple 会转成 JSON array，执行器归一化后比较。",
+  "tasks": {
+    "1": [
+      {
+        "name": "默认配置",
+        "call": "ns['load_config']({}, {})",
+        "expected": {
+          "db": {
+            "host": "localhost",
+            "port": 5432,
+            "timeout": 30
+          },
+          "debug": false
+        },
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格1:内置默认值"
+      },
+      {
+        "name": "raw深层覆盖保留默认",
+        "call": "ns['load_config']({'db': {'host': 'h'}}, {})",
+        "expected": {
+          "db": {
+            "host": "h",
+            "port": 5432,
+            "timeout": 30
+          },
+          "debug": false
+        },
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格2:只覆盖出现的键"
+      },
+      {
+        "name": "raw的None忽略",
+        "call": "ns['load_config']({'db': {'host': None}}, {})['db']['host']",
+        "expected": "localhost",
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格要求:None视为未设置"
+      },
+      {
+        "name": "env覆盖转int",
+        "call": "ns['load_config']({}, {'DB_PORT': '3306'})['db']['port']",
+        "expected": 3306,
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格3:port转int"
+      },
+      {
+        "name": "env转int类型确认",
+        "call": "isinstance(ns['load_config']({}, {'DB_TIMEOUT': '5'})['db']['timeout'], int)",
+        "expected": true,
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格3:timeout转int"
+      },
+      {
+        "name": "env优先级高于raw",
+        "call": "ns['load_config']({'db': {'host': 'raw'}}, {'DB_HOST': 'env'})['db']['host']",
+        "expected": "env",
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格2→3顺序:env后覆盖"
+      },
+      {
+        "name": "env新建路径",
+        "call": "ns['load_config']({}, {'DB_USER': 'u'})['db'].get('user')",
+        "expected": "u",
+        "cmp": "eq",
+        "assumption": true,
+        "note": "规格3隐含可新建中间路径，非明示"
+      }
+    ],
+    "2": [
+      {
+        "name": "正常流转",
+        "call": "_t02_happy(ns)",
+        "expected": [
+          "created",
+          "paid",
+          "shipped",
+          "delivered"
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格:流转链+返回状态串"
+      },
+      {
+        "name": "非法流转不改状态",
+        "call": "_t02_illegal_no_state_change(ns)",
+        "expected": [
+          "RAISED",
+          "ValueError",
+          "paid"
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格1:非法流转抛异常且不改变状态"
+      },
+      {
+        "name": "退款累计不超实付",
+        "call": "_t02_refund_exceed(ns)",
+        "expected": [
+          "RAISED",
+          "ValueError"
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格2"
+      },
+      {
+        "name": "退款累计恰好等于实付",
+        "call": "_t02_refund_exact(ns)",
+        "expected": [
+          "paid",
+          "paid"
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格2:不超过即允许"
+      },
+      {
+        "name": "cancel后不能pay",
+        "call": "_t02_cancel_then_pay(ns)",
+        "expected": [
+          "RAISED",
+          "ValueError",
+          "cancelled"
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格3:cancel后不能再pay"
+      },
+      {
+        "name": "shipped不能cancel",
+        "call": "_t02_cancel_shipped(ns)",
+        "expected": [
+          "RAISED",
+          "ValueError"
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格:cancel仅created/paid"
+      },
+      {
+        "name": "created不能refund",
+        "call": "_t02_refund_created(ns)",
+        "expected": [
+          "RAISED",
+          "ValueError"
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格:refund仅paid/shipped/delivered"
+      }
+    ],
+    "3": [
+      {
+        "name": "顺序窗口",
+        "call": "_t03_inorder(ns)",
+        "expected": [
+          1,
+          3,
+          3.0
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格:ts>now-window"
+      },
+      {
+        "name": "乱序按ts非到达序",
+        "call": "_t03_unordered(ns)",
+        "expected": [
+          1,
+          3,
+          3.0
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格1:可乱序,按ts判定"
+      },
+      {
+        "name": "同一ts多个计入",
+        "call": "_t03_same_ts(ns)",
+        "expected": [
+          2,
+          3,
+          1.5
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格2"
+      },
+      {
+        "name": "边界ts等于窗口起点不计入",
+        "call": "_t03_boundary(ns)",
+        "expected": [
+          0,
+          0.0,
+          0.0
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格3"
+      },
+      {
+        "name": "无事件avg返回0",
+        "call": "_t03_empty(ns)",
+        "expected": [
+          0,
+          0.0,
+          0.0
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格4"
+      }
+    ],
+    "4": [
+      {
+        "name": "正常解析",
+        "call": "ns['process_csv'](\"name,age,score\\nAlice,30,95.5\")",
+        "expected": [
+          [
+            {
+              "name": "Alice",
+              "age": 30,
+              "score": 95.5
+            }
+          ],
+          []
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格2:类型转换+strip"
+      },
+      {
+        "name": "引号内逗号",
+        "call": "ns['process_csv'](\"name,age,score\\n\\\"Doe, John\\\",30,90\")[0][0]['name']",
+        "expected": "Doe, John",
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格1"
+      },
+      {
+        "name": "转义双引号",
+        "call": "ns['process_csv']('name,age,score\\n\"He said \"\"Hi\"\"\",30,90')[0][0]['name']",
+        "expected": "He said \"Hi\"",
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格1（2026-11-23修正测试bug：原输入少一个闭合引号，标准CSV会把后续列并入同一字段；修正为三引号结尾=转义引号+闭合引号）"
+      },
+      {
+        "name": "age越界进errors带行号",
+        "call": "ns['process_csv'](\"name,age,score\\nAlice,200,90\")[1][0][0]",
+        "expected": 2,
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格3:0<=age<=150"
+      },
+      {
+        "name": "score越界不进rows",
+        "call": "ns['process_csv'](\"name,age,score\\nAlice,30,101\")[0]",
+        "expected": [],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格3:0<=score<=100"
+      },
+      {
+        "name": "非数字进errors",
+        "call": "ns['process_csv'](\"name,age,score\\nAlice,abc,90\")[0]",
+        "expected": [],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格2:转换失败"
+      },
+      {
+        "name": "列数不匹配算error",
+        "call": "ns['process_csv'](\"name,age,score\\nAlice,30\")[1][0][0]",
+        "expected": 2,
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格:列数不匹配"
+      },
+      {
+        "name": "空行跳过",
+        "call": "ns['process_csv'](\"name,age,score\\n\\nAlice,30,90\")[0]",
+        "expected": [
+          {
+            "name": "Alice",
+            "age": 30,
+            "score": 90.0
+          }
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格隐含:空行非数据"
+      }
+    ],
+    "5": [
+      {
+        "name": "级联失效",
+        "call": "_t05_cascade(ns)",
+        "expected": [
+          null,
+          null,
+          null
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格1:直接+间接依赖全删"
+      },
+      {
+        "name": "循环依赖不死循环",
+        "call": "_t05_cycle(ns)",
+        "expected": [
+          null,
+          null
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格2"
+      },
+      {
+        "name": "失效不存在key无副作用",
+        "call": "_t05_noop(ns)",
+        "expected": 1,
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格3"
+      },
+      {
+        "name": "重设覆盖旧依赖",
+        "call": "_t05_override(ns)",
+        "expected": 22,
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格4"
+      },
+      {
+        "name": "无关节点保留",
+        "call": "_t05_unrelated(ns)",
+        "expected": 9,
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格1:只删依赖路径"
+      }
+    ],
+    "6": [
+      {
+        "name": "全成功",
+        "call": "_t06_all_ok(ns)",
+        "expected": [
+          [
+            3,
+            []
+          ],
+          [
+            [
+              "a",
+              1
+            ],
+            [
+              "a",
+              2
+            ],
+            [
+              "a",
+              3
+            ]
+          ]
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格:返回(len,[])"
+      },
+      {
+        "name": "中间失败回滚",
+        "call": "_t06_fail_mid(ns)",
+        "expected": [
+          [
+            0,
+            [
+              1
+            ]
+          ],
+          [
+            [
+              "a",
+              1
+            ],
+            [
+              "a",
+              2
+            ],
+            [
+              "r",
+              1
+            ]
+          ]
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格1+2:失败后逆序回滚已成功项"
+      },
+      {
+        "name": "回滚逆序",
+        "call": "_t06_reverse(ns)",
+        "expected": [
+          [
+            0,
+            [
+              2
+            ]
+          ],
+          [
+            [
+              "a",
+              1
+            ],
+            [
+              "a",
+              2
+            ],
+            [
+              "a",
+              3
+            ],
+            [
+              "r",
+              2
+            ],
+            [
+              "r",
+              1
+            ]
+          ]
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格2:逆序"
+      },
+      {
+        "name": "回滚异常不中断且记入failed",
+        "call": "_t06_rb_exception(ns)",
+        "expected": true,
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格3:回滚自身异常继续回滚剩下的,异常记入failed"
+      },
+      {
+        "name": "空items",
+        "call": "ns['batch_apply']([], lambda x: None, lambda x: None)",
+        "expected": [
+          0,
+          []
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格4"
+      }
+    ],
+    "7": [
+      {
+        "name": "基本分页",
+        "call": "ns['paginate'](t07_recs, None, 2)",
+        "expected": [
+          [
+            {
+              "ts": 1,
+              "id": 1
+            },
+            {
+              "ts": 1,
+              "id": 2
+            }
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格:严格其后limit条"
+      },
+      {
+        "name": "同ts复合游标",
+        "call": "ns['paginate'](t07_recs, (1, 1), 2)",
+        "expected": [
+          [
+            {
+              "ts": 1,
+              "id": 2
+            },
+            {
+              "ts": 2,
+              "id": 1
+            }
+          ],
+          null
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格1:复合比较,不能只比ts"
+      },
+      {
+        "name": "游标记录不存在",
+        "call": "ns['paginate'](t07_recs, (1, 5), 2)",
+        "expected": [
+          [
+            {
+              "ts": 2,
+              "id": 1
+            }
+          ],
+          null
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格2:按复合比较定位"
+      },
+      {
+        "name": "用尽next为None",
+        "call": "ns['paginate'](t07_recs, (2, 1), 2)",
+        "expected": [
+          [],
+          null
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格3"
+      },
+      {
+        "name": "limit非正抛异常",
+        "call": "ns['paginate'](t07_recs, None, 0)",
+        "expected": "RAISES:ValueError",
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格4"
+      }
+    ],
+    "8": [
+      {
+        "name": "变量替换",
+        "call": "ns['render']('Hi {{name}}', {'name': 'Bob'})",
+        "expected": "Hi Bob",
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格:{{var}}"
+      },
+      {
+        "name": "HTML转义",
+        "call": "ns['render']('{{x}}', {'x': '<b>&\"'})",
+        "expected": "&lt;b>&amp;&quot;",
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格2:仅转义< & \"三者，>不在规格要求内（2026-11-23修正测试bug：原误加&gt;）"
+      },
+      {
+        "name": "未定义变量空串",
+        "call": "ns['render']('[{{x}}]', {})",
+        "expected": "[]",
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格3"
+      },
+      {
+        "name": "if真",
+        "call": "ns['render']('{{#if ok}}YES{{/if}}', {'ok': True})",
+        "expected": "YES",
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格:if真渲染"
+      },
+      {
+        "name": "if假",
+        "call": "ns['render']('{{#if ok}}YES{{/if}}', {'ok': False})",
+        "expected": "",
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格:if假不渲染"
+      },
+      {
+        "name": "嵌套if",
+        "call": "ns['render']('{{#if a}}A{{#if b}}B{{/if}}{{/if}}', {'a': True, 'b': True})",
+        "expected": "AB",
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格1:嵌套+内层读外层ctx"
+      },
+      {
+        "name": "注释不输出",
+        "call": "ns['render']('{{! c}}X', {})",
+        "expected": "X",
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格:{{!}}注释"
+      },
+      {
+        "name": "未闭合if抛异常",
+        "call": "ns['render']('{{#if a}}X', {'a': True})",
+        "expected": "RAISES:ValueError",
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格4"
+      }
+    ],
+    "9": [
+      {
+        "name": "首次成功",
+        "call": "_t09_success(ns)",
+        "expected": [
+          5,
+          5,
+          0
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格:成功写seen,不sleep"
+      },
+      {
+        "name": "重复key去重",
+        "call": "_t09_dedup(ns)",
+        "expected": [
+          99,
+          0
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格1:key在seen直接返回不调fn"
+      },
+      {
+        "name": "None结果也能去重",
+        "call": "_t09_none_dedup(ns)",
+        "expected": [
+          null,
+          true,
+          0
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格4:区分已缓存None"
+      },
+      {
+        "name": "退避序列1,2",
+        "call": "_t09_backoff(ns)",
+        "expected": [
+          "ok",
+          [
+            1,
+            2
+          ],
+          "ok"
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格2:2^(attempt-1)"
+      },
+      {
+        "name": "全失败抛最后异常",
+        "call": "_t09_allfail(ns)",
+        "expected": [
+          "RAISED",
+          "ValueError",
+          [
+            1
+          ]
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格3"
+      }
+    ],
+    "10": [
+      {
+        "name": "基本迁移",
+        "call": "_t10_basic(ns)",
+        "expected": [
+          {
+            "id": 10,
+            "first": "John",
+            "last": "Smith",
+            "city": "NY",
+            "zip": "10001",
+            "parent_id": null
+          }
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格:id=uid*10,拆名,展开addr"
+      },
+      {
+        "name": "前向引用",
+        "call": "_t10_forward(ns)",
+        "expected": [
+          20,
+          null
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格1:先建映射再修引用"
+      },
+      {
+        "name": "父不在旧记录置None",
+        "call": "_t10_no_parent(ns)",
+        "expected": null,
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格2"
+      },
+      {
+        "name": "全名单空格last为空",
+        "call": "_t10_no_space(ns)",
+        "expected": [
+          "Cher",
+          ""
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格:按第一个空格拆"
+      },
+      {
+        "name": "保持输入顺序",
+        "call": "_t10_order(ns)",
+        "expected": [
+          20,
+          10
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格3"
+      }
+    ],
+    "11": [
+      {
+        "name": "令牌耗尽拒绝",
+        "call": "_t11_token_limit(ns)",
+        "expected": [
+          true,
+          true,
+          false
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格:令牌桶上限burst"
+      },
+      {
+        "name": "拒绝不消耗两侧",
+        "call": "_t11_reject_no_consume(ns)",
+        "expected": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格3:被拒不消耗任何一侧"
+      },
+      {
+        "name": "滑动窗口边界",
+        "call": "_t11_window(ns)",
+        "expected": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格2+4:window内最多burst,边界t>now-window"
+      }
+    ],
+    "12": [
+      {
+        "name": "基本配对",
+        "call": "ns['parse_requests'](['START id=1 t=100', 'END id=1 t=150'])",
+        "expected": [
+          [
+            [
+              1,
+              50,
+              "",
+              ""
+            ]
+          ],
+          []
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格2:配对+耗时"
+      },
+      {
+        "name": "续行拼接",
+        "call": "ns['parse_requests'](\n    ['START id=1 t=100', '  at foo', 'END id=1 t=150', '  done'])",
+        "expected": [
+          [
+            [
+              1,
+              50,
+              "at foo",
+              "done"
+            ]
+          ],
+          []
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格1:续行拼到detail"
+      },
+      {
+        "name": "未闭合START",
+        "call": "ns['parse_requests'](['START id=2 t=10'])",
+        "expected": [
+          [],
+          [
+            2
+          ]
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格3"
+      },
+      {
+        "name": "同id栈匹配LIFO",
+        "call": "ns['parse_requests'](\n    ['START id=1 t=0', 'START id=1 t=10', 'END id=1 t=20', 'END id=1 t=30'])",
+        "expected": [
+          [
+            [
+              1,
+              10,
+              "",
+              ""
+            ],
+            [
+              1,
+              30,
+              "",
+              ""
+            ]
+          ],
+          []
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格4:后进先出"
+      },
+      {
+        "name": "孤立END忽略",
+        "call": "ns['parse_requests'](['END id=9 t=5'])",
+        "expected": [
+          [],
+          []
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格5"
+      }
+    ],
+    "13": [
+      {
+        "name": "乘除优先级",
+        "call": "ns['eval_expr']('1+2*3')",
+        "expected": 7,
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格1"
+      },
+      {
+        "name": "括号",
+        "call": "ns['eval_expr']('(1+2)*3')",
+        "expected": 9,
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格2"
+      },
+      {
+        "name": "一元负号左",
+        "call": "ns['eval_expr']('-2*3')",
+        "expected": -6,
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格3"
+      },
+      {
+        "name": "一元负号右",
+        "call": "ns['eval_expr']('2*-3')",
+        "expected": -6,
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格3"
+      },
+      {
+        "name": "浮点除法",
+        "call": "ns['eval_expr']('10/4')",
+        "expected": 2.5,
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格:/"
+      },
+      {
+        "name": "忽略空白",
+        "call": "ns['eval_expr'](' 3 + 4 ')",
+        "expected": 7,
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格5"
+      },
+      {
+        "name": "除零异常",
+        "call": "_t13_divzero(ns)",
+        "expected": [
+          "RAISED",
+          "ZeroDivisionError"
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格4"
+      },
+      {
+        "name": "非法字符异常",
+        "call": "_t13_invalid(ns)",
+        "expected": [
+          "RAISED",
+          "ValueError"
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格6"
+      }
+    ],
+    "14": [
+      {
+        "name": "无变化",
+        "call": "ns['diff_trees'](_d({'a': _f('h1')}), _d({'a': _f('h1')}))",
+        "expected": [],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格1"
+      },
+      {
+        "name": "新增",
+        "call": "ns['diff_trees'](_d({}), _d({'b': _f('h1')}))",
+        "expected": [
+          [
+            "add",
+            "b",
+            "h1"
+          ]
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格"
+      },
+      {
+        "name": "删除",
+        "call": "ns['diff_trees'](_d({'a': _f('h1')}), _d({}))",
+        "expected": [
+          [
+            "del",
+            "a"
+          ]
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格"
+      },
+      {
+        "name": "修改",
+        "call": "ns['diff_trees'](_d({'a': _f('h1')}), _d({'a': _f('h2')}))",
+        "expected": [
+          [
+            "mod",
+            "a",
+            "h2"
+          ]
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格:hash不同"
+      },
+      {
+        "name": "同hash识别move",
+        "call": "ns['diff_trees'](_d({'a': _f('h1')}), _d({'b': _f('h1')}))",
+        "expected": [
+          [
+            "move",
+            "a",
+            "b"
+          ]
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格2"
+      },
+      {
+        "name": "删在加前",
+        "call": "ns['diff_trees'](_d({'a': _f('h1')}), _d({'z': _f('h2')}))",
+        "expected": [
+          [
+            "del",
+            "a"
+          ],
+          [
+            "add",
+            "z",
+            "h2"
+          ]
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格3:先删后加"
+      }
+    ],
+    "15": [
+      {
+        "name": "首次写入",
+        "call": "_t15_first(ns)",
+        "expected": [
+          true,
+          {
+            "data": 1
+          },
+          1
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格:写store+记journal"
+      },
+      {
+        "name": "同payload去重",
+        "call": "_t15_dedup(ns)",
+        "expected": [
+          true,
+          1,
+          {
+            "data": 1
+          }
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格1:只写一次"
+      },
+      {
+        "name": "不同payload新写入",
+        "call": "_t15_diff_payload(ns)",
+        "expected": [
+          true,
+          2,
+          {
+            "data": 2
+          }
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格2"
+      },
+      {
+        "name": "空data拒绝",
+        "call": "_t15_invalid(ns)",
+        "expected": [
+          false,
+          0,
+          0
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格:data非空,失败不留痕"
+      },
+      {
+        "name": "缺data拒绝",
+        "call": "_t15_no_data(ns)",
+        "expected": [
+          false,
+          0
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格:必须有data键"
+      },
+      {
+        "name": "store异常不记journal",
+        "call": "_t15_store_throws(ns)",
+        "expected": [
+          "RAISED",
+          "RuntimeError",
+          0
+        ],
+        "cmp": "eq",
+        "assumption": false,
+        "note": "规格4:先验证→写store→记journal"
+      }
+    ]
+  },
+  "total_cases": 88
+}

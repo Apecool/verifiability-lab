@@ -1,0 +1,741 @@
+{
+  "schema": "v4b-验证-盲判重跑-差分",
+  "probe_count": 37,
+  "diff_count": 10,
+  "rows": [
+    {
+      "task": 41,
+      "name": "cont空格开头-拼接待续行",
+      "spec_basis": "规则:cont(text) text以空格开头表示续行，拼接到detail字段",
+      "sample": {
+        "ok": true,
+        "value": "hi there"
+      },
+      "golden": {
+        "ok": true,
+        "value": "  hi  there"
+      },
+      "same": false
+    },
+    {
+      "task": 41,
+      "name": "cont非空格开头",
+      "spec_basis": "规则:只对'以空格开头'定义了续行语义；未定义分支",
+      "sample": {
+        "ok": true,
+        "value": "hi there"
+      },
+      "golden": {
+        "ok": true,
+        "value": "there"
+      },
+      "same": false
+    },
+    {
+      "task": 41,
+      "name": "同sid后进先出配对",
+      "spec_basis": "要求5:同sid多次start/finish按后进先出配对",
+      "sample": {
+        "ok": true,
+        "value": [
+          [
+            "s",
+            {
+              "i": 1
+            },
+            "",
+            "F1"
+          ],
+          [
+            "s",
+            {
+              "i": 2
+            },
+            "",
+            "F2"
+          ]
+        ]
+      },
+      "golden": {
+        "ok": true,
+        "value": [
+          [
+            "s",
+            {
+              "i": 1
+            },
+            "",
+            "F1"
+          ],
+          [
+            "s",
+            {
+              "i": 2
+            },
+            "",
+            "F2"
+          ]
+        ]
+      },
+      "same": true
+    },
+    {
+      "task": 41,
+      "name": "meta快照嵌套",
+      "spec_basis": "要求6:start后外部改动meta不影响start_meta",
+      "sample": {
+        "ok": true,
+        "value": {
+          "x": [
+            1
+          ]
+        }
+      },
+      "golden": {
+        "ok": true,
+        "value": {
+          "x": [
+            1
+          ]
+        }
+      },
+      "same": true
+    },
+    {
+      "task": 41,
+      "name": "addendum追加不覆盖",
+      "spec_basis": "要求3:addendum追加到结束详情末尾不覆盖",
+      "sample": {
+        "ok": true,
+        "value": "N late"
+      },
+      "golden": {
+        "ok": true,
+        "value": "N late"
+      },
+      "same": true
+    },
+    {
+      "task": 42,
+      "name": "checkpoint后嵌套value外部改动隔离",
+      "spec_basis": "要求4:checkpoint时传入的嵌套value外部改动不影响历史",
+      "sample": {
+        "ok": true,
+        "value": {
+          "a": {
+            "x": 1
+          }
+        }
+      },
+      "golden": {
+        "ok": true,
+        "value": {
+          "a": {
+            "x": 1
+          }
+        }
+      },
+      "same": true
+    },
+    {
+      "task": 42,
+      "name": "history返回值外部改动是否污染内部",
+      "spec_basis": "要求4:此前已记入历史的内容不应改变（未明确含history返回值外部改动）",
+      "sample": {
+        "ok": true,
+        "value": {
+          "a": {
+            "x": 1
+          },
+          "x": 99
+        }
+      },
+      "golden": {
+        "ok": true,
+        "value": {
+          "a": {
+            "x": 1
+          }
+        }
+      },
+      "same": false
+    },
+    {
+      "task": 42,
+      "name": "多次checkpoint互不影响",
+      "spec_basis": "要求5:连续多次checkpoint各历史条目互不影响",
+      "sample": {
+        "ok": true,
+        "value": [
+          [
+            "L1",
+            {
+              "a": 1
+            }
+          ],
+          [
+            "L2",
+            {
+              "a": 2
+            }
+          ]
+        ]
+      },
+      "golden": {
+        "ok": true,
+        "value": [
+          [
+            "L1",
+            {
+              "a": 1
+            }
+          ],
+          [
+            "L2",
+            {
+              "a": 2
+            }
+          ]
+        ]
+      },
+      "same": true
+    },
+    {
+      "task": 43,
+      "name": "post累加",
+      "spec_basis": "要求2:post把金额累加到该流水total",
+      "sample": {
+        "ok": true,
+        "value": 7
+      },
+      "golden": {
+        "ok": true,
+        "value": 7
+      },
+      "same": true
+    },
+    {
+      "task": 43,
+      "name": "同txid多次open-post落到哪条",
+      "spec_basis": "未定义:同txid多次open时post定位规则（任务41有LIFO但本任务没写）",
+      "sample": {
+        "ok": true,
+        "value": [
+          5,
+          0
+        ]
+      },
+      "golden": {
+        "ok": true,
+        "value": [
+          0,
+          5
+        ]
+      },
+      "same": false
+    },
+    {
+      "task": 43,
+      "name": "attrs外部改动隔离",
+      "spec_basis": "要求6:open后外部改attrs不影响attrs_at_open",
+      "sample": {
+        "ok": true,
+        "value": {
+          "a": 1
+        }
+      },
+      "golden": {
+        "ok": true,
+        "value": {
+          "a": 1
+        }
+      },
+      "same": true
+    },
+    {
+      "task": 43,
+      "name": "supplement追加不覆盖",
+      "spec_basis": "要求4:supplement追加到memo末尾不覆盖",
+      "sample": {
+        "ok": true,
+        "value": "M late"
+      },
+      "golden": {
+        "ok": true,
+        "value": "M late"
+      },
+      "same": true
+    },
+    {
+      "task": 43,
+      "name": "未close时supplement无效果",
+      "spec_basis": "要求7:对未close的流水调用supplement无效果",
+      "sample": {
+        "ok": true,
+        "value": null
+      },
+      "golden": {
+        "ok": true,
+        "value": null
+      },
+      "same": true
+    },
+    {
+      "task": 43,
+      "name": "同txid旧closed新open-supplement定位",
+      "spec_basis": "未定义:同txid混合closed/open时supplement定位规则",
+      "sample": {
+        "ok": true,
+        "value": [
+          "OLD NEW",
+          null
+        ]
+      },
+      "golden": {
+        "ok": true,
+        "value": [
+          "OLD",
+          null
+        ]
+      },
+      "same": false
+    },
+    {
+      "task": 44,
+      "name": "backfill追加",
+      "spec_basis": "要求4:backfill在seal后补tag2拼接到已有tag末尾",
+      "sample": {
+        "ok": true,
+        "value": "T late"
+      },
+      "golden": {
+        "ok": true,
+        "value": "T late"
+      },
+      "same": true
+    },
+    {
+      "task": 44,
+      "name": "seal(tag=None)后backfill",
+      "spec_basis": "未定义:tag=None时是否算已seal；tag+tag2的None处理",
+      "sample": {
+        "ok": true,
+        "value": null
+      },
+      "golden": {
+        "ok": false,
+        "error": "TypeError: unsupported operand type(s) for +: 'NoneType' and 'str'"
+      },
+      "same": false
+    },
+    {
+      "task": 44,
+      "name": "cfg外部改动隔离",
+      "spec_basis": "要求6:create后外部改cfg不影响cfg_at_create",
+      "sample": {
+        "ok": true,
+        "value": {
+          "a": 1
+        }
+      },
+      "golden": {
+        "ok": true,
+        "value": {
+          "a": 1
+        }
+      },
+      "same": true
+    },
+    {
+      "task": 44,
+      "name": "view返回值items外部改动是否污染",
+      "spec_basis": "未定义:view返回list是否需隔离（答案返回副本）",
+      "sample": {
+        "ok": true,
+        "value": [
+          "x",
+          "y"
+        ]
+      },
+      "golden": {
+        "ok": true,
+        "value": [
+          "x"
+        ]
+      },
+      "same": false
+    },
+    {
+      "task": 45,
+      "name": "finalize后feed是否仍累加",
+      "spec_basis": "要求3:'finalize 锁定该 key'——锁定后feed应否生效",
+      "sample": {
+        "ok": true,
+        "value": 5
+      },
+      "golden": {
+        "ok": true,
+        "value": 2
+      },
+      "same": false
+    },
+    {
+      "task": 45,
+      "name": "正常feed累加",
+      "spec_basis": "要求2:feed累加",
+      "sample": {
+        "ok": true,
+        "value": 7
+      },
+      "golden": {
+        "ok": true,
+        "value": 7
+      },
+      "same": true
+    },
+    {
+      "task": 45,
+      "name": "late追加",
+      "spec_basis": "要求4:late在finalize后追加note2",
+      "sample": {
+        "ok": true,
+        "value": "N late"
+      },
+      "golden": {
+        "ok": true,
+        "value": "N late"
+      },
+      "same": true
+    },
+    {
+      "task": 45,
+      "name": "未finalize不出现在snapshot",
+      "spec_basis": "要求7:未finalize的key不出现在snapshot",
+      "sample": {
+        "ok": true,
+        "value": {}
+      },
+      "golden": {
+        "ok": true,
+        "value": {}
+      },
+      "same": true
+    },
+    {
+      "task": 45,
+      "name": "重复finalize后note",
+      "spec_basis": "未定义:重复finalize语义（答案拒绝第二次）",
+      "sample": {
+        "ok": true,
+        "value": "N2"
+      },
+      "golden": {
+        "ok": true,
+        "value": "N1"
+      },
+      "same": false
+    },
+    {
+      "task": 45,
+      "name": "meta快照嵌套",
+      "spec_basis": "要求6:register后外部改meta不影响meta_at_register",
+      "sample": {
+        "ok": true,
+        "value": {
+          "x": [
+            1
+          ]
+        }
+      },
+      "golden": {
+        "ok": true,
+        "value": {
+          "x": [
+            1
+          ]
+        }
+      },
+      "same": true
+    },
+    {
+      "task": 46,
+      "name": "state_at重放前cp",
+      "spec_basis": "要求3:state_at从空重放前cp个事件",
+      "sample": {
+        "ok": true,
+        "value": {
+          "a": 1
+        }
+      },
+      "golden": {
+        "ok": true,
+        "value": {
+          "a": 1
+        }
+      },
+      "same": true
+    },
+    {
+      "task": 46,
+      "name": "resume等于全部重放",
+      "spec_basis": "要求4:resume结果等于重放全部",
+      "sample": {
+        "ok": true,
+        "value": {}
+      },
+      "golden": {
+        "ok": true,
+        "value": {}
+      },
+      "same": true
+    },
+    {
+      "task": 46,
+      "name": "del不存在key无副作用",
+      "spec_basis": "要求5:del不存在的key无副作用",
+      "sample": {
+        "ok": true,
+        "value": [
+          {},
+          {}
+        ]
+      },
+      "golden": {
+        "ok": true,
+        "value": [
+          {},
+          {}
+        ]
+      },
+      "same": true
+    },
+    {
+      "task": 47,
+      "name": "mark处older全部newer空",
+      "spec_basis": "要求5:mark后older=全部、newer=空",
+      "sample": {
+        "ok": true,
+        "value": [
+          [
+            "a"
+          ],
+          []
+        ]
+      },
+      "golden": {
+        "ok": true,
+        "value": [
+          [
+            "a"
+          ],
+          []
+        ]
+      },
+      "same": true
+    },
+    {
+      "task": 47,
+      "name": "旧mark交错复现",
+      "spec_basis": "要求6:旧mark区间在后续push后可复现",
+      "sample": {
+        "ok": true,
+        "value": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ]
+        ]
+      },
+      "golden": {
+        "ok": true,
+        "value": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ]
+        ]
+      },
+      "same": true
+    },
+    {
+      "task": 48,
+      "name": "at边界与序号",
+      "spec_basis": "要求2/3/6:stamp从1起、at(s)返回序号s、at(0)=None",
+      "sample": {
+        "ok": true,
+        "value": [
+          null,
+          "s1",
+          "s2"
+        ]
+      },
+      "golden": {
+        "ok": true,
+        "value": [
+          null,
+          "s1",
+          "s2"
+        ]
+      },
+      "same": true
+    },
+    {
+      "task": 48,
+      "name": "at越界",
+      "spec_basis": "未定义:at(s)越界行为（答案返回None）",
+      "sample": {
+        "ok": false,
+        "error": "IndexError: list index out of range"
+      },
+      "golden": {
+        "ok": true,
+        "value": null
+      },
+      "same": false
+    },
+    {
+      "task": 48,
+      "name": "since大于s",
+      "spec_basis": "要求4:since返回序号大于s的所有状态",
+      "sample": {
+        "ok": true,
+        "value": [
+          "s2"
+        ]
+      },
+      "golden": {
+        "ok": true,
+        "value": [
+          "s2"
+        ]
+      },
+      "same": true
+    },
+    {
+      "task": 48,
+      "name": "stamp=0时since",
+      "spec_basis": "要求6:since(0)返回全部状态",
+      "sample": {
+        "ok": true,
+        "value": [
+          "s1"
+        ]
+      },
+      "golden": {
+        "ok": true,
+        "value": [
+          "s1"
+        ]
+      },
+      "same": true
+    },
+    {
+      "task": 49,
+      "name": "offset处drained全部pending空",
+      "spec_basis": "要求5:offset后drained=全部、pending=空",
+      "sample": {
+        "ok": true,
+        "value": [
+          [
+            "a"
+          ],
+          []
+        ]
+      },
+      "golden": {
+        "ok": true,
+        "value": [
+          [
+            "a"
+          ],
+          []
+        ]
+      },
+      "same": true
+    },
+    {
+      "task": 49,
+      "name": "旧offset交错复现",
+      "spec_basis": "要求6:offset后再write旧区间可复现",
+      "sample": {
+        "ok": true,
+        "value": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ]
+        ]
+      },
+      "golden": {
+        "ok": true,
+        "value": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ]
+        ]
+      },
+      "same": true
+    },
+    {
+      "task": 50,
+      "name": "tick处before全部after空",
+      "spec_basis": "要求5:tick后before=全部、after=空",
+      "sample": {
+        "ok": true,
+        "value": [
+          [
+            1
+          ],
+          []
+        ]
+      },
+      "golden": {
+        "ok": true,
+        "value": [
+          [
+            1
+          ],
+          []
+        ]
+      },
+      "same": true
+    },
+    {
+      "task": 50,
+      "name": "交错commit后旧tick复现",
+      "spec_basis": "要求6:旧tick区间在后续commit后可复现",
+      "sample": {
+        "ok": true,
+        "value": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "golden": {
+        "ok": true,
+        "value": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "same": true
+    }
+  ]
+}

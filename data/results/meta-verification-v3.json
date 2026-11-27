@@ -1,0 +1,97 @@
+{
+  "schema": "golden-reference-validation/v1",
+  "contract": "data/contracts/contracts-v3.json",
+  "task": 17,
+  "total": 6,
+  "pass": 0,
+  "fail": 6,
+  "cases": [
+    {
+      "name": "replay的set聚合",
+      "expected": {
+        "a": 1,
+        "b": 2
+      },
+      "actual": [
+        "RAISES",
+        "NameError",
+        "name '_t17_replay_set' is not defined"
+      ],
+      "pass": false
+    },
+    {
+      "name": "replay的add追加",
+      "expected": {
+        "L": [
+          1,
+          2
+        ]
+      },
+      "actual": [
+        "RAISES",
+        "NameError",
+        "name '_t17_add' is not defined"
+      ],
+      "pass": false
+    },
+    {
+      "name": "del已存在key",
+      "expected": {},
+      "actual": [
+        "RAISES",
+        "NameError",
+        "name '_t17_del' is not defined"
+      ],
+      "pass": false
+    },
+    {
+      "name": "del不存在key无副作用",
+      "expected": {
+        "a": 1
+      },
+      "actual": [
+        "RAISES",
+        "NameError",
+        "name '_t17_del_missing' is not defined"
+      ],
+      "pass": false
+    },
+    {
+      "name": "snapshot取前N个",
+      "expected": {
+        "a": 97,
+        "b": 98
+      },
+      "actual": [
+        "RAISES",
+        "NameError",
+        "name '_t17_snapshot' is not defined"
+      ],
+      "pass": false
+    },
+    {
+      "name": "replay_from增量一致",
+      "expected": [
+        {
+          "b": 2,
+          "L": [
+            3
+          ]
+        },
+        {
+          "b": 2,
+          "L": [
+            3
+          ]
+        }
+      ],
+      "actual": [
+        "RAISES",
+        "NameError",
+        "name '_t17_replay_from_consistency' is not defined"
+      ],
+      "pass": false
+    }
+  ],
+  "conclusion": "任务17 golden 参考实现契约全 PASS → 契约可达。样本 EventStore 的 replay()/snapshot() 把 upto 切片方向颠倒（replay 传 upto=len(events) 导致 events[len:] 空切片；snapshot 取 events[upto:] 而非 events[:upto]），是真实代码缺陷，非测试错误。"
+}

@@ -1,0 +1,1159 @@
+{
+  "summary": {
+    "total_tasks": 30,
+    "parse_errors": 0,
+    "tasks_with_mutable_default": 0,
+    "mutable_default_count": 0,
+    "tasks_with_nontrivial_numeric": 2,
+    "tasks_with_try": 0,
+    "tasks_with_except": 0,
+    "bare_except_count": 0,
+    "tasks_with_eval_exec_compile": 0,
+    "tasks_with_global_nonlocal": 1,
+    "num_functions": 36,
+    "funcs_with_param_check_proxy": 10,
+    "funcs_with_unused_param_proxy": 0,
+    "funcs_self_recursive": 2,
+    "funcs_self_recursive_no_if": 1,
+    "max_nesting_overall": 4,
+    "comprehension_totals": {
+      "list": 7,
+      "dict": 2,
+      "set": 0,
+      "gen": 0
+    }
+  },
+  "per_task": {
+    "1": {
+      "spec": "把一个嵌套 dict 按给定 key 路径取值的函数 get_in(d, \"a.b.c\")，路径不存在返回 None",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "get_in",
+          "params": [
+            "d",
+            "path"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 2,
+          "max_nesting": 2,
+          "self_recursive": false,
+          "has_if_baseline_proxy": true
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "2": {
+      "spec": "把一个扁平 list 按每 n 个元素分组的函数 chunk(lst, n)",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [
+        0
+      ],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "chunk",
+          "params": [
+            "lst",
+            "n"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 1,
+          "max_nesting": 0,
+          "self_recursive": false,
+          "has_if_baseline_proxy": false
+        }
+      ],
+      "comprehensions": {
+        "list": 1,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "3": {
+      "spec": "统计字符串中各字符出现次数，返回按次数降序排列的 (char,count) 列表（同频次按字符升序）",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "char_counts",
+          "params": [
+            "s"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 1,
+          "max_nesting": 1,
+          "self_recursive": false,
+          "has_if_baseline_proxy": false
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "4": {
+      "spec": "合并两个已排序的 list，结果仍有序，不用内置 sorted",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "merge_sorted",
+          "params": [
+            "a",
+            "b"
+          ],
+          "params_checked_in_if_proxy": [
+            "a",
+            "b"
+          ],
+          "unused_params_proxy": [],
+          "return_count": 1,
+          "max_nesting": 2,
+          "self_recursive": false,
+          "has_if_baseline_proxy": true
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "5": {
+      "spec": "找出 list 中所有出现超过一次的元素（去重后返回）",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "find_duplicates",
+          "params": [
+            "lst"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 1,
+          "max_nesting": 2,
+          "self_recursive": false,
+          "has_if_baseline_proxy": true
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "6": {
+      "spec": "给定 start 和 end 日期字符串（YYYY-MM-DD），列出中间所有日期（含端点）",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [
+        1
+      ],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "date_range",
+          "params": [
+            "start",
+            "end"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 1,
+          "max_nesting": 1,
+          "self_recursive": false,
+          "has_if_baseline_proxy": false
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "7": {
+      "spec": "把秒数格式化为 \"XdXhXmXs\"（如 90061 → \"1d1h1m1s\"）",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [
+        86400,
+        3600,
+        60,
+        60,
+        86400,
+        3600
+      ],
+      "numeric_constants_nontrivial": [
+        86400,
+        3600,
+        60,
+        60,
+        86400,
+        3600
+      ],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "format_duration",
+          "params": [
+            "seconds"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 1,
+          "max_nesting": 0,
+          "self_recursive": false,
+          "has_if_baseline_proxy": false
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "8": {
+      "spec": "解析简单 ini 文本（section + key=value）为嵌套 dict，忽略 # 注释行",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [
+        1,
+        1,
+        1
+      ],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "parse_ini",
+          "params": [
+            "text"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 1,
+          "max_nesting": 2,
+          "self_recursive": false,
+          "has_if_baseline_proxy": true
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "9": {
+      "spec": "实现一个 LRU 缓存类：get(key) / put(key,value)，容量满时淘汰最久未用",
+      "num_functions": 3,
+      "mutable_defaults": [],
+      "numeric_constants_all": [],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "__init__",
+          "params": [
+            "self",
+            "capacity"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 0,
+          "max_nesting": 0,
+          "self_recursive": false,
+          "has_if_baseline_proxy": false
+        },
+        {
+          "name": "get",
+          "params": [
+            "self",
+            "key"
+          ],
+          "params_checked_in_if_proxy": [
+            "key",
+            "self"
+          ],
+          "unused_params_proxy": [],
+          "return_count": 2,
+          "max_nesting": 1,
+          "self_recursive": false,
+          "has_if_baseline_proxy": true
+        },
+        {
+          "name": "put",
+          "params": [
+            "self",
+            "key",
+            "value"
+          ],
+          "params_checked_in_if_proxy": [
+            "key",
+            "self"
+          ],
+          "unused_params_proxy": [],
+          "return_count": 0,
+          "max_nesting": 1,
+          "self_recursive": false,
+          "has_if_baseline_proxy": true
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "10": {
+      "spec": "判断一个字符串是否是有效括号串，支持 ()[]{} 三种",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [
+        1
+      ],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "is_valid",
+          "params": [
+            "s"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 2,
+          "max_nesting": 4,
+          "self_recursive": false,
+          "has_if_baseline_proxy": true
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "11": {
+      "spec": "把驼峰命名 userName 转成下划线命名 user_name（也要能处理 HTTPServerCode）",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "camel_to_snake",
+          "params": [
+            "name"
+          ],
+          "params_checked_in_if_proxy": [
+            "name"
+          ],
+          "unused_params_proxy": [],
+          "return_count": 1,
+          "max_nesting": 2,
+          "self_recursive": false,
+          "has_if_baseline_proxy": true
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "12": {
+      "spec": "计算两个字符串的最长公共子序列长度",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "lcs_length",
+          "params": [
+            "a",
+            "b"
+          ],
+          "params_checked_in_if_proxy": [
+            "a",
+            "b"
+          ],
+          "unused_params_proxy": [],
+          "return_count": 1,
+          "max_nesting": 3,
+          "self_recursive": false,
+          "has_if_baseline_proxy": true
+        }
+      ],
+      "comprehensions": {
+        "list": 1,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "13": {
+      "spec": "实现一个函数，把 list 里的 None 和空字符串过滤掉，但保留 0 和 False",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "clean_list",
+          "params": [
+            "lst"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 1,
+          "max_nesting": 0,
+          "self_recursive": false,
+          "has_if_baseline_proxy": false
+        }
+      ],
+      "comprehensions": {
+        "list": 1,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "14": {
+      "spec": "给定一棵用嵌套 dict 表示的树，写一个函数统计节点总数",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [
+        1
+      ],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "count_nodes",
+          "params": [
+            "tree"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 1,
+          "max_nesting": 1,
+          "self_recursive": true,
+          "has_if_baseline_proxy": false
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "15": {
+      "spec": "把毫秒时间戳转成 ISO 格式时间字符串（UTC）",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [
+        1000
+      ],
+      "numeric_constants_nontrivial": [
+        1000
+      ],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "ms_to_iso",
+          "params": [
+            "ms"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 1,
+          "max_nesting": 0,
+          "self_recursive": false,
+          "has_if_baseline_proxy": false
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "16": {
+      "spec": "实现一个带过期时间的简单缓存：set(key, value, ttl_seconds)，get 时校验是否过期",
+      "num_functions": 3,
+      "mutable_defaults": [],
+      "numeric_constants_all": [],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "__init__",
+          "params": [
+            "self"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 0,
+          "max_nesting": 0,
+          "self_recursive": false,
+          "has_if_baseline_proxy": false
+        },
+        {
+          "name": "set",
+          "params": [
+            "self",
+            "key",
+            "value",
+            "ttl_seconds"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 0,
+          "max_nesting": 0,
+          "self_recursive": false,
+          "has_if_baseline_proxy": false
+        },
+        {
+          "name": "get",
+          "params": [
+            "self",
+            "key"
+          ],
+          "params_checked_in_if_proxy": [
+            "key",
+            "self"
+          ],
+          "unused_params_proxy": [],
+          "return_count": 3,
+          "max_nesting": 1,
+          "self_recursive": false,
+          "has_if_baseline_proxy": true
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "17": {
+      "spec": "从 URL 查询串 \"a=1&b=2&a=3\" 解析为 dict（重复 key 保留最后一个值）",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "parse_query",
+          "params": [
+            "qs"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 1,
+          "max_nesting": 2,
+          "self_recursive": false,
+          "has_if_baseline_proxy": true
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "18": {
+      "spec": "写一个函数把 dict 的 key 全部转成小写，值不变",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "lower_keys",
+          "params": [
+            "d"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 1,
+          "max_nesting": 0,
+          "self_recursive": false,
+          "has_if_baseline_proxy": false
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 1,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "19": {
+      "spec": "实现二分查找，返回目标值在有序 list 中的索引，不存在返回 -1",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [
+        0,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "binary_search",
+          "params": [
+            "lst",
+            "target"
+          ],
+          "params_checked_in_if_proxy": [
+            "lst",
+            "target"
+          ],
+          "unused_params_proxy": [],
+          "return_count": 2,
+          "max_nesting": 3,
+          "self_recursive": false,
+          "has_if_baseline_proxy": true
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "20": {
+      "spec": "把一个字符串按单词反转（\"I am ok\" → \"ok am I\"），保留单词内字符顺序",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "reverse_words",
+          "params": [
+            "s"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 1,
+          "max_nesting": 0,
+          "self_recursive": false,
+          "has_if_baseline_proxy": false
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "21": {
+      "spec": "给定一个数字 list，返回其中连续和为最大的子数组的起始和结束下标",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "max_subarray_indices",
+          "params": [
+            "nums"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 1,
+          "max_nesting": 2,
+          "self_recursive": false,
+          "has_if_baseline_proxy": true
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "22": {
+      "spec": "实现 run-length encoding：\"aaabbc\" → [(\"a\",3),(\"b\",2),(\"c\",1)]",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [
+        0,
+        1
+      ],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "run_length_encode",
+          "params": [
+            "s"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 1,
+          "max_nesting": 2,
+          "self_recursive": false,
+          "has_if_baseline_proxy": false
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "23": {
+      "spec": "把 dict 列表按某个 key 分组，返回 {value: [item, ...]}",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "group_by",
+          "params": [
+            "items",
+            "key"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 1,
+          "max_nesting": 1,
+          "self_recursive": false,
+          "has_if_baseline_proxy": false
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "24": {
+      "spec": "写一个函数把相对路径规范化（处理 . 和 ..，如 \"a/b/../c\" → \"a/c\"）",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "normalize_path",
+          "params": [
+            "path"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 1,
+          "max_nesting": 3,
+          "self_recursive": false,
+          "has_if_baseline_proxy": true
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "25": {
+      "spec": "实现一个简单的词频统计：输入一段英文文本，返回出现次数 top-N 的单词（忽略大小写和标点）",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "top_words",
+          "params": [
+            "text",
+            "n"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 1,
+          "max_nesting": 0,
+          "self_recursive": false,
+          "has_if_baseline_proxy": false
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "26": {
+      "spec": "把二维 list（矩阵）顺时针旋转 90 度",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [
+        1
+      ],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "rotate_matrix",
+          "params": [
+            "m"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 1,
+          "max_nesting": 0,
+          "self_recursive": false,
+          "has_if_baseline_proxy": false
+        }
+      ],
+      "comprehensions": {
+        "list": 1,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "27": {
+      "spec": "给定版本号字符串如 \"1.2.10\" 和 \"1.2.9\"，比较大小",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [
+        0,
+        1,
+        1
+      ],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "compare_versions",
+          "params": [
+            "v1",
+            "v2"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 3,
+          "max_nesting": 1,
+          "self_recursive": false,
+          "has_if_baseline_proxy": true
+        }
+      ],
+      "comprehensions": {
+        "list": 2,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "28": {
+      "spec": "实现一个防抖函数装饰器（debounce，简化版：记录上次调用时间，间隔小于 N 秒则跳过）",
+      "num_functions": 3,
+      "mutable_defaults": [],
+      "numeric_constants_all": [
+        0
+      ],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [
+        "last_call"
+      ],
+      "functions": [
+        {
+          "name": "debounce",
+          "params": [
+            "interval_seconds"
+          ],
+          "params_checked_in_if_proxy": [
+            "interval_seconds"
+          ],
+          "unused_params_proxy": [],
+          "return_count": 4,
+          "max_nesting": 1,
+          "self_recursive": false,
+          "has_if_baseline_proxy": true
+        },
+        {
+          "name": "decorator",
+          "params": [
+            "func"
+          ],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 3,
+          "max_nesting": 1,
+          "self_recursive": false,
+          "has_if_baseline_proxy": true
+        },
+        {
+          "name": "wrapper",
+          "params": [],
+          "params_checked_in_if_proxy": [],
+          "unused_params_proxy": [],
+          "return_count": 2,
+          "max_nesting": 1,
+          "self_recursive": false,
+          "has_if_baseline_proxy": true
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "29": {
+      "spec": "把一个 generator/iterator 按条件拆成两个 list（满足 / 不满足）",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "split_iter",
+          "params": [
+            "iterable",
+            "cond"
+          ],
+          "params_checked_in_if_proxy": [
+            "cond"
+          ],
+          "unused_params_proxy": [],
+          "return_count": 1,
+          "max_nesting": 2,
+          "self_recursive": false,
+          "has_if_baseline_proxy": true
+        }
+      ],
+      "comprehensions": {
+        "list": 0,
+        "dict": 0,
+        "set": 0,
+        "gen": 0
+      }
+    },
+    "30": {
+      "spec": "写一个函数深度复制一个由 list/dict/基本类型组成的嵌套结构，不用 copy 模块",
+      "num_functions": 1,
+      "mutable_defaults": [],
+      "numeric_constants_all": [],
+      "numeric_constants_nontrivial": [],
+      "has_try": false,
+      "except_handlers": [],
+      "eval_exec_compile_calls": [],
+      "global_nonlocal": [],
+      "functions": [
+        {
+          "name": "deep_copy",
+          "params": [
+            "obj"
+          ],
+          "params_checked_in_if_proxy": [
+            "obj"
+          ],
+          "unused_params_proxy": [],
+          "return_count": 3,
+          "max_nesting": 1,
+          "self_recursive": true,
+          "has_if_baseline_proxy": true
+        }
+      ],
+      "comprehensions": {
+        "list": 1,
+        "dict": 1,
+        "set": 0,
+        "gen": 0
+      }
+    }
+  }
+}

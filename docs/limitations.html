@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>limitations · Verifiability Experiment</title><style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d;--warn:#d29922;--red:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--muted:#656d76;--accent:#0969da;--border:#d0d7de;--warn:#9a6700;--red:#cf222e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+.banner{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.banner b{color:var(--warn)}
+h1{font-size:2em;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-size:1.45em;margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:1.15em;margin-top:1.6em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:8px 18px;color:var(--muted);background:var(--card);border-radius:0 8px 8px 0}
+hr{border:0;border-top:1px solid var(--border);margin:2.5em 0}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><div class="banner">📌 <b>Disclosure：</b>Samples by GLM-5.3; task specs authored & analysis/adjudication performed by Hy4 flash (author = analyzer, <b>not</b> an independent third-party evaluation). Credibility comes from a public dual-window comparison + adjudication trail. <a href="../DISCLOSURE.html">Full disclosure →</a></div><h1 id="limitations-negative-results">Limitations &amp; Negative Results / 诚实边界</h1>
+<blockquote>
+<p>These are published <strong>together with</strong> the positive findings, never separately.</p>
+</blockquote>
+<ol>
+<li>
+<p><strong>Sparse, not prevalent.</strong> 2 genuine bugs in 168 baseline cases (~1%); 3 cumulative after dual-window rerun. This does not establish any "dominant AI error mode". We actively reject that framing.</p>
+</li>
+<li>
+<p><strong>Not AI-specific.</strong> All genuine defects are state/timing faults in method composition — any human author can produce them. We use AI-generated samples as a <em>test supply</em>, not as evidence of a new error class. No human control group was run.</p>
+</li>
+<li>
+<p><strong>Checker fallibility.</strong> Meta-verification caught 7 tester-side errors, but the golden reference is also authored by us. "All-pass on injected cases" proved only coverage of the injected types, not contract completeness — a "49/49" result was overturned by a second sample.</p>
+</li>
+<li>
+<p><strong>No generalization.</strong> The runtime instrumentation works per failure type (<code>one specialized handler per bug class</code>). The universal-detector route was sealed after the sample threshold was not met; we did not keep re-rolling samples.</p>
+</li>
+<li>
+<p><strong>Static route falsified.</strong> Toy syntactic rules: 100% on self-made examples, 8/8 miss on SWE-bench real projects. Reported as a failed route, not a partial success.</p>
+</li>
+<li>
+<p><strong>Small scale.</strong> Aggregation evidence: 6 + 6 components, a handful of orders. Failure-type coverage (T1–T6) is qualitative, not statistically significant.</p>
+</li>
+<li>
+<p><strong>Identity conflict.</strong> Spec author = analyzer = Hy4 flash; not a third-party evaluation. The generator knew the samples would be used for defect statistics. Our countermeasures (dual-window + public adjudication + preserved overturns) are structural, not a claim of objectivity. See <code>../DISCLOSURE.md</code>.</p>
+</li>
+<li>
+<p><strong>No product claim.</strong> This is a method and an evidence set, not a deployable general-purpose tool.</p>
+</li>
+</ol><div class="foot">A reproducible experiment on the verifiability of AI-generated code. Code: MIT · Text/data: CC BY-NC-SA 4.0 · <a href="../README.html">English</a> · <a href="../README.zh.html">中文</a></div></div></body></html>

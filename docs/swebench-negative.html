@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>swebench-negative · Verifiability Experiment</title><style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d;--warn:#d29922;--red:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--muted:#656d76;--accent:#0969da;--border:#d0d7de;--warn:#9a6700;--red:#cf222e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+.banner{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.banner b{color:var(--warn)}
+h1{font-size:2em;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-size:1.45em;margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:1.15em;margin-top:1.6em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:8px 18px;color:var(--muted);background:var(--card);border-radius:0 8px 8px 0}
+hr{border:0;border-top:1px solid var(--border);margin:2.5em 0}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><div class="banner">📌 <b>Disclosure：</b>Samples by GLM-5.3; task specs authored & analysis/adjudication performed by Hy4 flash (author = analyzer, <b>not</b> an independent third-party evaluation). Credibility comes from a public dual-window comparison + adjudication trail. <a href="../DISCLOSURE.html">Full disclosure →</a></div><h1 id="c-swe-bench-g1">起步阶段c · SWE-bench 小规模试点结论（独立样本集 G1）</h1>
+<blockquote>
+<p>生成：2026-11-24。依据 <code>SWE-bench 结果数据</code> + <code>docs/swebench-negative.md</code>。
+边界（项目作者指令，已锁定）：<strong>当前只纯验证 阶段C 检测器，不碰 证据链</strong>；远期「AI 参与的大型项目」另行立题；样本集 G1 与 AI 样本 v1/v2/v3 隔离。
+方法：8 个 SWE-bench 真实 bug 实例，按 base_commit 还原源码 → 应用 gold patch 得修复版 → 对 base/gold 双版跑同一 阶段C 探针。patch 天然构成 golden reference。</p>
+</blockquote>
+<h2 id="88-missed0-caught">一、结果：8/8 missed，0 caught —— 负面但有效</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>源码还原成功</td>
+<td>8/8（本地缓存，完全离线可复现）</td>
+</tr>
+<tr>
+<td>caught（base 命中/gold 不命中）</td>
+<td>0</td>
+</tr>
+<tr>
+<td>ambiguous（双版均命中，判别无效）</td>
+<td>0</td>
+</tr>
+<tr>
+<td>missed（base 不命中）</td>
+<td>8</td>
+</tr>
+<tr>
+<td>其中状态相关实例被抓到</td>
+<td>0 / 2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="0">二、自检：0 命中不是探针失效</h2>
+<ul>
+<li><strong>回归自检 PASS</strong>：任务12 P1 命中 1、任务17 P2 命中 1，与原 toy 验收一致 → 探针逻辑完好，没被改坏。</li>
+<li><strong>模式统计</strong>：扫描 15 个真实文件，P1 前置快照点 <code>append(join/str/tuple(...))</code> = <strong>0 个</strong>；切片点 35、len 作参点 18，但 P2 要求的"同集合同源"两条件从未同时成立。</li>
+<li><strong>判定</strong>：真实项目里 P1/P2 所需的句法模式几乎不存在 → 0 命中是<strong>规则过窄</strong>的实证，不是扫描失效、不是网络问题。</li>
+</ul>
+<h2 id="_1">三、关键发现（这才是试点的真正产出）</h2>
+<ol>
+<li><strong>P1/P2 是 toy 过拟合规则</strong>。P1 快照-变更失配、P2 状态基准错位，是从 v2/v3 两道 AI 生成的合成题里归纳出的<strong>具体句法模式</strong>。在 8 个真实开源项目 bug（含"共享只读数组被并行原地赋值""切片维度错位"等语义相近者）里，这些句法模式一次都没出现。规则抓的是症状的写法，不是 bug 的本质。</li>
+<li><strong>证伪"堆 P3/P4 静态规则→通用检测"的渐进路线</strong>。原规划是"积累 5+ 类 bug → 每类提炼一条静态探针 → 覆盖足够多类型后通用化"。试点表明：靠人从少量样本里想象句法规则再外推，命中率趋近于零。继续堆规则的边际收益极低。</li>
+<li><strong>base/gold 双版本对照方法本身成立且有价值</strong>。8 例全部成功还原源码与构造 golden，流程可复现、无网络依赖。这套"真实 bug 对 + 自动对照"的基础设施可以复用——它比探针规则本身更有长期价值。</li>
+</ol>
+<h2 id="_2">四、对升级路线的修正</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>原规划</th>
+<th>试点后修正</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静态规则堆叠</td>
+<td>积累 5+ 类 bug 提炼 P3/P4</td>
+<td><strong>降级为辅助</strong>：静态规则只作候选粗筛，不作为主判据</td>
+</tr>
+<tr>
+<td>通用化主路线</td>
+<td>规则覆盖足够多后发布</td>
+<td><strong>改为数据驱动</strong>：用 SWE-bench 真实 bug 对反向归纳探针信号（从 diff 的真实形态提炼，而非想象），每条过 base/gold 对照</td>
+</tr>
+<tr>
+<td>运行期检测</td>
+<td>远期 sys.settrace 插桩</td>
+<td><strong>提前验证</strong>：静态层已证明抓不到真实 bug，应尽早试验运行期轨迹 + 不变量推断</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">五、边界与未做</h2>
+<ul>
+<li>本试点<strong>不接入 证据链</strong>；文件哈希本轮前后一致（02327a8…），未改动。</li>
+<li>外部同步：本轮未动（与 阶段C 结论一致口径）。</li>
+<li>远期「AI 参与的大型项目」样本集：用户定义为"比较远的后续"，本轮未启动。</li>
+</ul>
+<h2 id="_4">【批判性分析】</h2>
+<ul>
+<li>我此前把 阶段C 验收 PASS（2/2 命中、golden 0 误报）解读为"达到可用门槛"，现在必须承认那是在<strong>自己造的题上自证</strong>：P1/P2 的信号来自 v2/v3 合成题，再拿同一批题验收，属于循环论证。SWE-bench 是第一次用<strong>外部真实 bug</strong> 做检验，结果把那个"可用门槛"打回原形——toy 探针只在 toy 上有效。</li>
+<li>8 例样本量小、且多为"语义相近但句法不同"的挑选，不能证明"所有真实 bug 都抓不到"。但足以证伪"当前规则可直接推广"这一假设，这已达成试点目的（小规模验证，非全面评测）。</li>
+<li>用户要求"纯验证 阶段C 检测器"，我没有收缩结论去迎合"检测器有效"的期待，而是如实报告 0 命中并追查根因。事实优先于好看的数字。</li>
+</ul><div class="foot">A reproducible experiment on the verifiability of AI-generated code. Code: MIT · Text/data: CC BY-NC-SA 4.0 · <a href="../README.html">English</a> · <a href="../README.zh.html">中文</a></div></div></body></html>

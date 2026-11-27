@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MANIFEST · Verifiability Experiment</title><style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d;--warn:#d29922;--red:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--muted:#656d76;--accent:#0969da;--border:#d0d7de;--warn:#9a6700;--red:#cf222e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+.banner{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.banner b{color:var(--warn)}
+h1{font-size:2em;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-size:1.45em;margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:1.15em;margin-top:1.6em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:8px 18px;color:var(--muted);background:var(--card);border-radius:0 8px 8px 0}
+hr{border:0;border-top:1px solid var(--border);margin:2.5em 0}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><div class="banner">📌 <b>Disclosure：</b>Samples by GLM-5.3; task specs authored & analysis/adjudication performed by Hy4 flash (author = analyzer, <b>not</b> an independent third-party evaluation). Credibility comes from a public dual-window comparison + adjudication trail. <a href="DISCLOSURE.html">Full disclosure →</a></div><h1 id="manifest-redaction-log">Manifest &amp; redaction log / 文件清单与脱敏记录</h1>
+<h2 id="what-was-redacted-and-nothing-else">What was redacted (and nothing else)</h2>
+<p>For public release, only the classes of strings listed below were changed. No code logic, contract value, result number, or conclusion was altered.</p>
+<table>
+<thead>
+<tr>
+<th>Redaction</th>
+<th>Rule</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internal project/stage codes</td>
+<td><code>M001</code>→本项目; <code>P0a/b/c</code>→阶段A/B/C; <code>C001/C004</code>→验证层/聚合层</td>
+<td>Meaningless to external readers; internal tracking only</td>
+</tr>
+<tr>
+<td>Internal absolute paths</td>
+<td>internal ledger/tool directories → repository-relative (<code>data/...</code>, <code>./</code>)</td>
+<td>Leaks internal layout; breaks portability</td>
+</tr>
+<tr>
+<td>Identity strings</td>
+<td><code>创始人</code>→项目作者; <code>Hunyuan</code>→Hy4 flash</td>
+<td>Author/role naming unified to the disclosed identity</td>
+</tr>
+<tr>
+<td>Drive IDs</td>
+<td><code>file_id</code>/<code>dir_id</code> values → <code>[内部标识]</code></td>
+<td>Internal storage identifiers</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-was-deliberately-kept">What was deliberately KEPT</h2>
+<ul>
+<li><code>GLM-5.3 (Z.ai)</code> as the sample generator — required by the disclosure commitment.</li>
+<li>All sample code, verbatim, including the buggy implementations.</li>
+<li>All contract values, result JSON numbers, verdicts, and <strong>overturned/historical conclusions</strong>.</li>
+<li>Negative results (8/8 static miss, 7 tester errors, sealed detector route).</li>
+<li>Dates and the 37/168/49/60 counts — these are the evidence.</li>
+</ul>
+<h2 id="file-map-original-public">File map (original → public)</h2>
+<table>
+<thead>
+<tr>
+<th>Public path</th>
+<th>Origin (internal ledger)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/samples/samples-v1-baseline.md</code></td>
+<td>AI样本-原始.md</td>
+</tr>
+<tr>
+<td><code>data/samples/samples-v2-coupling.md</code></td>
+<td>AI样本-原始-v2.md</td>
+</tr>
+<tr>
+<td><code>data/samples/samples-v3-state-timing.md</code></td>
+<td>AI样本-原始-v3.md</td>
+</tr>
+<tr>
+<td><code>data/samples/samples-v4-snapshot-slicing.md</code></td>
+<td>AI样本-原始-v4.md</td>
+</tr>
+<tr>
+<td><code>data/samples/samples-v4b-dual-window.md</code></td>
+<td>AI样本-原始-v4b.md</td>
+</tr>
+<tr>
+<td><code>data/samples/samples-aggregation-A1/A2.md</code></td>
+<td>AI样本-原始-聚合A1/A2.md</td>
+</tr>
+<tr>
+<td><code>data/protocols/collection-v1/v2/v3.md</code></td>
+<td>样本采集包.md / -v2 / -v3</td>
+</tr>
+<tr>
+<td><code>data/contracts/contracts-v2/v3.json</code></td>
+<td>阶段B契约集 v2/v3</td>
+</tr>
+<tr>
+<td><code>data/results/*.json</code></td>
+<td>各运行结果/差分/元验证结果</td>
+</tr>
+<tr>
+<td><code>scripts/*</code></td>
+<td>阶段A/B/C 脚本（路径改写）</td>
+</tr>
+<tr>
+<td><code>scripts/render_site.py</code></td>
+<td>本轮新增：Markdown→HTML 渲染器（相对链接按页面层级解析，供 GitHub Pages 使用）</td>
+</tr>
+<tr>
+<td><code>.github/workflows/deploy-pages.yml</code></td>
+<td>本轮新增：GitHub Actions Pages 部署配置</td>
+</tr>
+<tr>
+<td><code>.nojekyll</code></td>
+<td>本轮新增：阻止 Jekyll 过滤点开头文件</td>
+</tr>
+<tr>
+<td><code>verdicts/*</code></td>
+<td>出题方裁决 + 历史结论</td>
+</tr>
+<tr>
+<td><code>docs/*</code></td>
+<td>L1报告、错误分布、结论、分类学、负面结论</td>
+</tr>
+</tbody>
+</table>
+<h2 id="audit-trail">Audit trail</h2>
+<ul>
+<li>Source ledger was read-only; the public subset is a derived copy.</li>
+<li>All 7 Python scripts passed <code>py_compile</code> after path rewriting (including the added <code>scripts/render_site.py</code>).</li>
+<li><code>meta_verifier_v3.py</code> was executed and produced the expected conclusion.</li>
+<li>Redaction residue scan (internal codes/paths/IDs): <strong>clean</strong>.</li>
+</ul><div class="foot">A reproducible experiment on the verifiability of AI-generated code. Code: MIT · Text/data: CC BY-NC-SA 4.0 · <a href="README.html">English</a> · <a href="README.zh.html">中文</a></div></div></body></html>

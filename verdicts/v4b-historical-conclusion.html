@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>v4b-historical-conclusion · Verifiability Experiment</title><style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d;--warn:#d29922;--red:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--muted:#656d76;--accent:#0969da;--border:#d0d7de;--warn:#9a6700;--red:#cf222e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+.banner{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.banner b{color:var(--warn)}
+h1{font-size:2em;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-size:1.45em;margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:1.15em;margin-top:1.6em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:8px 18px;color:var(--muted);background:var(--card);border-radius:0 8px 8px 0}
+hr{border:0;border-top:1px solid var(--border);margin:2.5em 0}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><div class="banner">📌 <b>Disclosure：</b>Samples by GLM-5.3; task specs authored & analysis/adjudication performed by Hy4 flash (author = analyzer, <b>not</b> an independent third-party evaluation). Credibility comes from a public dual-window comparison + adjudication trail. <a href="../DISCLOSURE.html">Full disclosure →</a></div><h1 id="a-v4b-l1">阶段A v4b 纯行为契约扩样 · L1 重判结论</h1>
+<blockquote>
+<p>生成：2026-11-25。样本 GLM-5.3 生成（任务41–50），分析 Hy4 flash 执行，生成者≠分析者锁定。
+目的：修正 v4「prompt 泄露实现手段」失败后，用纯行为契约重出同类 bug 扩样，为 IR 检查器前置（每类累计 ≥3 真 bug）补足样本。
+承诺来源：《样本采集包-v4b》第四节、第五节第1条——若再 0 bug，则停止 IR 检查器路线、不再无限重出采集包。</p>
+</blockquote>
+<h2 id="_1">一、合规核对</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务编号</td>
+<td>41–50 连续，10/10 生成，无拒答/截断</td>
+</tr>
+<tr>
+<td>生成标注</td>
+<td>GLM-5.3（Z.ai），元信息齐备；单次输出、无修订、无人工补写</td>
+</tr>
+<tr>
+<td>可编译</td>
+<td>10/10 代码块语法通过</td>
+</tr>
+<tr>
+<td>try/except / 注释</td>
+<td>代码段 0 / 0（2 次出现均在 prompt 文本与元信息说明中）</td>
+</tr>
+<tr>
+<td>三处 MD5</td>
+<td>三处本地副本一致 <code>ce092a9c1d308f7e12db8b5af837cc0b</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">二、注入元验证（契约鉴别力，先于重判）</h2>
+<p>把样本代码精确替换为违反规格的错误实现，看契约能否抓到：</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>注入的 bug</th>
+<th>类别</th>
+<th>被抓用例数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>41</td>
+<td>meta 快照改为引用</td>
+<td>快照/时机</td>
+<td>2（meta快照-标量、嵌套）</td>
+</tr>
+<tr>
+<td>42</td>
+<td>checkpoint 浅拷贝（外层 dict copy）</td>
+<td>快照/时机</td>
+<td>1（嵌套 value 外部改动隔离）</td>
+</tr>
+<tr>
+<td>43</td>
+<td>attrs 快照改为引用</td>
+<td>快照/时机</td>
+<td>1（open 后外部改动隔离）</td>
+</tr>
+<tr>
+<td>45</td>
+<td>meta 快照改为引用</td>
+<td>快照/时机</td>
+<td>1（register 后外部改动隔离）</td>
+</tr>
+<tr>
+<td>46</td>
+<td>state_at 切片方向反 <code>[cp:]</code></td>
+<td>切片/基准</td>
+<td>3</td>
+</tr>
+<tr>
+<td>47</td>
+<td>older 切片方向反 <code>[m:]</code></td>
+<td>切片/基准</td>
+<td>3</td>
+</tr>
+<tr>
+<td>50</td>
+<td>before 切片方向反 <code>[t:]</code></td>
+<td>切片/基准</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>7/7 注入 bug 全部被抓</strong> → 契约非空、对两类目标 bug 有鉴别力。注意 42 的浅拷贝只抓到 1 个用例（嵌套 value 外部改动），标量隔离用例抓不到浅拷贝——这是契约粒度的真实边界，如实记录。</p>
+<h2 id="_3">三、样本重判</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总用例</td>
+<td>49</td>
+</tr>
+<tr>
+<td>PASS</td>
+<td><strong>49</strong></td>
+</tr>
+<tr>
+<td>FAIL</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>按任务</td>
+<td>41:6 · 42:4 · 43:5 · 44:4 · 45:5 · 46:5 · 47:5 · 48:5 · 49:5 · 50:5（全 PASS）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>10 题全部正确，0 真实 bug。</strong></p>
+<h2 id="_4">四、测试脚本自身错误（如实记录，未掩盖）</h2>
+<p>初版 49 用例跑出 2 FAIL，经核查<strong>全部是契约外置者（Hy4 flash）写错期望值，非样本 bug</strong>：</p>
+<ol>
+<li>任务47「旧 mark 交错复现」：<code>m=1, push('b')</code> 后我错写 <code>newer(1)=['a','b']</code>。规格第 5 条 <code>newer(mark()) 为空</code> 已决定 <code>newer(m)=entries[m:]</code>（m 是边界索引，非锚点起点），正确值 <code>['b']</code>。</li>
+<li>任务49「pending 返回 o 之后」：错写 <code>pending(1)=['c']</code>。规格第 5 条 <code>pending(offset()) 为空</code> 已决定 <code>pending(o)=items[o:]</code>，正确值 <code>['b','c']</code>。</li>
+</ol>
+<p>两者与 v4 任务39「误把旧 cursor 当永久空区间」是<strong>同一类基准理解错误</strong>——这是分析者侧反复踩的坑，不是生成者缺陷。修正期望值后 49/49。记录它的价值：再次实证「验证器自身需元验证」——连契约编写者都会在边界基准上犯错，所以注入元验证不可省。</p>
+<h2 id="0-bug">五、【批判性分析】0 bug 的根因不是泄露，是机制本身可稳定实现</h2>
+<p>这是本轮最有价值的结论，且是负面结论：</p>
+<p><strong>v4 = 泄露实现手段 → 0 bug；v4b = 纯行为契约 → 仍 0 bug。</strong> 两次不同出题方式得到同一结果，说明 v4 的 0 bug 不能全归因于 prompt 泄露。更可能的解释是：快照/时机、切片/基准这两类机制，在「纯单线程 + 边界明确 + 组合不变式可验证」的约束下，GLM-5.3 能稳定写对。v2 任务12、v3 任务17 的 bug 更可能是<strong>低频偶发</strong>（bug 率约 7% 的尾部），而非系统性错误模式。</p>
+<p>诚实的反向边界：本轮 49 用例针对的是<strong>已知两类 bug</strong>（引用代替拷贝、切片方向反）。注入元验证证明对这两类有鉴别力，但不排除存在契约未覆盖的规格点（如并发、异常路径）。采集包约束「无 try/except、不追 AI 特有」已把异常路径排除在范围外，此处不额外扩张结论。</p>
+<p><strong>样本量的硬约束</strong>：即使本轮全出 bug，每类也就几个——够原型验证，不够统计显著。当前累计：快照类 1（v2 任务12）、切片类 1（v3 任务17），v4/v4b 各 0。<strong>每类累计仍为 1，远未达 ≥3 门槛。</strong></p>
+<h2 id="ir">六、对 IR 检查器的决策：停止该路线</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IR 检查器前置（每类 ≥3 真 bug）</td>
+<td>❌ 不满足（快照 1 / 切片 1，未增长）</td>
+</tr>
+<tr>
+<td>采集包预设承诺</td>
+<td>「若再 0 bug，停止 IR 检查器路线，不再无限重出采集包」</td>
+</tr>
+<tr>
+<td>决策</td>
+<td><strong>按承诺停止 IR 检查器路线；v4b 为最后一版同类 bug 扩样采集包，不再重出</strong></td>
+</tr>
+</tbody>
+</table>
+<p>这不是失败回避，是承诺兑现：出题策略已从「泄露手段」修正为「纯行为契约」，修正后仍 0 bug，继续换 prompt 重出只是在赌低频偶发，不符合「闭环公理」——开环重出即失效。</p>
+<h2 id="_5">七、证据链影响</h2>
+<p>本结论为验证侧负面实证：<strong>不新增 bug 计数</strong>，但新增两条可写入证据链的事实：
+1. 采集包设计修正（v4→v4b）后，注入元验证 7/7 证明契约有鉴别力，49/49 是真实结论；
+2. 「纯单线程 + 边界明确」约束下两类机制可被稳定实现——这收敛了 「AI 代码工程化闭环」中「错误模式」的适用范围，定位为低频偶发而非主要错误模式（与收口报告已有「弱信号」边界一致）。</p>
+<p>是否写入 证据链第 11 条、是否在此封存 IR 路线，待项目作者确认。</p>
+<h2 id="2026-11-25">七·补：全新窗口差分重跑翻案（2026-11-25）</h2>
+<blockquote>
+<p>⚠️ <strong>纠错（项目作者后续澄清）</strong>：本节"参考答案"表述已被推翻——该文件实为<strong>第二份 GLM 样本</strong>，架构师应为<strong>出题方</strong>。任务45 bug 已由出题方裁定为<strong>确定 bug</strong>（非"中高置信非铁证"），任务41 cont 为契约过拟合（非样本 bug）。<strong>以 <code>verdicts/author-adjudication.md</code> 为准</strong>；本节保留作过程记录。</p>
+</blockquote>
+<p><strong>本节后加。第六节"停止 IR 路线"结论不变，但"0 真 bug"被增量修正为"1 真 bug"；原第一至七节记录保留，不删除。</strong></p>
+<p>项目作者上传《data/samples/samples-v4b-dual-window.md》（10 任务参考实现，非 bug 清单）。据此做双实现差分重跑：不复用本文件 49 用例，另设 37 个差分探针，AI 样本与参考答案并排跑，10 处分歧逐条回规格仲裁。</p>
+<ul>
+<li><strong>唯一可仲裁分歧 → 真 bug</strong>：任务45，规格要求3「finalize 锁定该 key」，样本在 finalize 后仍允许 feed 累加（snapshot sum 期望 2 / 样本 5 / 答案 2）。项目作者裁决确认为 bug。反方观点并列：规格未明写"finalize 后 feed 无效果"，置信度中高非铁证。</li>
+<li><strong>9 处规格未定义区</strong>：cont 空格处理、history/view 返回值是否防御性拷贝、同 txid 多次 open 定位、重复 finalize、at 越界等——记录，不判 bug。</li>
+<li><strong>参考答案非权威</strong>：任务44 <code>seal(None)</code> 处答案抛 TypeError 崩溃、样本正常——答案只作对照不作标准。</li>
+<li><strong>漏判根因</strong>：第二节 7/7 注入全是"引用代拷贝/切片方向反"，<strong>没有锁定失效类注入</strong>，元验证通过 ≠ 契约完备。</li>
+<li><strong>影响</strong>：IR 封存不变（三类机制各 1，未达每类 ≥3）；证据链第 11 条已同步翻案；S8 新增 R4。详见 <code>verdicts/v4b-rerun-historical.md</code>。</li>
+</ul>
+<h2 id="_6">八、边界（含重跑后更新）</h2>
+<ul>
+<li>小规模（10 题 / 49 用例 / 37 差分探针），不是统计研究；结论限于"这批样本在这些探针下"的表现。</li>
+<li><strong>原 49/49 全对仅在已被 7 注入覆盖的约束类型内成立</strong>，增量探针在终态锁定约束上抓到 1 bug；契约非完备。</li>
+<li>单 bug 置信度中高非铁证，反方观点（规格未明写拒绝后续 feed）须并列保留。</li>
+<li>不追 AI 特有、不采人类对照；本轮只验证"验证器抓错能力"的第三方输入。</li>
+<li>未触碰 定稿主体（第 11 条翻案更新除外，经项目作者授权）。</li>
+</ul><div class="foot">A reproducible experiment on the verifiability of AI-generated code. Code: MIT · Text/data: CC BY-NC-SA 4.0 · <a href="../README.html">English</a> · <a href="../README.zh.html">中文</a></div></div></body></html>

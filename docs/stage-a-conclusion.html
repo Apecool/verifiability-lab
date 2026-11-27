@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>stage-a-conclusion · Verifiability Experiment</title><style>
+:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--border:#30363d;--warn:#d29922;--red:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--muted:#656d76;--accent:#0969da;--border:#d0d7de;--warn:#9a6700;--red:#cf222e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 22px 90px}
+.banner{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:14px;color:var(--muted)}
+.banner b{color:var(--warn)}
+h1{font-size:2em;line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-size:1.45em;margin-top:2em;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:1.15em;margin-top:1.6em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;overflow:auto;line-height:1.5}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+blockquote{border-left:4px solid var(--accent);margin:1.2em 0;padding:8px 18px;color:var(--muted);background:var(--card);border-radius:0 8px 8px 0}
+hr{border:0;border-top:1px solid var(--border);margin:2.5em 0}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><div class="banner">📌 <b>Disclosure：</b>Samples by GLM-5.3; task specs authored & analysis/adjudication performed by Hy4 flash (author = analyzer, <b>not</b> an independent third-party evaluation). Credibility comes from a public dual-window comparison + adjudication trail. <a href="../DISCLOSURE.html">Full disclosure →</a></div><h1 id="a">起步阶段a · 最终结论</h1>
+<blockquote>
+<p>生成：2026-11-23。依据《阶段A执行计划》第三节批判性问题 + <code>阶段A-错误模式分布表.md</code>。
+样本：30 段 AI 生成代码（GLM-5.3，生成者≠分析者 Hy4 flash），低歧义标准算法题为主。</p>
+</blockquote>
+<h2 id="_1">一、决定性问题的回答（计划要求二选一，不含"部分支撑"）</h2>
+<blockquote>
+<p>采集包假设：AI 会大量产出"边界密集错误"。核心问题：错误是否呈现可辨识的、与 LLM 生成机制相关的 AI 特有模式？</p>
+</blockquote>
+<p><strong>结论：不支持。本批样本不支持"AI 特有错误模式"假设。</strong></p>
+<table>
+<thead>
+<tr>
+<th>关键证据</th>
+<th>数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规格内行为正确率</td>
+<td>80/80（100%）明确规格用例通过</td>
+</tr>
+<tr>
+<td>实际错误</td>
+<td>1 段 / 30（3.3%），且为通用边界遗漏（任务27 版本号比段数）</td>
+</tr>
+<tr>
+<td>结构层缺陷</td>
+<td>0（无可变默认参数、无 try/except 吞异常、无 eval/exec）</td>
+</tr>
+<tr>
+<td>结构可疑信号</td>
+<td>2 处，经人工核实均为假阳性（任务14 递归基线、任务28 闭包）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判断链条</strong>：如果 AI 特有模式存在，应看到"某类错误系统性复现于多段代码"。实际看到的是——错误稀疏（1 段）、孤立（无同类复现）、且高度通用（版本号比段数是教科书级常见疏漏，与 LLM 生成机制无特异绑定）。三条判据全不满足。</p>
+<h2 id="_2">二、为何诚实报告"不支持"而不是硬凑</h2>
+<p>按计划第三节纪律，两种可能必须如实区分。本批是第 2 种（通用边界遗漏），因此：</p>
+<ul>
+<li><strong>不宣称</strong>"发现 AI 特有错误模式"——那会是确认偏误，因为项目作者先有"编译器/可验证性"预设，容易倾向找支持证据。</li>
+<li><strong>不夸大</strong>"AI 代码质量高"——错误稀疏也可能是样本太简单（见第三节边界）。</li>
+<li><strong>阶段B 的原卖点（"用编译器手段抓 AI 特有错误"）在本批样本上失去独特依据</strong>，需重新论证或调整。</li>
+</ul>
+<h2 id="_3">三、结论的边界（三条限制，防止过度外推）</h2>
+<ol>
+<li><strong>样本代表性</strong>：30 道低歧义熟题（get_in/chunk/LRU/二分/词频…），是 LLM 训练高频覆盖的题型。真实工程中"多步骤强耦合、跨文件、有隐含契约"的任务未覆盖——<strong>错误稀疏可能是样本难度不足，而非 AI 特异性不存在</strong>。</li>
+<li><strong>规格质量</strong>：14 个边界探针中 11 个靠"取常识假设"判定，说明规格描述本身有歧义。"80/80"证明的是"按常识解读时行为正确"，不等于零缺陷。</li>
+<li><strong>L2 精度</strong>：代理指标假阳性率高（递归基线/nonlocal 两处均误报）。纯 AST 结构扫描不能直接当错误判定器，须逐条人工复核——这对 阶段B 的技术路线是硬约束。</li>
+</ol>
+<h2 id="b">四、对 阶段B（自建检查器）的建议</h2>
+<p><strong>建议：不按原计划启动 阶段B，先调整样本再判定。</strong> 理由与路径：</p>
+<ol>
+<li><strong>先补样本</strong>（对应选项③的核心动作）：把 30 道熟题扩/换成"多步骤强耦合的真实工程任务"——如"解析配置→校验→转换→落盘"的链式函数、跨函数共享状态、带隐含前置条件的 API 调用。只有在更难、更真实的任务上重跑 L1/L2，才能区分"AI 特有模式不存在"还是"熟题覆盖不到"。</li>
+<li><strong>若补样本后仍无 AI 特有模式</strong>：阶段B 的差异化卖点须从"抓 AI 特有错误"改为"给 AI 碎片提供可验证性担保"（回到 编译器隐喻的更本质内核——<strong>不管错误是否 AI 特有，把不可信生成物编译成可担保工件本身就有价值</strong>）。这与主线不冲突：验证的对象是"代码正确性"，不区分作者是不是 AI。</li>
+<li><strong>若补样本后出现 AI 特有模式</strong>：再启动 阶段B，检查器规则从该模式的实际数据里归纳（自底向上），而非套预设类别。</li>
+</ol>
+<h2 id="_4">【批判性分析】这个结论对主选题的实际影响</h2>
+<ul>
+<li><strong>负面</strong>：起步阶段 的原始假设（AI 大量产出边界密集错误）在本批样本上被证伪，阶段B 不能按原卖点直接启动——这是实质挫折，须如实计入。</li>
+<li><strong>正面</strong>：结论没有摧毁 。的内核是"把不可信生成物编译成可担保工件"，<strong>这个价值不依赖"AI 错误有特异性"</strong>——哪怕 AI 代码和人类代码一样好，聚合碎片 + 给出可信保证的需求仍真实存在（证据链第 5、8 条的论文与工业界动向均在做这件事，无人以"AI 错误特有"为前提）。</li>
+<li><strong>方法论收获</strong>：L1+L2 三层客观检验跑通，脚本可复跑，这是一份可公开的"如何客观评估 AI 代码质量"的方法论样本——本身就是能力增长的客观锚点。</li>
+</ul><div class="foot">A reproducible experiment on the verifiability of AI-generated code. Code: MIT · Text/data: CC BY-NC-SA 4.0 · <a href="../README.html">English</a> · <a href="../README.zh.html">中文</a></div></div></body></html>
